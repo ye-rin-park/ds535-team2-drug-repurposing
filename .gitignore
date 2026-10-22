@@ -1,0 +1,35 @@
+# Raw data lives outside the repo ($T2_DATA_DIR, default ../Data). Never commit it.
+data/
+Data/
+*.zip
+*.gz
+*.parquet
+*.feather
+*.pt
+*.ckpt
+*.npy
+*.npz
+
+# Generated benchmark tables are shared via checksum + handoff.md, not git.
+# Small text artifacts (manifest.csv, *.md, *.json, checksums) ARE tracked.
+artifacts/**/*.csv
+!artifacts/**/manifest.csv
+!artifacts/**/mapping_issues.csv
+!artifacts/**/label_resolution_log.csv
+
+# Experiment outputs
+runs/
+outputs/
+wandb/
+mlruns/
+
+# Python / editors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+.idea/
+.vscode/
+.DS_Store

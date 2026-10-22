@@ -1,0 +1,5 @@
+# Minimal shared environment (Python >= 3.10). Model-specific deps (torch, PyG/DGL) are added by the modeling owner.
+pandas>=2.0
+pyarrow>=14
+pyyaml>=6
+pytest>=7

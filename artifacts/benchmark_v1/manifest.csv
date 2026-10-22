@@ -1,0 +1,2 @@
+dataset_id,path,size_bytes,mtime_utc,sha256,detected_format,row_count,schema,inspected_scope,access_status,source,release,time_basis,limitation
+opentargets_association_26.09_part_2,opentargets_association_26.09_part_2.zip,302050307,2026-10-22T12:15:11+00:00,95dd94105382d7c78a73af4cbbbfbfbdc64899e04177f8b77087f2ffa2d50101,zip,,"5 members; uncompressed 302,048,805 bytes",member list + text header peek (no extraction),검증됨(읽기 가능),미검증,미검증,미검증 (파일 mtime은 근거 발생시각이 아님),
