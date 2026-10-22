@@ -1,6 +1,6 @@
 # Data audit (G0 draft)
 
-- 생성: 2026-10-22T21:19:24+09:00 by `scripts/audit_raw.py`
+- 생성: 2026-10-22T22:07:01+09:00 by `scripts/audit_raw.py`
 - 데이터 경로: `/data/user_home/yrpark/PYR/Graph/Data`
 - 상태 표기: 검증됨 / 미검증 / 부재 확인 / 차단됨. source·release·time_basis는 수동 확인 전까지 `미검증`.
 
@@ -8,7 +8,21 @@
 
 | dataset_id | size (bytes) | format | rows | access | scope | limitation |
 | --- | ---: | --- | ---: | --- | --- | --- |
+| biomed_core_2026-09-29 | 29,348,247 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
 | opentargets_association_26.09_part_2 | 302,050,307 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
+| opentargets_association_26.09_part_3 | 241,733,644 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
+
+## ZIP members: biomed_core_2026-09-29
+
+| member | uncompressed | format | rows | header/schema |
+| --- | ---: | --- | ---: | --- |
+| repoDB/full.csv | 1,360,865 | csv |  | drug_name, drugbank_id, ind_name, ind_id, NCT, status, phase, DetailedStatus |
+| manifest.json | 4,903 | json(peek) |  | { |
+| README_데이터수집.md | 1,620 | .md |  |  |
+| opentargets_26.09/target/part-00000-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet | 7,165,956 | .parquet | 26242 | id:string, approvedSymbol:string, biotype:string, genomicLocation:struct<chromosome: string, start: int64, end: int64, strand: int32>, approvedName:string, go:list<element: struct<id: string, source: string, evidence: string, aspect: string, geneProduct: string, ecoId: string> not null>, hallmarks:struct< |
+| opentargets_26.09/target/part-00001-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet | 7,196,171 | .parquet | 26094 | id:string, approvedSymbol:string, biotype:string, genomicLocation:struct<chromosome: string, start: int64, end: int64, strand: int32>, approvedName:string, go:list<element: struct<id: string, source: string, evidence: string, aspect: string, geneProduct: string, ecoId: string> not null>, hallmarks:struct< |
+| opentargets_26.09/target/part-00002-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet | 7,270,990 | .parquet | 26397 | id:string, approvedSymbol:string, biotype:string, genomicLocation:struct<chromosome: string, start: int64, end: int64, strand: int32>, approvedName:string, go:list<element: struct<id: string, source: string, evidence: string, aspect: string, geneProduct: string, ecoId: string> not null>, hallmarks:struct< |
+| opentargets_26.09/disease/00000000.parquet | 6,346,458 | .parquet | 45896 | id:large_string, code:large_string, name:large_string, description:large_string, dbXRefs:large_list<element: large_string>, parents:large_list<element: large_string>, exactSynonyms:large_list<element: large_string>, relatedSynonyms:large_list<element: large_string>, narrowSynonyms:large_list<element: large_ |
 
 ## ZIP members: opentargets_association_26.09_part_2
 
@@ -19,6 +33,15 @@
 | opentargets_26.09/association_overall_direct/part-00007-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 56,006,350 | .parquet | 488060 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
 | opentargets_26.09/association_overall_direct/part-00008-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 63,109,060 | .parquet | 542621 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
 | opentargets_26.09/association_overall_direct/part-00009-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 56,995,477 | .parquet | 487627 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+
+## ZIP members: opentargets_association_26.09_part_3
+
+| member | uncompressed | format | rows | header/schema |
+| --- | ---: | --- | ---: | --- |
+| opentargets_26.09/association_overall_direct/part-00010-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 62,998,841 | .parquet | 542346 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00011-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 56,700,280 | .parquet | 487068 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00012-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 63,024,391 | .parquet | 542220 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00013-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 59,008,926 | .parquet | 505264 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
 
 ## 수동 확인 필요 (TODO)
 

@@ -13,20 +13,27 @@ Temporal leakage와 popularity bias는 해석을 위한 통제 축이다.
 | 팀원 | 역할 | 주 디렉터리 |
 | --- | --- | --- |
 | Ye Rin Park | Data & Temporal Benchmark Lead | `scripts/`, `artifacts/benchmark_v1/` |
-| Seok Hwan Yoon | Graph Representation Learning & Baseline Modeling | `models/` (예정) |
-| Chanhyeok Park | Recommendation Baselines & Ranking Evaluation | `eval/` (예정) |
-| Dongbeen Kim | Exposure-Bias & Robustness Analysis | `sampling/`, `analysis/` (예정) |
-| Jihyeon Ohk | Evaluation & Biological/Clinical Validation | `docs/`, `reports/` |
+| Seok Hwan Yoon | Graph Representation Learning & Baseline Modeling | `models/` |
+| Chanhyeok Park | Recommendation Baselines & Ranking Evaluation | `evaluation/` |
+| Dongbeen Kim | Exposure-Bias & Robustness Analysis | `sampling/`, `analysis/` |
+| Jihyeon Ohk | Evaluation & Biological/Clinical Validation | `docs/`, `reports/`, `analysis/` |
 
 ## 구조
 
 ```text
 docs/                  계획·프로토콜·지시서
-scripts/               데이터 감사·변환 스크립트
+scripts/               데이터 감사·다운로드·변환 (Ye Rin)
+models/                graph baseline, 학습 루프 (Seok Hwan)
+evaluation/            공통 evaluator, 추천 기준선 (Chanhyeok)
+sampling/              N0/N1/N2 negative sampling·weighting (Dongbeen)
+analysis/              인기도·ambiguity 분석, 사례 검토 (Dongbeen, Jihyeon)
+notebooks/<이름>/       개인 탐색용
 artifacts/benchmark_v1/ 벤치마크 패키지 (작은 텍스트만 git; parquet 등은 checksum + handoff.md로 공유)
 reports/               run_registry, 예비 결과, blocker_log, 일일 상태(status/)
 tests/                 fixture 기반 코드 검증 (연구 결과 아님)
 ```
+
+각 폴더의 `README.md`에 담당자와 입출력 인터페이스가 있다. 다른 폴더의 인터페이스를 바꾸면 그 폴더 담당자를 PR 리뷰어로 지정한다.
 
 ## 시작하기
 
@@ -34,6 +41,7 @@ tests/                 fixture 기반 코드 검증 (연구 결과 아님)
 pip install -r requirements.txt      # 또는 conda/uv 환경에서 동일하게
 export T2_DATA_DIR=/path/to/Data     # 원본 데이터 폴더 (기본값: 저장소의 상위 폴더/Data)
 pytest -q
+./scripts/download_sources.sh        # 팀 수집본에 없는 공개 자료(PrimeKG kg.csv, OT 26.09 약물·임상) 받기
 python scripts/audit_raw.py          # -> artifacts/benchmark_v1/manifest.csv, data_audit.md
 ```
 

@@ -87,16 +87,15 @@ def unsafe_member(name: str) -> bool:
     return p.is_absolute() or ".." in p.parts
 
 
-def parquet_footer(zf: zipfile.ZipFile, info: zipfile.ZipInfo) -> tuple[str, int | str]:
-    """Schema and row count from the parquet footer, read through the (seekable) zip stream."""
+def parquet_footer(source) -> tuple[str, int | str]:
+    """Schema and row count from the parquet footer; source is a path or a seekable stream."""
     try:
         import pyarrow.parquet as pq
     except ImportError:
         return "pyarrow not installed", ""
-    with zf.open(info) as raw:
-        pf = pq.ParquetFile(raw)
-        schema = "|".join(f"{f.name}:{f.type}" for f in pf.schema_arrow)
-        return schema, pf.metadata.num_rows
+    pf = pq.ParquetFile(source)
+    schema = "|".join(f"{f.name}:{f.type}" for f in pf.schema_arrow)
+    return schema, pf.metadata.num_rows
 
 
 def audit_zip(path: Path) -> tuple[dict, list[dict]]:
@@ -128,7 +127,8 @@ def audit_zip(path: Path) -> tuple[dict, list[dict]]:
                     fmt, header = sniff_header(stream, suffix)
                 entry["detected_format"], entry["schema"] = fmt, "|".join(header)
             elif suffix == ".parquet":
-                entry["schema"], entry["row_count"] = parquet_footer(zf, info)
+                with zf.open(info) as raw:  # zip member streams are seekable
+                    entry["schema"], entry["row_count"] = parquet_footer(raw)
             members_out.append(entry)
     limitation = f"unsafe member paths: {unsafe}" if unsafe else ""
     summary = {
@@ -144,7 +144,7 @@ def audit_file(path: Path, data_dir: Path, do_hash: bool, full: bool) -> tuple[d
     st = path.stat()
     row = {k: "" for k in MANIFEST_FIELDS}
     row.update({
-        "dataset_id": path.stem,
+        "dataset_id": path.relative_to(data_dir).with_suffix("").as_posix(),
         "path": str(path.relative_to(data_dir)),
         "size_bytes": st.st_size,
         "mtime_utc": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(timespec="seconds"),
@@ -169,6 +169,9 @@ def audit_file(path: Path, data_dir: Path, do_hash: bool, full: bool) -> tuple[d
         row.update(summary)
     elif suffix in TEXT_SUFFIXES:
         row.update(audit_text_file(path, full))
+    elif suffix == ".parquet":
+        schema, rows = parquet_footer(path)
+        row.update(detected_format="parquet", schema=schema, row_count=rows, inspected_scope="parquet footer")
     else:
         row["detected_format"] = suffix or "?"
         row["inspected_scope"] = "stat only"
