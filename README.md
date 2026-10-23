@@ -6,6 +6,7 @@ Temporal leakage와 popularity bias는 해석을 위한 통제 축이다.
 - 팀 일정·게이트: [docs/02_Team_Timeline_Checklist_2026-11-05_KO.md](docs/02_Team_Timeline_Checklist_2026-11-05_KO.md)
 - 데이터/벤치마크 실행 지시서 (Ye Rin): [docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md](docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md)
 - Ye Rin 일자별 계획: [docs/ye_rin_day_plan.md](docs/ye_rin_day_plan.md)
+- **G0 데이터 감사 보고서**: [docs/g0_audit_report.md](docs/g0_audit_report.md)
 - 협업 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 역할
