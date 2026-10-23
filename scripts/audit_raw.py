@@ -229,7 +229,9 @@ def main(argv: list[str] | None = None) -> int:
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
     rows, members = [], {}
-    for path in sorted(p for p in data_dir.rglob("*") if p.is_file() and not p.name.startswith(".")):
+    # skip hidden files and housekeeping dirs such as _logs/
+    is_data = lambda p: p.is_file() and not any(part.startswith((".", "_")) for part in p.relative_to(data_dir).parts)
+    for path in sorted(p for p in data_dir.rglob("*") if is_data(p)):
         print(f"auditing {path.name} ...", file=sys.stderr)
         row, mem = audit_file(path, data_dir, do_hash=not args.no_hash, full=not args.no_full)
         rows.append(row)

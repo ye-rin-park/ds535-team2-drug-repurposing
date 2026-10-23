@@ -1,6 +1,6 @@
 # Data audit (G0 draft)
 
-- 생성: 2026-10-22T22:07:01+09:00 by `scripts/audit_raw.py`
+- 생성: 2026-10-23T13:03:09+09:00 by `scripts/audit_raw.py`
 - 데이터 경로: `/data/user_home/yrpark/PYR/Graph/Data`
 - 상태 표기: 검증됨 / 미검증 / 부재 확인 / 차단됨. source·release·time_basis는 수동 확인 전까지 `미검증`.
 
@@ -9,8 +9,13 @@
 | dataset_id | size (bytes) | format | rows | access | scope | limitation |
 | --- | ---: | --- | ---: | --- | --- | --- |
 | biomed_core_2026-09-29 | 29,348,247 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
+| opentargets_26.09_drug/clinical_indication/00000000 | 4,989,955 | parquet | 86451 | 검증됨(읽기 가능) | parquet footer |  |
+| opentargets_26.09_drug/clinical_report/00000000 | 75,924,085 | parquet | 289954 | 검증됨(읽기 가능) | parquet footer |  |
+| opentargets_26.09_drug/drug_mechanism_of_action/00000000 | 322,830 | parquet | 6092 | 검증됨(읽기 가능) | parquet footer |  |
+| opentargets_26.09_drug/drug_molecule/00000000 | 6,867,467 | parquet | 19170 | 검증됨(읽기 가능) | parquet footer |  |
 | opentargets_association_26.09_part_2 | 302,050,307 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
 | opentargets_association_26.09_part_3 | 241,733,644 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
+| primekg/kg | 981,751,236 | csv | 8100498 | 검증됨(읽기 가능) | header+full line count |  |
 
 ## ZIP members: biomed_core_2026-09-29
 
