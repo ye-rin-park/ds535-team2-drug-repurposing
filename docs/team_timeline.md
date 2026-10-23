@@ -11,8 +11,9 @@
 | 날짜 | 단계 | 내용 |
 | --- | --- | --- |
 | 10/23 (금) | 데이터 점검 완료 | 데이터 점검 결과 공유, 협업 환경 합류 |
-| 10/25 (일) | 실험 규칙 확정 | 카카오톡 의견 취합으로 protocol 동결 (회의 없음) |
-| 10/27 (화) | 데이터 전달 | benchmark v1 인계 |
+| 10/25 (일) | 의견 마감 23:59 | 각자 확인할 것과 결정 1~10 의견을 카카오톡에 남기는 마감일 (회의 없음) |
+| 10/26 (월) | 실험 규칙 확정 | 의견 취합 → protocol 동결, 이어서 benchmark 후보본(rc) 생성 |
+| 10/27 (화) | 데이터 전달 | benchmark rc 공유(오전) → v1 인계(저녁) |
 | 10/29 (목) | 실험 연결 확인 | 비교 실행 연결 확인 + 오프라인 미팅 준비 |
 | 10/30 (금) | 오프라인 미팅 | 첫 비교 결과 검토, 데이터 동결, 11/02 중간 결과까지 계획 확정 |
 | 11/02 (월) | 중간 결과 확정 | 예비 결과 동결, 7개 섹션 초안 완성 |
@@ -25,7 +26,7 @@
 - N0 (기준선): 임상 근거가 없는 쌍 중 무작위로 고른다.
 - N1 (인기도 통제): N0와 같은 개수를, 약물 인기도(학습 데이터의 적응증 수) 분포를 맞춰 고른다.
 - N2 (핵심 가설): 나중에 정답일 수도 있는 모호한 쌍(ambiguous negative)은 덜 고르거나 가중치를 낮춘다. 모호함의 기준(ambiguity proxy)은 cutoff 이전 정보로만 정한다.
-- 결정 1~10: `docs/protocol_v1.md` 결정 요약표의 번호 (10/25까지 카카오톡으로 의견을 모아 정할 항목).
+- 결정 1~10: `docs/protocol_v1.md` 결정 요약표의 번호. 의견은 10/25(일) 23:59까지 카카오톡으로, 확정은 10/26(월).
 - rc / v1: benchmark 데이터의 후보본(release candidate)과 첫 정식 버전.
 
 ## 소통 규칙 (카카오톡)
@@ -57,70 +58,70 @@
 
 ## 10/24 (토) · 카톡
 
-**목표:** protocol 결정 항목 비동기 검토
+**목표:** protocol 결정 항목 검토 (의견 마감은 10/25 일 23:59)
 
 | 팀원 | 할 일 |
 | --- | --- |
-| Ye Rin | 결정과 무관한 코드 작성: `entity_map`, `evidence` 테이블 생성<br>들어온 의견을 protocol 초안에 정리 |
-| Seok Hwan | synthetic fixture로 loader·forward 동작 확인<br>결정 7·10 의견 |
-| Chanhyeok | evaluator 뼈대 + 손계산 테스트 (tie, positive 0개 질병, 후보 < K)<br>결정 6·9 의견 |
+| Ye Rin | 결정과 무관한 코드 작성: `entity_map`, `evidence` 테이블 생성<br>카카오톡에 들어온 의견을 protocol 초안에 정리 |
+| Seok Hwan | synthetic fixture로 loader·forward 동작 확인<br>결정 7·10 의견 준비 |
+| Chanhyeok | evaluator 뼈대 + 손계산 테스트 (tie, positive 0개 질병, 후보 < K)<br>결정 6·9 의견 준비 |
 | Dongbeen | N0/N1/N2 명세 초안, degree bin 기준 제안<br>N2 proxy 후보 중 하나 선택 |
-| Jihyeon | 결정 2·8 의견, `documented_failure` 정의 검토<br>related work 검토표 양식 공유 |
+| Jihyeon | 결정 2·8 의견 준비, `documented_failure` 정의 검토<br>related work 검토표 양식 공유 |
 
 **요청·확인**
 
-- 전원 → Ye Rin: protocol 결정 요약표 결정 1~10에 대한 의견을 카카오톡에 남기기 (기한 10/24 23:59)
-- Dongbeen → Jihyeon: N2 proxy 후보의 임상적 타당성 확인 (기한 10/25 오전)
-- Chanhyeok → Ye Rin: 후보·split 파일에 필요한 열 목록 (기한 10/24)
+- Dongbeen → Jihyeon: N2 proxy 후보의 임상적 타당성 확인 (기한 10/25 18:00)
+- Chanhyeok → Ye Rin: 후보·split 파일에 필요한 열 목록 (기한 10/25)
 
-## 10/25 (일) · 카톡 · **실험 규칙 확정**
+## 10/25 (일) · 카톡 · **의견 마감 23:59**
 
-**목표:** 카카오톡 의견 취합으로 protocol 동결 (회의 없음)
+**목표:** 각자 확인할 것과 결정 1~10 의견을 카카오톡에 남기는 마감일 (회의 없음)
 
 | 팀원 | 할 일 |
 | --- | --- |
-| Ye Rin | 10/24까지 받은 의견으로 결정안 정리, 카카오톡에 요약 공유 (오전)<br>`protocol_v1.md`에 결정 기록, 이의가 없으면 23:59에 동결<br>이의가 남은 항목은 결정자가 카카오톡으로 결론, 그래도 안 되면 제안안으로 진행하고 기록 |
-| Seok Hwan | 결정안 확인: encoder 1개·예산·seed (결정 10) |
-| Chanhyeok | 결정안 확인: K·후보·지표·동점 규칙 (결정 6·9) |
-| Dongbeen | 결정안 확인: N2 방식 하나, negative 수·weight 통제 방식 |
-| Jihyeon | 결정안 확인: endpoint·실패 근거 사용 방식 (결정 2·8), related work 범위 |
+| Ye Rin | 결정 1·3·5·7 의견, 들어온 의견을 protocol 초안에 계속 반영<br>`entity_map`, `evidence` 코드 마무리 |
+| Seok Hwan | 결정 7·10 의견 카카오톡에 남기기 |
+| Chanhyeok | 결정 6·9 의견, 동점·positive 0개 질병·후보 < K 처리 규칙 제안 |
+| Dongbeen | N0/N1/N2 정의 검토 의견, N2 proxy 선택안 |
+| Jihyeon | 결정 2·8 의견, `documented_failure` 정의 의견 |
 
 **요청·확인**
 
-- Ye Rin → 전원: 카카오톡 결정안 요약에 확인 또는 이의 (이의는 사유와 함께) (기한 10/25 23:59)
+- 전원 → Ye Rin: 브리핑의 '각자 확인해 주실 것'과 결정 1~10 의견을 카카오톡에 남기기 (기한 10/25 23:59)
 
-## 10/26 (월) · 카톡
+## 10/26 (월) · 카톡 · **실험 규칙 확정**
 
-**목표:** benchmark 후보본(rc) 생성
+**목표:** 의견 취합 → protocol 동결, 이어서 benchmark 후보본(rc) 생성
 
 | 팀원 | 할 일 |
 | --- | --- |
-| Ye Rin | `pairs`, `splits`, `candidates`, `graph_train` 생성<br>누수 검사 → benchmark_v1-rc 공유 |
-| Seok Hwan | 확정 schema로 모델 연결, rc로 N0 작은 실행 |
-| Chanhyeok | rc로 popularity baseline 실행 |
-| Dongbeen | N1 구현, train-only 특성인지 점검 |
-| Jihyeon | 매핑·근거 표본 교차 검토 (예: 무작위 50쌍), endpoint 충돌 사례 정리 |
+| Ye Rin | 오전: 의견으로 결정안 정리, 카카오톡에 요약 공유<br>18:00까지 이의가 없으면 `protocol_v1.md` 동결 (이의는 결정자가 카카오톡으로 결론, 안 되면 제안안으로 진행하고 기록)<br>`pairs`, `splits`, `candidates`, `graph_train` 생성 시작 |
+| Seok Hwan | 결정안 확인, 확정 schema로 모델 연결 (fixture로 N0 작은 실행) |
+| Chanhyeok | 결정안 확인, popularity baseline 코드 준비 |
+| Dongbeen | 결정안 확인, N1 구현, train-only 특성인지 점검 |
+| Jihyeon | 결정안 확인, 매핑·근거 표본 교차 검토 (예: 무작위 50쌍) |
 
 **요청·확인**
 
-- Ye Rin → Seok Hwan, Chanhyeok, Dongbeen: rc 로드 결과 (성공 로그 또는 실패 로그) (기한 10/26 22:00)
+- Ye Rin → 전원: 카카오톡 결정안 요약에 확인 또는 이의 (이의는 사유와 함께) (기한 10/26 18:00)
 - Jihyeon → Ye Rin: 표본 검토에서 나온 매핑·날짜 오류 목록 (기한 10/27 오전)
 
 ## 10/27 (화) · 카톡 · **데이터 전달**
 
-**목표:** benchmark v1 인계
+**목표:** benchmark rc 공유(오전) → v1 인계(저녁)
 
 | 팀원 | 할 일 |
 | --- | --- |
-| Ye Rin | benchmark v1 + checksum + `dataset_stats` + `handoff.md` 공유<br>이후 데이터 변경은 version으로만 |
-| Seok Hwan | v1로 학습·score 최소 실행 |
-| Chanhyeok | evaluator v1, baseline 첫 결과 |
+| Ye Rin | 오전: 누수 검사 후 benchmark_v1-rc 공유<br>저녁: benchmark v1 + checksum + `dataset_stats` + `handoff.md` 공유<br>이후 데이터 변경은 version으로만 |
+| Seok Hwan | rc로 N0 작은 실행 → v1로 학습·score 최소 실행 |
+| Chanhyeok | rc로 popularity baseline 실행, evaluator v1 |
 | Dongbeen | N0/N1/N2 interface를 Seok Hwan에게 전달, 인기도 구간 정의 전달 |
 | Jihyeon | 임상 규칙·제외 사유 검토 확인 |
 
 **요청·확인**
 
-- Ye Rin → Seok Hwan, Chanhyeok, Dongbeen: v1 로드·실행 성공 확인 (데이터 전달 완료 조건) (기한 10/27 22:00)
+- Ye Rin → Seok Hwan, Chanhyeok, Dongbeen: rc 로드 결과 (성공 로그 또는 실패 로그) (기한 10/27 15:00)
+- Ye Rin → Seok Hwan, Chanhyeok, Dongbeen: v1 로드·실행 성공 확인 (데이터 전달 완료 조건) (기한 10/27 23:59)
 - Seok Hwan → Chanhyeok: score 파일 형식 맞춰보기 (`disease_id, drug_id, score`) (기한 10/27)
 - Ye Rin → Dongbeen: `train_pair_features`에 필요한 특성 목록 (기한 10/27)
 

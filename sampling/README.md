@@ -9,7 +9,7 @@
 | N1 | cutoff 이전 degree/exposure를 맞춘 sampling |
 | N2 | ambiguity-aware sampling **또는** weighting (한 방식 먼저) |
 
-## 인터페이스 (초안, 10/25까지 확정)
+## 인터페이스 (초안, 10/26 확정)
 ```python
 sample_negatives(train_pairs, train_pair_features, n_neg: int, seed: int) -> DataFrame
 # columns: disease_id, drug_id, weight   (N0/N1은 weight = 1.0)

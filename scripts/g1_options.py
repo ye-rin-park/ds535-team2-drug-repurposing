@@ -1,4 +1,4 @@
-"""Numbers for the protocol decisions due 10/25 (docs/g0_audit_report.md section 6).
+"""Numbers for the protocol decisions due 10/26 (docs/g0_audit_report.md section 6).
 
 Unit = PrimeKG (drug node, disease node) pair. OT clinical_indication pairs that map to the
 same PrimeKG pair (e.g. several MONDO ids inside one MONDO_grouped node) are merged; the
@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
 
     u, ap_, rf = out["undated"], out["approval_reports"], out["repodb_failed_pk_pairs"]
     direct_rows = "\n".join(f"| {r} | {c['edges']:,} | {c['matches_ot_pair']:,} |" for r, c in out["primekg_direct_edges"].items())
-    md = f"""# 실험 규칙 확정(10/25) 결정용 수치
+    md = f"""# 실험 규칙 확정(10/26) 결정용 수치
 
 - 생성: {datetime.now().astimezone().isoformat(timespec='seconds')} by `scripts/g1_options.py`
 - 단위: PrimeKG (약물 노드, 질병 노드) 쌍. OT 매핑 쌍 {out['ot_pairs']:,}개 → PrimeKG 쌍 **{out['pk_pairs']:,}개** (MONDO_grouped 노드 등으로 병합)

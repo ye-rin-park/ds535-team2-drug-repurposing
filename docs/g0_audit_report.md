@@ -66,7 +66,7 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 
 | 위험 | 영향 | 대응 |
 | --- | --- | --- |
-| PrimeKG 내 약물-질병 직접 관계 | test 신규 쌍의 약 5%가 graph에 이미 존재 → 누수 | `graph_train`에서 마스킹 (규칙은 10/25 protocol 확정 때) |
+| PrimeKG 내 약물-질병 직접 관계 | test 신규 쌍의 약 5%가 graph에 이미 존재 → 누수 | `graph_train`에서 마스킹 (규칙은 10/26 protocol 확정 때) |
 | 고정 graph의 시점 (PrimeKG 2022-05 공개) | 이른 cutoff일수록 graph에 미래 정보 혼입 | cutoff 2020~2021 권장, 한계 명시 |
 | `trialStartDate` = 사건일 | 공개 시점과 다를 수 있음 | 한계 명시 또는 CT.gov first-posted로 보완 |
 | OT association 점수 = 2026 snapshot | 특성으로 쓰면 미래 정보 | 사용 보류, timeseries 기반 pre-cutoff 특성만 검토 |
@@ -76,7 +76,7 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 
 라이선스·이용조건은 각 출처에서 아직 확인하지 않았다 (미검증).
 
-## 6. 실험 규칙 확정(10/25, 카카오톡 의견 취합)에서 정할 질문
+## 6. 실험 규칙 확정(의견 10/25 23:59까지 카카오톡, 확정 10/26)에서 정할 질문
 
 각 질문의 제안안과 결정 칸은 [protocol 초안](protocol_v1.md)의 "결정 요약표"에 있다. 아래 표의 첫 열은 그 표의 번호다.
 
@@ -96,5 +96,5 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 ## 7. 다음 단계 (Ye Rin)
 
 - Day 3: 결정용 선택지별 수치 → [`artifacts/benchmark_v1/g1_options.md`](../artifacts/benchmark_v1/g1_options.md)
-- Day 4 (10/25): `protocol_v1.md` 작성·동결 (위 질문의 결정 기록).
+- 10/25(일) 23:59 의견 마감 → 10/26(월) `protocol_v1.md` 동결 (위 질문의 결정 기록).
 - Day 5~6 (10/26~27): `entity_map`, `evidence`, `pairs`, `splits`, `graph_train`, 누수 검사 → benchmark v1 데이터 전달.

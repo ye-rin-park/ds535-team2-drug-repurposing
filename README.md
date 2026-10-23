@@ -8,7 +8,7 @@ Temporal leakage와 popularity bias는 해석을 위한 통제 축이다.
 - Ye Rin 일자별 계획: [docs/ye_rin_day_plan.md](docs/ye_rin_day_plan.md)
 - **데이터 점검 보고서**: [docs/g0_audit_report.md](docs/g0_audit_report.md)
 - **팀 실행 타임라인 (10/23~11/08, 공식 미팅은 10/30 오프라인 한 번)**: [docs/team_timeline.md](docs/team_timeline.md)
-- **Benchmark protocol v1 (초안, 10/25 동결 예정)**: [docs/protocol_v1.md](docs/protocol_v1.md)
+- **Benchmark protocol v1 (초안, 10/26 동결 예정)**: [docs/protocol_v1.md](docs/protocol_v1.md)
 - 협업 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 역할
