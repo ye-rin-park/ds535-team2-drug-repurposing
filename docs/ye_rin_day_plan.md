@@ -42,3 +42,9 @@
   - repoDB 행 13,558개 중 양쪽 매핑 8,248개(60.8%; Approved 4,674 / Terminated 2,658 / Withdrawn 841 / Suspended 75).
   - PrimeKG의 indication 보유 약물 1,801개 중 1,424개가 OT 임상 라벨에 등장.
 - 해석: PrimeKG 기반 후보집합은 사실상 "기존(주로 승인) 약물의 새 적응증" = 재창출 범위. 신약 후보 물질은 graph에 없어 transductive 평가 대상이 아님 → G1에서 범위로 명시.
+- 시간 coverage (`scripts/temporal_coverage.py` → `temporal_coverage.md/json`):
+  - 매핑 쌍 32,920개 중 CT.gov 유효 시작일 있음 29,454개, 날짜 없음 3,466개(DailyMed·TTD·ATC 등 label 출처).
+  - 최초 임상 근거 연도별 약 1,000~1,400쌍(2005~2021), 2022 이후 감소(923→732; 2026은 9월까지).
+  - cutoff 후보(모든 단계 endpoint): 2020/2022-12 → test 신규 2,906쌍·876질병, 2021/2023-12 → 2,019쌍·734질병, 2022/2024-06 → 1,636쌍·621질병.
+  - test 신규 쌍 중 PrimeKG에 이미 직접 관계가 있는 쌍 약 5% (예: 2020 시나리오 147쌍, indication 71) → 마스킹/제외 규칙 필요.
+  - 한계: trialStartDate는 사건일(공개일 아님). cutoff 확정은 G1(10/25)에서 Jihyeon·Chanhyeok과.
