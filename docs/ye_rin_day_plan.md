@@ -28,3 +28,17 @@
   - 해석: **타깃-질병 association**이며 약물-질병 라벨이 아님. 연도별 timeseries는 cutoff 이전 특성(예: ambiguity proxy) 후보로 검토 가능. 단 연도는 근거 발생 연도이며 공개 시점과 같다는 보장은 없음(미검증).
   - part_1에 00000~00004가 있을 것으로 예상되나 미확인. part_3 내용 미확인.
 - 미완료: 나머지 4개 파일 업로드 대기, source·release·라이선스 수동 확인.
+
+## Day 2 기록 (2026-10-23)
+
+- 다운로드 완료(10/22 23:13): PrimeKG `kg.csv` 공식 md5 일치, OT 26.09 `clinical_indication`·`clinical_report`·`drug_molecule`·`drug_mechanism_of_action`. 재현: `scripts/download_sources.sh`.
+- 전체 감사 재실행: 8개 파일 (`artifacts/benchmark_v1/data_audit.md`, `manifest.csv`). OT association part_1은 아직 미업로드.
+- PrimeKG: 8,100,498행(= 4,050,249 관계 × 양방향), 노드 129,312개(논문 129,375와 63 차이, 확인 필요). 약물 DrugBank, 질병 MONDO(+MONDO_grouped).
+  - **누수 경로**: drug→disease 직접 관계 indication 9,388 / off-label 2,568 / contraindication 30,675 → `graph_train`에서 마스킹 또는 cutoff 이전만 유지.
+- ID 매핑 (`scripts/id_mapping_coverage.py` → `mapping_coverage.md`, `mapping_issues.csv`):
+  - OT 임상 약물 11,378개 중 PrimeKG 매핑 3,090개(27.2%). UniChem으로도 동일 → 실제 부재. 매핑 약물은 대부분 승인 약물(2,471).
+  - OT 임상 질병 3,631개 중 PrimeKG 2,608개(71.8%); MONDO id는 98.0% 매핑, 비MONDO(EFO 468, HP 439 등)는 bridge 필요.
+  - OT 약물-질병 쌍 86,451개 중 양쪽 매핑 32,920개(38.1%), APPROVAL 4,534 / PHASE_3 6,549 / PHASE_2 11,076.
+  - repoDB 행 13,558개 중 양쪽 매핑 8,248개(60.8%; Approved 4,674 / Terminated 2,658 / Withdrawn 841 / Suspended 75).
+  - PrimeKG의 indication 보유 약물 1,801개 중 1,424개가 OT 임상 라벨에 등장.
+- 해석: PrimeKG 기반 후보집합은 사실상 "기존(주로 승인) 약물의 새 적응증" = 재창출 범위. 신약 후보 물질은 graph에 없어 transductive 평가 대상이 아님 → G1에서 범위로 명시.

@@ -1,0 +1,94 @@
+{
+  "ot_drugs": {
+    "total": 11378,
+    "with_drugbank": 5500,
+    "in_primekg": 3090,
+    "chembl_to_multi_primekg": 1,
+    "drugbank_shared_by_multi_chembl": 0
+  },
+  "ot_diseases": {
+    "total": 3631,
+    "by_prefix": {
+      "MONDO": 2660,
+      "EFO": 468,
+      "HP": 439,
+      "GO": 27,
+      "Orphanet": 23,
+      "OBA": 10,
+      "MP": 2,
+      "NCIT": 1,
+      "OTAR": 1
+    },
+    "mondo": 2660,
+    "in_primekg": 2608,
+    "mondo_in_multi_primekg_nodes": 0
+  },
+  "ot_pairs": {
+    "total": 86451,
+    "drug_mapped": 41185,
+    "disease_mapped": 71465,
+    "both_mapped": 32920,
+    "by_stage": {
+      "APPROVAL": {
+        "pairs": 10952,
+        "mapped": 4534
+      },
+      "EARLY_PHASE_1": {
+        "pairs": 1304,
+        "mapped": 586
+      },
+      "IND": {
+        "pairs": 216,
+        "mapped": 36
+      },
+      "PHASE_1": {
+        "pairs": 9840,
+        "mapped": 3044
+      },
+      "PHASE_1_2": {
+        "pairs": 6566,
+        "mapped": 2146
+      },
+      "PHASE_2": {
+        "pairs": 28601,
+        "mapped": 11076
+      },
+      "PHASE_2_3": {
+        "pairs": 3115,
+        "mapped": 1362
+      },
+      "PHASE_3": {
+        "pairs": 15811,
+        "mapped": 6549
+      },
+      "PREAPPROVAL": {
+        "pairs": 47,
+        "mapped": 6
+      },
+      "PRECLINICAL": {
+        "pairs": 117,
+        "mapped": 21
+      },
+      "UNKNOWN": {
+        "pairs": 9882,
+        "mapped": 3560
+      }
+    }
+  },
+  "repodb": {
+    "drugs": 2381,
+    "drugs_in_primekg": 2255,
+    "diseases": 1462,
+    "diseases_in_ot": 810,
+    "diseases_in_primekg": 715,
+    "diseases_multi_mondo": 0,
+    "rows": 13558,
+    "rows_both_mapped": 8248,
+    "rows_both_mapped_by_status": {
+      "Approved": 4674,
+      "Terminated": 2658,
+      "Withdrawn": 841,
+      "Suspended": 75
+    }
+  }
+}
