@@ -41,13 +41,13 @@
   - OT 약물-질병 쌍 86,451개 중 양쪽 매핑 32,920개(38.1%), APPROVAL 4,534 / PHASE_3 6,549 / PHASE_2 11,076.
   - repoDB 행 13,558개 중 양쪽 매핑 8,248개(60.8%; Approved 4,674 / Terminated 2,658 / Withdrawn 841 / Suspended 75).
   - PrimeKG의 indication 보유 약물 1,801개 중 1,424개가 OT 임상 라벨에 등장.
-- 해석: PrimeKG 기반 후보집합은 사실상 "기존(주로 승인) 약물의 새 적응증" = 재창출 범위. 신약 후보 물질은 graph에 없어 transductive 평가 대상이 아님 → 10/25 실험 규칙 확정 회의에서 범위로 명시.
+- 해석: PrimeKG 기반 후보집합은 사실상 "기존(주로 승인) 약물의 새 적응증" = 재창출 범위. 신약 후보 물질은 graph에 없어 transductive 평가 대상이 아님 → 10/25 실험 규칙 확정 때 범위로 명시.
 - 시간 coverage (`scripts/temporal_coverage.py` → `temporal_coverage.md/json`):
   - 매핑 쌍 32,920개 중 CT.gov 유효 시작일 있음 29,454개, 날짜 없음 3,466개(DailyMed·TTD·ATC 등 label 출처).
   - 최초 임상 근거 연도별 약 1,000~1,400쌍(2005~2021), 2022 이후 감소(923→732; 2026은 9월까지).
   - cutoff 후보(모든 단계 endpoint): 2020/2022-12 → test 신규 2,906쌍·876질병, 2021/2023-12 → 2,019쌍·734질병, 2022/2024-06 → 1,636쌍·621질병.
   - test 신규 쌍 중 PrimeKG에 이미 직접 관계가 있는 쌍 약 5% (예: 2020 시나리오 147쌍, indication 71) → 마스킹/제외 규칙 필요.
-  - 한계: trialStartDate는 사건일(공개일 아님). cutoff 확정은 10/25 실험 규칙 확정 회의에서 Jihyeon·Chanhyeok과.
+  - 한계: trialStartDate는 사건일(공개일 아님). cutoff 확정은 10/25 실험 규칙 확정 때 Jihyeon·Chanhyeok과 (카카오톡).
 
 ## Day 3 기록 (2026-10-23)
 
@@ -55,7 +55,7 @@
 - 버그 수정: PrimeKG 직접 관계 사전이 같은 쌍의 여러 관계를 덮어쓰던 문제 (`temporal_coverage.py`). indication 일치 수가 1~4씩 증가, 전체 누수 수치는 불변.
 - `scripts/g1_options.py` → `g1_options.md/json` (단위: PrimeKG 쌍 32,042개):
   - endpoint: 승인 endpoint는 날짜 부족으로 불가(APPROVAL 보고서 11,374건 중 날짜 10건). 모든 단계 vs Phase 2+ 비교표.
-  - 날짜 없는 쌍 3,405개, 그중 APPROVAL 2,504 → train known positive 포함 여부가 10/25 회의 질문.
+  - 날짜 없는 쌍 3,405개, 그중 APPROVAL 2,504 → train known positive 포함 여부가 10/25 확정 때 정할 질문.
   - 후보: C1 PrimeKG 약물 7,957 vs C2 cutoff 이전 근거 약물 ≈2,850. test 신규 쌍의 99%가 C2 약물.
   - 인기도: test 약물의 train degree 중앙값 25 vs 전체 3; test 쌍의 54%(2020)가 상위 10% 약물 → 인기도 baseline이 강할 것.
   - 실패 근거: cutoff 이전 중단 시험이 있는 쌍 ≈7,000 (Negative 919, Safety 512, 모두 중단 2,781). repoDB 실패 → PrimeKG 쌍 1,916.

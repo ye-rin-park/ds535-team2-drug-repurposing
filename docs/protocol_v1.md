@@ -1,9 +1,9 @@
 # Benchmark Protocol v1 — **초안 (DRAFT, 미동결)**
 
-작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-25 (실험 규칙 확정 회의)**
+작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-25** (회의 없이 카카오톡으로 의견 취합)
 근거 수치: [`g0_audit_report.md`](g0_audit_report.md), [`g1_options.md`](../artifacts/benchmark_v1/g1_options.md), [`temporal_coverage.md`](../artifacts/benchmark_v1/temporal_coverage.md), [`mapping_coverage.md`](../artifacts/benchmark_v1/mapping_coverage.md)
 
-> 이 문서의 **제안**은 Ye Rin이 감사 수치를 근거로 작성한 것이며 팀 합의 전이다. 각 항목의 `결정` 칸을 10/25 회의에서 채운 뒤 상태를 `동결`로 바꾼다.
+> 이 문서의 **제안**은 Ye Rin이 감사 수치를 근거로 작성한 것이며 팀 합의 전이다. 진행: 10/24 23:59까지 결정자들이 카카오톡에 의견 → 10/25 Ye Rin이 `결정` 칸을 채워 공유 → 10/25 23:59까지 이의가 없으면 상태를 `동결`로 바꾼다. 이의가 남은 항목은 결정자가 카카오톡으로 결론을 내고, 그래도 안 되면 제안안으로 진행하고 변경 기록에 남긴다.
 > 동결 이후의 변경은 맨 아래 변경 기록에 이유·결정자·영향을 남기고, test 결과를 본 뒤의 변경은 탐색 분석으로 표시한다.
 
 ## 0. 결정 요약표
