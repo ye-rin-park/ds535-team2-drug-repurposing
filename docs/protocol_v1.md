@@ -77,7 +77,7 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 
 - train negative에서 제외하는 것은 **t_train 당시 알려진 positive뿐**이다. 미래 positive를 미리 빼지 않는다.
 - sampled negative와 미래 positive의 겹침은 **실험 동결 후 사후 진단**으로만 측정한다.
-- OT `association_overall_direct` 점수는 2026-09 snapshot이므로 특성으로 쓰지 않는다. 연도별 `timeseries`에서 t_train 이전 값만 재구성할 수 있으면 별도 검토한다 (part_1 업로드 필요).
+- OT `association_overall_direct` 점수는 2026-09 snapshot이므로 특성으로 쓰지 않는다. 연도별 `timeseries`에서 t_train 이전 값만 재구성할 수 있으면 별도 검토한다 (14개 파티션 모두 확보).
 - **고정 graph 한계:** PrimeKG의 일반 관계(단백질, 표현형 등)에는 날짜가 없다. 이 부분의 미래 정보 혼입은 제거할 수 없으므로 결과를 "retrospective temporal-label evaluation"으로 표기하고 "strict prospective"라고 쓰지 않는다.
 
 ## 4. 학습 graph (`graph_train`)

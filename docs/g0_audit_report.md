@@ -26,11 +26,11 @@
 | repoDB v2.1 (biomed_core) | 13,558행, 날짜 없음 | **변환 후 재사용 (보조)** | 실패 근거(Terminated/Withdrawn/Suspended). temporal test에는 사용 안 함 |
 | OT `drug_mechanism_of_action` | 6,092행 | 보류 | 약물-타깃 특성 후보 (PrimeKG `drug_protein`과 중복 여부 확인 전) |
 | OT `target` (biomed_core) | 78,733 타깃 | 보류 | Ensembl ID → PrimeKG(NCBI) 매핑 필요 시에만 |
-| OT `association_overall_direct` | part_2·3: 9/14 파티션 | **보류 (조건부)** | 2026-09 snapshot 점수는 과거 cutoff에 쓰면 미래 정보. 연도별 `timeseries`로 cutoff 이전 특성만 만들 수 있는지 검토. **part_1 미업로드** |
+| OT `association_overall_direct` | part_1~3: 14/14 파티션 (SHA-256 일치) | **보류 (조건부)** | 2026-09 snapshot 점수는 과거 cutoff에 쓰면 미래 정보. 연도별 `timeseries`로 cutoff 이전 특성만 만들 수 있는지 검토 |
 | AACT | — | 현재 불필요 | `clinical_report`가 CT.gov를 포함. 공개일이 필요하면 CT.gov API로 해당 NCT만 보충 |
 | PRISM | — | 보류 | 선택 확장 |
 
-무결성: biomed_core의 `manifest.json` SHA-256과 업로드된 14개 파일 모두 일치.
+무결성: biomed_core의 `manifest.json`에 기록된 19개 파일(association 14, target 3, disease 1, repoDB 1) SHA-256 모두 일치.
 
 ## 3. ID 매핑 (정확한 ID 교차참조만 사용)
 
@@ -72,7 +72,6 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 | OT association 점수 = 2026 snapshot | 특성으로 쓰면 미래 정보 | 사용 보류, timeseries 기반 pre-cutoff 특성만 검토 |
 | 미매핑 약물 (신약 후보, 항체 등) | 평가 범위 축소 | 재창출 범위로 명시 |
 | PrimeKG 중복 노드 63쌍 | 같은 NCBI ID의 옛/새 유전자 이름(61), anatomy(2). index 기준 노드 수는 논문과 동일(129,375) | 노드 키는 `x_index`; 병합 여부는 Seok Hwan과 결정 |
-| OT association part_1 미업로드 | association 5/14 파티션 없음 | 업로드 후 재감사 (현재 핵심 경로 아님) |
 | `/data` 디스크 99% 사용 | 대용량 해제 불가 | ZIP 무해제 읽기, 필요한 열만 저장 |
 
 라이선스·이용조건은 각 출처에서 아직 확인하지 않았다 (미검증).

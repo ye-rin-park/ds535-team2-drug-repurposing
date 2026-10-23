@@ -1,6 +1,6 @@
 # Data audit (G0 draft)
 
-- 생성: 2026-10-23T13:03:09+09:00 by `scripts/audit_raw.py`
+- 생성: 2026-10-23T13:45:35+09:00 by `scripts/audit_raw.py`
 - 데이터 경로: `/data/user_home/yrpark/PYR/Graph/Data`
 - 상태 표기: 검증됨 / 미검증 / 부재 확인 / 차단됨. source·release·time_basis는 수동 확인 전까지 `미검증`.
 
@@ -13,6 +13,7 @@
 | opentargets_26.09_drug/clinical_report/00000000 | 75,924,085 | parquet | 289954 | 검증됨(읽기 가능) | parquet footer |  |
 | opentargets_26.09_drug/drug_mechanism_of_action/00000000 | 322,830 | parquet | 6092 | 검증됨(읽기 가능) | parquet footer |  |
 | opentargets_26.09_drug/drug_molecule/00000000 | 6,867,467 | parquet | 19170 | 검증됨(읽기 가능) | parquet footer |  |
+| opentargets_association_26.09_part_1 | 295,369,107 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
 | opentargets_association_26.09_part_2 | 302,050,307 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
 | opentargets_association_26.09_part_3 | 241,733,644 | zip |  | 검증됨(읽기 가능) | member list + text header peek (no extraction) |  |
 | primekg/kg | 981,751,236 | csv | 8100498 | 검증됨(읽기 가능) | header+full line count |  |
@@ -28,6 +29,16 @@
 | opentargets_26.09/target/part-00001-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet | 7,196,171 | .parquet | 26094 | id:string, approvedSymbol:string, biotype:string, genomicLocation:struct<chromosome: string, start: int64, end: int64, strand: int32>, approvedName:string, go:list<element: struct<id: string, source: string, evidence: string, aspect: string, geneProduct: string, ecoId: string> not null>, hallmarks:struct< |
 | opentargets_26.09/target/part-00002-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet | 7,270,990 | .parquet | 26397 | id:string, approvedSymbol:string, biotype:string, genomicLocation:struct<chromosome: string, start: int64, end: int64, strand: int32>, approvedName:string, go:list<element: struct<id: string, source: string, evidence: string, aspect: string, geneProduct: string, ecoId: string> not null>, hallmarks:struct< |
 | opentargets_26.09/disease/00000000.parquet | 6,346,458 | .parquet | 45896 | id:large_string, code:large_string, name:large_string, description:large_string, dbXRefs:large_list<element: large_string>, parents:large_list<element: large_string>, exactSynonyms:large_list<element: large_string>, relatedSynonyms:large_list<element: large_string>, narrowSynonyms:large_list<element: large_ |
+
+## ZIP members: opentargets_association_26.09_part_1
+
+| member | uncompressed | format | rows | header/schema |
+| --- | ---: | --- | ---: | --- |
+| opentargets_26.09/association_overall_direct/part-00000-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 56,805,103 | .parquet | 488150 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00001-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 63,040,976 | .parquet | 541844 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00002-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 56,267,917 | .parquet | 487284 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00003-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 62,823,845 | .parquet | 541378 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
+| opentargets_26.09/association_overall_direct/part-00004-a3ed3cdf-4640-405e-af76-16c0f0fba85a-c000.zstd.parquet | 56,429,764 | .parquet | 488639 | diseaseId:string, targetId:string, aggregationType:string, aggregationValue:string, associationScore:double, evidenceCount:int64, timeseries:list<element: struct<year: int32, associationScore: double not null, novelty: double, yearlyEvidenceCount: int64> not null>, currentNovelty:double |
 
 ## ZIP members: opentargets_association_26.09_part_2
 
