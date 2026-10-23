@@ -78,16 +78,20 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 
 ## 6. 실험 규칙 확정 회의(10/25)에서 정할 질문
 
-| # | 질문 | 선택지 / 제안 | 결정 참여 |
+각 질문의 제안안과 결정 칸은 [protocol 초안](protocol_v1.md)의 "결정 요약표"에 있다. 아래 표의 첫 열은 그 표의 번호다.
+
+| protocol 번호 | 질문 | 선택지 / 제안 | 결정 참여 |
 | --- | --- | --- | --- |
-| 1 | 주 endpoint | 모든 단계 신규 임상 진입 / Phase 2+ 진입 / 승인 (승인은 날짜 부족) | Jihyeon, Ye Rin |
-| 2 | cutoff | 2020/2022-12 또는 2021/2023-12 (test 끝 2026-09-30) | Ye Rin, Jihyeon, Chanhyeok |
-| 3 | 날짜 없는 쌍 3,466개 | train known positive로 포함 / 주 실험에서 제외 | Jihyeon, Chanhyeok |
-| 4 | 평가 범위 | PrimeKG에 있는 약물·질병만 (transductive), 비MONDO 질병 제외 | 전원 |
-| 5 | 후보 약물집합 | PrimeKG 약물 전체(7,957) / 임상 근거가 하나라도 있는 약물(≈3,090) — 인기도 편향에 영향 | Chanhyeok, Dongbeen |
-| 6 | PrimeKG 직접 관계 처리 | 전부 마스킹 / cutoff 이전 라벨과 일치하는 것만 유지 / contraindication 별도 처리 | Ye Rin, Seok Hwan |
-| 7 | documented_failure 정의 | `clinical_report` 중단 사유(Negative·Safety vs 모집·사업 사유) + repoDB 상태 | Jihyeon, Dongbeen |
-| 8 | ambiguity proxy 입력 | cutoff 이전 임상 단계, 중단 사유, graph 근접성 등 실제 확보 필드 중 선택 | Dongbeen, Jihyeon |
+| 결정 2 | 주 endpoint | 모든 단계 신규 임상 진입 / Phase 2+ 진입 / 승인 (승인은 날짜 부족) | Jihyeon, Ye Rin |
+| 결정 3 | cutoff | 2020/2022-12 또는 2021/2023-12 (test 끝 2026-09-30) | Ye Rin, Jihyeon, Chanhyeok |
+| 결정 4 | 날짜 없는 쌍 3,466개 (OT 쌍 기준. PrimeKG 쌍으로 합치면 3,405개) | train known positive로 포함 / 주 실험에서 제외 | Jihyeon, Chanhyeok |
+| 결정 5 | 평가 범위 | PrimeKG에 있는 약물·질병만 (transductive), 비MONDO 질병 제외 | 전원 |
+| 결정 6 | 후보 약물집합 | PrimeKG 약물 전체(7,957) / 임상 근거가 있는 약물(전체 기간 3,090, cutoff 2020 이전만 보면 2,848) — 인기도 편향에 영향 | Chanhyeok, Dongbeen |
+| 결정 7 | PrimeKG 직접 관계 처리 | 전부 마스킹 / cutoff 이전 라벨과 일치하는 것만 유지 / contraindication 별도 처리 | Ye Rin, Seok Hwan |
+| 결정 8 | 실패 근거 사용과 documented_failure 정의 | `clinical_report` 중단 사유(Negative·Safety vs 모집·사업 사유) + repoDB 상태 | Jihyeon, Dongbeen |
+| 번호 없음 (protocol 6절 N2) | ambiguity proxy 입력 | cutoff 이전 임상 단계, 중단 사유, graph 근접성 등 실제 확보 필드 중 선택 | Dongbeen, Jihyeon |
+
+결정 1(시간 계약 수준), 결정 9(지표), 결정 10(seed·예산)은 이 보고서 작성 후 protocol 초안에서 추가한 항목이다.
 
 ## 7. 다음 단계 (Ye Rin)
 
