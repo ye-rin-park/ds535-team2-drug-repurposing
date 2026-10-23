@@ -3,10 +3,10 @@
 질병별 약물 Top-K 추천에서 **ambiguous negative**의 정의·학습 처리 효과를, 시간 기반(temporal) 벤치마크 위에서 통제 비교한다.
 Temporal leakage와 popularity bias는 해석을 위한 통제 축이다.
 
-- 팀 일정·게이트: [docs/02_Team_Timeline_Checklist_2026-11-05_KO.md](docs/02_Team_Timeline_Checklist_2026-11-05_KO.md)
+- 원래 팀 일정표 (G0~G5 표기): [docs/02_Team_Timeline_Checklist_2026-11-05_KO.md](docs/02_Team_Timeline_Checklist_2026-11-05_KO.md)
 - 데이터/벤치마크 실행 지시서 (Ye Rin): [docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md](docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md)
 - Ye Rin 일자별 계획: [docs/ye_rin_day_plan.md](docs/ye_rin_day_plan.md)
-- **G0 데이터 감사 보고서**: [docs/g0_audit_report.md](docs/g0_audit_report.md)
+- **데이터 점검 보고서**: [docs/g0_audit_report.md](docs/g0_audit_report.md)
 - **팀 실행 타임라인 (10/23~11/08, 10/30 오프라인 미팅)**: [docs/team_timeline.md](docs/team_timeline.md)
 - **Benchmark protocol v1 (초안, 10/25 동결 예정)**: [docs/protocol_v1.md](docs/protocol_v1.md)
 - 협업 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)

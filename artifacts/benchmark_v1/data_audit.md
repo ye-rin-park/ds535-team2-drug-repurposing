@@ -1,6 +1,6 @@
-# Data audit (G0 draft)
+# Data audit (데이터 점검 초안)
 
-- 생성: 2026-10-23T13:45:35+09:00 by `scripts/audit_raw.py`
+- 생성: 2026-10-23T23:23:59+09:00 by `scripts/audit_raw.py`
 - 데이터 경로: `/data/user_home/yrpark/PYR/Graph/Data`
 - 상태 표기: 검증됨 / 미검증 / 부재 확인 / 차단됨. source·release·time_basis는 수동 확인 전까지 `미검증`.
 

@@ -1,9 +1,9 @@
 # Benchmark Protocol v1 — **초안 (DRAFT, 미동결)**
 
-작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-25 (G1)**
+작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-25 (실험 규칙 확정 회의)**
 근거 수치: [`g0_audit_report.md`](g0_audit_report.md), [`g1_options.md`](../artifacts/benchmark_v1/g1_options.md), [`temporal_coverage.md`](../artifacts/benchmark_v1/temporal_coverage.md), [`mapping_coverage.md`](../artifacts/benchmark_v1/mapping_coverage.md)
 
-> 이 문서의 **제안**은 Ye Rin이 감사 수치를 근거로 작성한 것이며 팀 합의 전이다. 각 항목의 `결정` 칸을 G1 회의에서 채운 뒤 상태를 `동결`로 바꾼다.
+> 이 문서의 **제안**은 Ye Rin이 감사 수치를 근거로 작성한 것이며 팀 합의 전이다. 각 항목의 `결정` 칸을 10/25 회의에서 채운 뒤 상태를 `동결`로 바꾼다.
 > 동결 이후의 변경은 맨 아래 변경 기록에 이유·결정자·영향을 남기고, test 결과를 본 뒤의 변경은 탐색 분석으로 표시한다.
 
 ## 0. 결정 요약표
@@ -153,7 +153,7 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 
 ## 10. Fallback
 
-- N2 구현 실패 시 (G3, 10/29): 가장 단순한 proxy 하나로 축소. 그래도 실패하면 N0/N1 비교와 실패 원인을 보고하고, N2 미완료로 표시한다.
+- N2 구현 실패 시 (실험 연결 확인, 10/29): 가장 단순한 proxy 하나로 축소. 그래도 실패하면 N0/N1 비교와 실패 원인을 보고하고, N2 미완료로 표시한다.
 - 자원 부족 시: encoder 1개, seed 0만. 결과는 예비로 표시한다.
 - 시간 계약을 B로 유지할 수 없으면: C(static pilot)로 낮추고 temporal 주장을 하지 않는다.
 

@@ -1,4 +1,4 @@
-"""G0 raw-data audit: build manifest.csv and a data_audit.md draft.
+"""Raw-data audit (데이터 점검 단계): build manifest.csv and a data_audit.md draft.
 
 Reads raw files read-only. Never extracts archives; ZIP members are listed and
 text members are peeked through the archive stream.
@@ -180,7 +180,7 @@ def audit_file(path: Path, data_dir: Path, do_hash: bool, full: bool) -> tuple[d
 
 def write_report(out_dir: Path, data_dir: Path, rows: list[dict], members: dict[str, list[dict]]) -> None:
     lines = [
-        "# Data audit (G0 draft)",
+        "# Data audit (데이터 점검 초안)",
         "",
         f"- 생성: {datetime.now().astimezone().isoformat(timespec='seconds')} by `scripts/audit_raw.py`",
         f"- 데이터 경로: `{data_dir}`",

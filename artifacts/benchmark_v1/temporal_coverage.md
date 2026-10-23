@@ -1,6 +1,6 @@
-# Temporal coverage (G0)
+# Temporal coverage (데이터 점검)
 
-- 생성: 2026-10-23T13:38:44+09:00 by `scripts/temporal_coverage.py`
+- 생성: 2026-10-23T23:24:19+09:00 by `scripts/temporal_coverage.py`
 - 대상: OT 26.09 `clinical_indication` 중 약물·질병 모두 PrimeKG에 매핑된 쌍 32,920개
 - 날짜: 연결된 ClinicalTrials.gov report의 `trialStartDate` 최솟값 (유효 범위 1990-01-01 ~ 2026-09-30)
 - **한계: trialStartDate는 시험 시작일(사건일)이며 최초 공개일이 아니다.** 공개일 기준 가용성은 CT.gov first-posted date로 보완 필요.

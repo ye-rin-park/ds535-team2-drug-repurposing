@@ -1,6 +1,6 @@
-# ID mapping coverage (G0)
+# ID mapping coverage (데이터 점검)
 
-- 생성: 2026-10-23T13:29:24+09:00 by `scripts/id_mapping_coverage.py`
+- 생성: 2026-10-23T23:24:09+09:00 by `scripts/id_mapping_coverage.py`
 - 방법: 정확한 ID 교차참조만 사용 (이름·fuzzy 매칭 없음). 미해결 건은 `mapping_issues.csv`.
 
 ## Open Targets 26.09 `clinical_indication` → PrimeKG

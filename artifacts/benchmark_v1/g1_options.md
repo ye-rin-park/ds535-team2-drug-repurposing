@@ -1,6 +1,6 @@
-# G1 결정용 수치
+# 실험 규칙 확정 회의 결정용 수치
 
-- 생성: 2026-10-23T13:39:13+09:00 by `scripts/g1_options.py`
+- 생성: 2026-10-23T23:24:43+09:00 by `scripts/g1_options.py`
 - 단위: PrimeKG (약물 노드, 질병 노드) 쌍. OT 매핑 쌍 32,920개 → PrimeKG 쌍 **32,042개** (MONDO_grouped 노드 등으로 병합)
 - 날짜: CT.gov `trialStartDate` (사건일, 공개일 아님)
 

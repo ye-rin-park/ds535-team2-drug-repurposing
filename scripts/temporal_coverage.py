@@ -1,4 +1,4 @@
-"""G0 temporal coverage of drug-disease clinical evidence (OT 26.09) mapped to PrimeKG.
+"""Temporal coverage of drug-disease clinical evidence (OT 26.09) mapped to PrimeKG.
 
 For every OT clinical_indication pair whose drug and disease both map to PrimeKG
 (same exact-ID bridges as id_mapping_coverage.py), take its linked clinical reports
@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
         f"| {s['t_train'][:4]} / {s['t_val'][:7]} | {'모든 단계' if s['endpoint'] == 'first_any' else 'Phase 2+'} | {s['train_pos']:,} | {s['val_new']:,} | {s['test_new']:,} "
         f"| {s['test_diseases']:,} ({s['test_diseases_ge3']:,}) | {s['test_in_primekg_direct']:,} ({s['test_in_primekg_indication']:,}) |"
         for s in scen)
-    md = f"""# Temporal coverage (G0)
+    md = f"""# Temporal coverage (데이터 점검)
 
 - 생성: {datetime.now().astimezone().isoformat(timespec='seconds')} by `scripts/temporal_coverage.py`
 - 대상: OT 26.09 `clinical_indication` 중 약물·질병 모두 PrimeKG에 매핑된 쌍 {n_pairs:,}개

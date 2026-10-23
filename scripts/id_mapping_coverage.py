@@ -1,4 +1,4 @@
-"""G0 ID-mapping coverage across PrimeKG, Open Targets 26.09 and repoDB.
+"""ID-mapping coverage across PrimeKG, Open Targets 26.09 and repoDB.
 
 Bridges (exact ID cross-references only; no name/fuzzy matching):
   drug    : OT ChEMBL --drug_molecule.crossReferences[drugbank]--> DrugBank <-- PrimeKG / repoDB
@@ -166,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     od, ods, op, rp = s["ot_drugs"], s["ot_diseases"], s["ot_pairs"], s["repodb"]
     stage_rows = "\n".join(f"| {k} | {v['pairs']:,} | {pct(v['mapped'], v['pairs'])} |" for k, v in
                            sorted(op["by_stage"].items(), key=lambda kv: -kv[1]["pairs"]))
-    md = f"""# ID mapping coverage (G0)
+    md = f"""# ID mapping coverage (데이터 점검)
 
 - 생성: {datetime.now().astimezone().isoformat(timespec='seconds')} by `scripts/id_mapping_coverage.py`
 - 방법: 정확한 ID 교차참조만 사용 (이름·fuzzy 매칭 없음). 미해결 건은 `mapping_issues.csv`.
