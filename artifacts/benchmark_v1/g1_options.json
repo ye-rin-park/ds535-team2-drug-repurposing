@@ -1,0 +1,118 @@
+{
+  "ot_pairs": 32920,
+  "pk_pairs": 32042,
+  "pk_drugs_total": 7957,
+  "undated": {
+    "pairs": 3405,
+    "by_top_stage": {
+      "APPROVAL": 2504,
+      "PHASE_2": 306,
+      "PHASE_3": 208,
+      "UNKNOWN": 165,
+      "PHASE_1": 101,
+      "PHASE_1_2": 46
+    }
+  },
+  "approval_reports": {
+    "linked": 11374,
+    "with_valid_date": 10
+  },
+  "primekg_direct_edges": {
+    "contraindication": {
+      "edges": 30675,
+      "matches_ot_pair": 656
+    },
+    "indication": {
+      "edges": 9388,
+      "matches_ot_pair": 2225
+    },
+    "off-label use": {
+      "edges": 2568,
+      "matches_ot_pair": 435
+    }
+  },
+  "repodb_failed_pk_pairs": {
+    "pairs": 1916,
+    "also_ot_positive": 1049
+  },
+  "scenarios": [
+    {
+      "t_train": "2020-12-31",
+      "t_val": "2022-12-31",
+      "t_test": "2026-09-30",
+      "first_any": {
+        "train_dated": 23792,
+        "val_new": 2030,
+        "test_new": 2815,
+        "train_if_undated_included": 27197
+      },
+      "first_ph2p": {
+        "train_dated": 16358,
+        "val_new": 1305,
+        "test_new": 1908,
+        "train_if_undated_included": 16358
+      },
+      "candidates": {
+        "all_primekg_drugs": 7957,
+        "drugs_with_prior_evidence": 2848,
+        "test_pairs_drug_has_prior": 2783,
+        "test_pairs": 2815
+      },
+      "test_diseases": {
+        "total": 838,
+        "with_train_positive": 740
+      },
+      "popularity": {
+        "top10pct_drugs": 284,
+        "test_pairs_with_top10pct_drug": 1518,
+        "train_degree_median_test_drugs": 25.0,
+        "train_degree_median_all_train_drugs": 3.0
+      },
+      "pre_cutoff_failures": {
+        "pairs_with_stopped_trial": 7026,
+        "pairs_with_efficacy_stop": 919,
+        "pairs_with_safety_stop": 512,
+        "pairs_all_trials_stopped": 2781
+      }
+    },
+    {
+      "t_train": "2021-12-31",
+      "t_val": "2023-12-31",
+      "t_test": "2026-09-30",
+      "first_any": {
+        "train_dated": 24939,
+        "val_new": 1738,
+        "test_new": 1960,
+        "train_if_undated_included": 28344
+      },
+      "first_ph2p": {
+        "train_dated": 17090,
+        "val_new": 1126,
+        "test_new": 1355,
+        "train_if_undated_included": 17090
+      },
+      "candidates": {
+        "all_primekg_drugs": 7957,
+        "drugs_with_prior_evidence": 2855,
+        "test_pairs_drug_has_prior": 1945,
+        "test_pairs": 1960
+      },
+      "test_diseases": {
+        "total": 704,
+        "with_train_positive": 633
+      },
+      "popularity": {
+        "top10pct_drugs": 285,
+        "test_pairs_with_top10pct_drug": 1019,
+        "train_degree_median_test_drugs": 27.0,
+        "train_degree_median_all_train_drugs": 3.0
+      },
+      "pre_cutoff_failures": {
+        "pairs_with_stopped_trial": 7342,
+        "pairs_with_efficacy_stop": 960,
+        "pairs_with_safety_stop": 528,
+        "pairs_all_trials_stopped": 2880
+      }
+    }
+  ]
+}

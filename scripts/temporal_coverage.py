@@ -53,8 +53,43 @@ def load_primekg_full(data_dir: Path):
         for member in node_id.split("_"):
             mondo_to_node.setdefault(f"MONDO_{int(member):07d}", set()).add(node_id)
     dd = kg[(kg.x_type == "drug") & (kg.y_type == "disease") & kg.relation.isin(DIRECT_RELATIONS)]
-    direct = {(d, n): r for d, n, r in zip(dd.x_id, dd.y_id, dd.relation)}
+    direct: dict[tuple[str, str], set[str]] = {}  # a pair can carry several relations
+    for d, n, r in zip(dd.x_id, dd.y_id, dd.relation):
+        direct.setdefault((d, n), set()).add(r)
     return drugs, mondo_to_node, direct
+
+
+def build_pairs(data_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Mapped OT clinical_indication pairs (index = OT pair id) with first-evidence dates,
+    plus the pair -> clinical_report link table (one row per linked report)."""
+    pk_drugs, mondo_to_node, direct = load_primekg_full(data_dir)
+    _, chembl_to_db, _ = load_ot(data_dir)
+    ot = data_dir / "opentargets_26.09_drug"
+    ci = pq.read_table(ot / "clinical_indication/00000000.parquet").to_pandas()
+    rep = pq.read_table(ot / "clinical_report/00000000.parquet",
+                        columns=["id", "source", "clinicalStage", "trialStartDate", "trialOverallStatus", "trialStopReasonCategories"]).to_pandas()
+
+    # --- mapped pairs
+    ci["pk_drugs"] = ci.drugId.map(lambda d: chembl_to_db.get(d, set()) & pk_drugs)
+    ci["pk_nodes"] = ci.diseaseId.map(lambda d: mondo_to_node.get(d, set()))
+    ci = ci[ci.pk_drugs.map(bool) & ci.pk_nodes.map(bool)].copy()
+    ci["pk_direct"] = [
+        sorted(set().union(*(direct.get((a, b), set()) for a in ds for b in ns))) for ds, ns in zip(ci.pk_drugs, ci.pk_nodes)
+    ]
+
+    # --- pair -> reports -> dates
+    links = ci[["id", "clinicalReportIds"]].explode("clinicalReportIds").rename(columns={"id": "pair", "clinicalReportIds": "report"})
+    rep["date"] = pd.to_datetime(rep.trialStartDate)
+    rep["valid"] = rep.date.between(MIN_DATE, RELEASE_DATE)
+    lr = links.merge(rep, left_on="report", right_on="id", how="left")
+    ct = lr[lr.source == "ClinicalTrials.gov"]
+    first_any = ct[ct.valid].groupby("pair").date.min()
+    first_ph2 = ct[ct.valid & ct.clinicalStage.isin(PH2_PLUS)].groupby("pair").date.min()
+    ci = ci.set_index("id")
+    ci["first_any"] = first_any
+    ci["first_ph2p"] = first_ph2
+    ci["has_any_report"] = ci.index.isin(lr.pair)
+    return ci, lr
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -65,36 +100,11 @@ def main(argv: list[str] | None = None) -> int:
     data_dir = args.data_dir.resolve()
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
-    pk_drugs, mondo_to_node, direct = load_primekg_full(data_dir)
-    _, chembl_to_db, _ = load_ot(data_dir)
-    ot = data_dir / "opentargets_26.09_drug"
-    ci = pq.read_table(ot / "clinical_indication/00000000.parquet").to_pandas()
-    rep = pq.read_table(ot / "clinical_report/00000000.parquet",
-                        columns=["id", "source", "clinicalStage", "trialStartDate"]).to_pandas()
-
-    # --- mapped pairs
-    ci["pk_drugs"] = ci.drugId.map(lambda d: chembl_to_db.get(d, set()) & pk_drugs)
-    ci["pk_nodes"] = ci.diseaseId.map(lambda d: mondo_to_node.get(d, set()))
-    ci = ci[ci.pk_drugs.map(bool) & ci.pk_nodes.map(bool)].copy()
-    ci["pk_direct"] = [
-        sorted({direct[(a, b)] for a in ds for b in ns if (a, b) in direct}) for ds, ns in zip(ci.pk_drugs, ci.pk_nodes)
-    ]
-
-    # --- pair -> reports -> dates
-    links = ci[["id", "clinicalReportIds"]].explode("clinicalReportIds").rename(columns={"id": "pair", "clinicalReportIds": "report"})
-    rep["date"] = pd.to_datetime(rep.trialStartDate)
-    rep["valid"] = rep.date.between(MIN_DATE, RELEASE_DATE)
-    lr = links.merge(rep, left_on="report", right_on="id", how="left")
+    ci, lr = build_pairs(data_dir)
     ct = lr[lr.source == "ClinicalTrials.gov"]
     n_ct_reports = ct.report.nunique()
     n_invalid = ct.loc[ct.date.notna() & ~ct.valid, "report"].nunique()
     n_missing = ct.loc[ct.date.isna(), "report"].nunique()
-    first_any = ct[ct.valid].groupby("pair").date.min()
-    first_ph2 = ct[ct.valid & ct.clinicalStage.isin(PH2_PLUS)].groupby("pair").date.min()
-    ci = ci.set_index("id")
-    ci["first_any"] = first_any
-    ci["first_ph2p"] = first_ph2
-    ci["has_any_report"] = ci.index.isin(lr.pair)
 
     n_pairs = len(ci)
     dated = ci.first_any.notna()

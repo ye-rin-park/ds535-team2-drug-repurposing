@@ -67,7 +67,7 @@
       "test_diseases": 1138,
       "test_diseases_ge3": 524,
       "test_in_primekg_direct": 258,
-      "test_in_primekg_indication": 117
+      "test_in_primekg_indication": 119
     },
     {
       "t_train": "2018-12-31",
@@ -80,7 +80,7 @@
       "test_diseases": 898,
       "test_diseases_ge3": 359,
       "test_in_primekg_direct": 165,
-      "test_in_primekg_indication": 94
+      "test_in_primekg_indication": 98
     },
     {
       "t_train": "2019-12-31",
@@ -93,7 +93,7 @@
       "test_diseases": 1008,
       "test_diseases_ge3": 446,
       "test_in_primekg_direct": 196,
-      "test_in_primekg_indication": 92
+      "test_in_primekg_indication": 93
     },
     {
       "t_train": "2019-12-31",
@@ -106,7 +106,7 @@
       "test_diseases": 783,
       "test_diseases_ge3": 306,
       "test_in_primekg_direct": 131,
-      "test_in_primekg_indication": 75
+      "test_in_primekg_indication": 76
     },
     {
       "t_train": "2020-12-31",
@@ -119,7 +119,7 @@
       "test_diseases": 876,
       "test_diseases_ge3": 348,
       "test_in_primekg_direct": 147,
-      "test_in_primekg_indication": 71
+      "test_in_primekg_indication": 72
     },
     {
       "t_train": "2020-12-31",
@@ -132,7 +132,7 @@
       "test_diseases": 672,
       "test_diseases_ge3": 237,
       "test_in_primekg_direct": 103,
-      "test_in_primekg_indication": 61
+      "test_in_primekg_indication": 62
     },
     {
       "t_train": "2021-12-31",
@@ -145,7 +145,7 @@
       "test_diseases": 734,
       "test_diseases_ge3": 244,
       "test_in_primekg_direct": 96,
-      "test_in_primekg_indication": 47
+      "test_in_primekg_indication": 48
     },
     {
       "t_train": "2021-12-31",
@@ -158,7 +158,7 @@
       "test_diseases": 558,
       "test_diseases_ge3": 168,
       "test_in_primekg_direct": 74,
-      "test_in_primekg_indication": 44
+      "test_in_primekg_indication": 45
     },
     {
       "t_train": "2022-12-31",
@@ -171,7 +171,7 @@
       "test_diseases": 621,
       "test_diseases_ge3": 198,
       "test_in_primekg_direct": 80,
-      "test_in_primekg_indication": 40
+      "test_in_primekg_indication": 41
     },
     {
       "t_train": "2022-12-31",
@@ -184,7 +184,7 @@
       "test_diseases": 484,
       "test_diseases_ge3": 141,
       "test_in_primekg_direct": 62,
-      "test_in_primekg_indication": 36
+      "test_in_primekg_indication": 37
     }
   ]
 }

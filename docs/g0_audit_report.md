@@ -18,7 +18,7 @@
 
 | 데이터 | 규모 | 판정 | 용도 / 처리 |
 | --- | --- | --- | --- |
-| PrimeKG `kg.csv` (공식 md5 일치) | 8,100,498행 = 4,050,249 관계 × 양방향, 노드 129,312 | **변환 후 재사용** | graph backbone. 약물-질병 직접 관계(indication 9,388 / off-label 2,568 / contraindication 30,675) 마스킹 필요 |
+| PrimeKG `kg.csv` (공식 md5 일치) | 8,100,498행 = 4,050,249 관계 × 양방향, 노드 129,375 (index 기준) | **변환 후 재사용** | graph backbone. 약물-질병 직접 관계(indication 9,388 / off-label 2,568 / contraindication 30,675) 마스킹 필요 |
 | OT `clinical_indication` | 86,451 쌍 | **변환 후 재사용** | 주 라벨(쌍, 최고 임상 단계) |
 | OT `clinical_report` | 289,954 보고서 | **변환 후 재사용** | 라벨 날짜(`trialStartDate`), 시험 상태, 중단 사유 분류 |
 | OT `drug_molecule` | 19,170 약물 | **그대로 재사용** | ChEMBL → DrugBank 매핑 |
@@ -71,7 +71,7 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 | `trialStartDate` = 사건일 | 공개 시점과 다를 수 있음 | 한계 명시 또는 CT.gov first-posted로 보완 |
 | OT association 점수 = 2026 snapshot | 특성으로 쓰면 미래 정보 | 사용 보류, timeseries 기반 pre-cutoff 특성만 검토 |
 | 미매핑 약물 (신약 후보, 항체 등) | 평가 범위 축소 | 재창출 범위로 명시 |
-| PrimeKG 노드 수 129,312 vs 논문 129,375 | 63개 차이 (미검증) | Day 3에 원인 확인 |
+| PrimeKG 중복 노드 63쌍 | 같은 NCBI ID의 옛/새 유전자 이름(61), anatomy(2). index 기준 노드 수는 논문과 동일(129,375) | 노드 키는 `x_index`; 병합 여부는 Seok Hwan과 결정 |
 | OT association part_1 미업로드 | association 5/14 파티션 없음 | 업로드 후 재감사 (현재 핵심 경로 아님) |
 | `/data` 디스크 99% 사용 | 대용량 해제 불가 | ZIP 무해제 읽기, 필요한 열만 저장 |
 
@@ -92,6 +92,6 @@ endpoint = 모든 단계의 신규 임상 진입. Phase 2+로 좁히면 약 2/3 
 
 ## 7. 다음 단계 (Ye Rin)
 
-- Day 3 (10/24): PrimeKG 노드 차이 확인, 날짜 없는 쌍과 중단 사유 분포(매핑 쌍 기준) 정리, G1 결정용 선택지별 수치 준비.
+- Day 3: G1 결정용 선택지별 수치 → [`artifacts/benchmark_v1/g1_options.md`](../artifacts/benchmark_v1/g1_options.md)
 - Day 4 (10/25): `protocol_v1.md` 작성·동결 (위 질문의 결정 기록).
 - Day 5~6 (10/26~27): `entity_map`, `evidence`, `pairs`, `splits`, `graph_train`, 누수 검사 → benchmark v1 인계(G2).

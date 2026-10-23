@@ -33,7 +33,7 @@
 
 - 다운로드 완료(10/22 23:13): PrimeKG `kg.csv` 공식 md5 일치, OT 26.09 `clinical_indication`·`clinical_report`·`drug_molecule`·`drug_mechanism_of_action`. 재현: `scripts/download_sources.sh`.
 - 전체 감사 재실행: 8개 파일 (`artifacts/benchmark_v1/data_audit.md`, `manifest.csv`). OT association part_1은 아직 미업로드.
-- PrimeKG: 8,100,498행(= 4,050,249 관계 × 양방향), 노드 129,312개(논문 129,375와 63 차이, 확인 필요). 약물 DrugBank, 질병 MONDO(+MONDO_grouped).
+- PrimeKG: 8,100,498행(= 4,050,249 관계 × 양방향), 노드 129,312개(논문 129,375와 63 차이 → Day 3에 해결). 약물 DrugBank, 질병 MONDO(+MONDO_grouped).
   - **누수 경로**: drug→disease 직접 관계 indication 9,388 / off-label 2,568 / contraindication 30,675 → `graph_train`에서 마스킹 또는 cutoff 이전만 유지.
 - ID 매핑 (`scripts/id_mapping_coverage.py` → `mapping_coverage.md`, `mapping_issues.csv`):
   - OT 임상 약물 11,378개 중 PrimeKG 매핑 3,090개(27.2%). UniChem으로도 동일 → 실제 부재. 매핑 약물은 대부분 승인 약물(2,471).
@@ -48,3 +48,15 @@
   - cutoff 후보(모든 단계 endpoint): 2020/2022-12 → test 신규 2,906쌍·876질병, 2021/2023-12 → 2,019쌍·734질병, 2022/2024-06 → 1,636쌍·621질병.
   - test 신규 쌍 중 PrimeKG에 이미 직접 관계가 있는 쌍 약 5% (예: 2020 시나리오 147쌍, indication 71) → 마스킹/제외 규칙 필요.
   - 한계: trialStartDate는 사건일(공개일 아님). cutoff 확정은 G1(10/25)에서 Jihyeon·Chanhyeok과.
+
+## Day 3 기록 (2026-10-23)
+
+- PrimeKG 노드 수: index 기준 129,375(논문과 일치). (id, type) 기준 63개 적은 것은 중복 노드 63쌍(유전자 61: 같은 NCBI ID의 옛/새 이름, anatomy 2). 약물·질병은 중복 없음 → 노드 키는 `x_index`.
+- 버그 수정: PrimeKG 직접 관계 사전이 같은 쌍의 여러 관계를 덮어쓰던 문제 (`temporal_coverage.py`). indication 일치 수가 1~4씩 증가, 전체 누수 수치는 불변.
+- `scripts/g1_options.py` → `g1_options.md/json` (단위: PrimeKG 쌍 32,042개):
+  - endpoint: 승인 endpoint는 날짜 부족으로 불가(APPROVAL 보고서 11,374건 중 날짜 10건). 모든 단계 vs Phase 2+ 비교표.
+  - 날짜 없는 쌍 3,405개, 그중 APPROVAL 2,504 → train known positive 포함 여부가 G1 질문.
+  - 후보: C1 PrimeKG 약물 7,957 vs C2 cutoff 이전 근거 약물 ≈2,850. test 신규 쌍의 99%가 C2 약물.
+  - 인기도: test 약물의 train degree 중앙값 25 vs 전체 3; test 쌍의 54%(2020)가 상위 10% 약물 → 인기도 baseline이 강할 것.
+  - 실패 근거: cutoff 이전 중단 시험이 있는 쌍 ≈7,000 (Negative 919, Safety 512, 모두 중단 2,781). repoDB 실패 → PrimeKG 쌍 1,916.
+  - 개념 쟁점: 진입 endpoint에서는 실패 쌍도 positive → endpoint 재정의 또는 실패를 ambiguity 특성으로만 사용 중 선택 필요.
