@@ -7,6 +7,7 @@ Temporal leakage와 popularity bias는 해석을 위한 통제 축이다.
 - 데이터/벤치마크 실행 지시서 (Ye Rin): [docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md](docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md)
 - Ye Rin 일자별 계획: [docs/ye_rin_day_plan.md](docs/ye_rin_day_plan.md)
 - **G0 데이터 감사 보고서**: [docs/g0_audit_report.md](docs/g0_audit_report.md)
+- **Benchmark protocol v1 (초안, 10/25 동결 예정)**: [docs/protocol_v1.md](docs/protocol_v1.md)
 - 협업 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 역할
