@@ -52,14 +52,14 @@
 | 팀원 | 할 일 |
 | --- | --- |
 | Ye Rin | 결정과 무관한 코드 작성: `entity_map`, `evidence` 테이블 생성<br>들어온 의견을 protocol 초안에 정리 |
-| Seok Hwan | synthetic fixture로 loader·forward 동작 확인<br>D7·D10 의견 |
-| Chanhyeok | evaluator 뼈대 + 손계산 테스트 (tie, positive 0개 질병, 후보 < K)<br>D6·D9 의견 |
+| Seok Hwan | synthetic fixture로 loader·forward 동작 확인<br>결정 7·10 의견 |
+| Chanhyeok | evaluator 뼈대 + 손계산 테스트 (tie, positive 0개 질병, 후보 < K)<br>결정 6·9 의견 |
 | Dongbeen | N0/N1/N2 명세 초안, degree bin 기준 제안<br>N2 proxy 후보 중 하나 선택 |
-| Jihyeon | D2·D8 의견, `documented_failure` 정의 검토<br>related work 검토표 양식 공유 |
+| Jihyeon | 결정 2·8 의견, `documented_failure` 정의 검토<br>related work 검토표 양식 공유 |
 
 **요청·확인**
 
-- 전원 → Ye Rin: protocol 결정 요약표 D1~D10에 의견 (메신저 또는 GitHub) (기한 10/24 23:59)
+- 전원 → Ye Rin: protocol 결정 요약표 결정 1~10에 의견 (메신저 또는 GitHub) (기한 10/24 23:59)
 - Dongbeen → Jihyeon: N2 proxy 후보의 임상적 타당성 확인 (기한 10/25 오전)
 - Chanhyeok → Ye Rin: 후보·split 파일에 필요한 열 목록 (기한 10/24)
 

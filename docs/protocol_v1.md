@@ -10,23 +10,23 @@
 
 | # | 항목 | 제안 | 대안 | 결정자 | 결정 |
 | --- | --- | --- | --- | --- | --- |
-| D1 | 시간 계약 수준 | **B: retrospective temporal-label** (라벨 시간만 검증, graph는 고정) | C: static pilot | 전원 | |
-| D2 | 주 endpoint | **모든 단계 신규 임상 진입** (CT.gov 최초 시험 시작일) | Phase 2+ 진입 (보조 분석으로 병행) | Jihyeon, Ye Rin | |
-| D3 | 날짜 | **t_train 2020-12-31 / t_val 2022-12-31 / t_test 2026-09-30** | 2021-12-31 / 2023-12-31 / 2026-09-30 | Ye Rin, Jihyeon, Chanhyeok | |
-| D4 | 날짜 없는 쌍 (3,405) | **train known positive로 포함**, 플래그로 구분 | 주 실험에서 제외 (민감도 분석) | Jihyeon, Chanhyeok | |
-| D5 | 평가 범위 | **PrimeKG에 있는 약물·질병만 (transductive)**, MONDO 매핑 질병만 | — | 전원 | |
-| D6 | 후보 약물집합 | **C2: t_train 이전 임상 근거가 있는 PrimeKG 약물 (≈2,848)** | C1: PrimeKG 약물 전체 7,957 (민감도) | Chanhyeok, Dongbeen | |
-| D7 | PrimeKG 직접 약물-질병 관계 | **학습 graph에서 전부 제거** (indication, off-label use, contraindication) | contraindication만 유지 (민감도) | Ye Rin, Seok Hwan | |
-| D8 | 실패 근거 사용 | **(b) 진입 endpoint 유지, 실패 근거는 ambiguity 특성으로만 사용** | (a) endpoint를 단계 진척으로 재정의 | Jihyeon, Dongbeen | |
-| D9 | 지표 | **질병별 macro Recall@K, NDCG@K (K=10,20,50), 보조 MRR**, filtered ranking | — | Chanhyeok | |
-| D10 | seed / 예산 | **seeds {0,1,2}**, encoder 1개, 조건 간 동일 예산 | 자원 부족 시 seed 0만 (예비 결과 표시) | Seok Hwan | |
+| 결정 1 | 시간 계약 수준 | **B: retrospective temporal-label** (라벨 시간만 검증, graph는 고정) | C: static pilot | 전원 | |
+| 결정 2 | 주 endpoint | **모든 단계 신규 임상 진입** (CT.gov 최초 시험 시작일) | Phase 2+ 진입 (보조 분석으로 병행) | Jihyeon, Ye Rin | |
+| 결정 3 | 날짜 | **t_train 2020-12-31 / t_val 2022-12-31 / t_test 2026-09-30** | 2021-12-31 / 2023-12-31 / 2026-09-30 | Ye Rin, Jihyeon, Chanhyeok | |
+| 결정 4 | 날짜 없는 쌍 (3,405) | **train known positive로 포함**, 플래그로 구분 | 주 실험에서 제외 (민감도 분석) | Jihyeon, Chanhyeok | |
+| 결정 5 | 평가 범위 | **PrimeKG에 있는 약물·질병만 (transductive)**, MONDO 매핑 질병만 | — | 전원 | |
+| 결정 6 | 후보 약물집합 | **C2: t_train 이전 임상 근거가 있는 PrimeKG 약물 (≈2,848)** | C1: PrimeKG 약물 전체 7,957 (민감도) | Chanhyeok, Dongbeen | |
+| 결정 7 | PrimeKG 직접 약물-질병 관계 | **학습 graph에서 전부 제거** (indication, off-label use, contraindication) | contraindication만 유지 (민감도) | Ye Rin, Seok Hwan | |
+| 결정 8 | 실패 근거 사용 | **(b) 진입 endpoint 유지, 실패 근거는 ambiguity 특성으로만 사용** | (a) endpoint를 단계 진척으로 재정의 | Jihyeon, Dongbeen | |
+| 결정 9 | 지표 | **질병별 macro Recall@K, NDCG@K (K=10,20,50), 보조 MRR**, filtered ranking | — | Chanhyeok | |
+| 결정 10 | seed / 예산 | **seeds {0,1,2}**, encoder 1개, 조건 간 동일 예산 | 자원 부족 시 seed 0만 (예비 결과 표시) | Seok Hwan | |
 
 ## 1. 과제 정의
 
 - **질의(query):** 질병 `d` (PrimeKG 질병 노드)
 - **출력:** 후보 약물 집합에 대한 점수 순위, Top-K
 - **예측 시점:** t_train. 모델은 t_train까지 알려진 정보만 사용한다.
-- **정답:** (t_val, t_test] 구간에 **처음으로** 임상 근거가 생긴 (약물, 질병) 쌍 (D2 endpoint 기준)
+- **정답:** (t_val, t_test] 구간에 **처음으로** 임상 근거가 생긴 (약물, 질병) 쌍 (결정 2 endpoint 기준)
 - **범위:** 이미 graph에 있는 약물의 새 적응증 → 약물 재창출. PrimeKG에 없는 신약 후보 물질은 범위 밖이다 (OT 임상 약물 중 PrimeKG 매핑은 27%, 대부분 승인 약물).
 
 **연구 질문 (지시서 1절):** 미관측 쌍을 모두 negative로 취급할 때와, cutoff 이전 근거로 정의한 ambiguity를 반영해 sampling/weighting할 때 순위 성능·안정성·인기도별 결과가 어떻게 달라지는가.
@@ -51,13 +51,13 @@
 - 쌍의 **최초 근거일** = 연결된 ClinicalTrials.gov 보고서 `trialStartDate`의 최솟값.
 - 유효 범위: 1990-01-01 ~ 2026-09-30. 범위 밖이거나 비어 있는 날짜는 무시한다 (보고서 193건 범위 밖, 1,084건 결측).
 - **한계:** 시험 시작일은 사건일이며 공개일이 아니다. 공개일(first posted)은 사용하지 않는다. 필요하면 민감도 분석에서 CT.gov API로 보충한다.
-- **날짜 없는 쌍:** DailyMed·TTD·ATC 등 label 출처에만 근거가 있는 쌍 (3,405개, 그중 APPROVAL 2,504). D4에 따라 처리하며 test 사건으로는 쓰지 않는다.
+- **날짜 없는 쌍:** DailyMed·TTD·ATC 등 label 출처에만 근거가 있는 쌍 (3,405개, 그중 APPROVAL 2,504). 결정 4에 따라 처리하며 test 사건으로는 쓰지 않는다.
 
-### 3.2 분할 (제안 D3 기준)
+### 3.2 분할 (제안 결정 3 기준)
 
 | 구간 | 정의 | PrimeKG 쌍 수 |
 | --- | --- | ---: |
-| train positive | 최초 근거일 ≤ 2020-12-31, + 날짜 없는 쌍 (D4) | 23,792 + 3,405 = 27,197 |
+| train positive | 최초 근거일 ≤ 2020-12-31, + 날짜 없는 쌍 (결정 4) | 23,792 + 3,405 = 27,197 |
 | validation 신규 | 2020-12-31 < 최초 근거일 ≤ 2022-12-31 | 2,030 |
 | test 신규 | 2022-12-31 < 최초 근거일 ≤ 2026-09-30 | 2,815 (후보 C2 안: 2,783) |
 | test 질병 | test 신규가 1개 이상인 질병 | 838 (train positive 있는 질병 740) |
@@ -82,7 +82,7 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 
 ## 4. 학습 graph (`graph_train`)
 
-- PrimeKG 전체 관계에서 **약물→질병 직접 관계를 제거**한다 (D7).
+- PrimeKG 전체 관계에서 **약물→질병 직접 관계를 제거**한다 (결정 7).
   - indication 9,388 / off-label use 2,568 / contraindication 30,675 (방향 1개 기준)
   - 이유: 날짜를 알 수 없고 라벨과 겹친다. OT 임상 쌍과 일치하는 것이 indication 2,225, off-label 435, contraindication 656개다. test 신규 쌍 중 약 150개(OT 쌍 기준 147)가 graph에 이미 직접 관계로 있었다.
 - train positive는 graph의 edge가 아니라 **별도 라벨 파일**로 제공한다. graph에 넣을지는 모델 담당(Seok Hwan)이 학습 중 masking 방식과 함께 정한다.
@@ -92,13 +92,13 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 
 | 상태 | 이 프로토콜에서의 정의 |
 | --- | --- |
-| `positive` | D2 endpoint 근거가 관측된 쌍. 구간은 최초 근거일로 배정 |
+| `positive` | 결정 2 endpoint 근거가 관측된 쌍. 구간은 최초 근거일로 배정 |
 | `unlabeled` | t_train까지 OT 임상 근거가 없는 (후보 약물, 평가 질병) 쌍. **true negative로 단정하지 않는다** |
 | `ambiguous_proxy` | unlabeled 중 t_train 이전 특성이 모호성을 시사하는 부분집합 (정의는 6절 N2) |
 | `documented_failure` | t_train 이전 CT.gov 시험이 모두 중단되었고, 중단 사유에 `Negative` 또는 `Safety_Sideeffects`가 있는 쌍. repoDB 실패 상태는 보조 근거 |
-| `unknown_time_or_mapping` | 날짜 없음(D4에서 제외를 택할 경우) 또는 매핑 실패 |
+| `unknown_time_or_mapping` | 날짜 없음(결정 4에서 제외를 택할 경우) 또는 매핑 실패 |
 
-**D8 제안 (b):** 진입 endpoint에서는 시험이 실패한 쌍도 이미 임상에 진입했으므로 `positive`다. 그래서 `documented_failure`를 negative 라벨로 바꾸지 않는다. 대신 다음 용도로만 쓴다.
+**결정 8 제안 (b):** 진입 endpoint에서는 시험이 실패한 쌍도 이미 임상에 진입했으므로 `positive`다. 그래서 `documented_failure`를 negative 라벨로 바꾸지 않는다. 대신 다음 용도로만 쓴다.
 - 약물·질병 수준 ambiguity 특성 (예: 약물의 다른 적응증 실패 이력)
 - 보조 분석 (Phase 2+ endpoint, 실패 사례 검토)
 
@@ -124,7 +124,7 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 
 ## 7. 평가
 
-- **후보:** 질병별 후보 = C2 약물에서 filtered positive를 제외한 집합 (D6). 모든 모델·조건에 같은 candidate ID를 사용한다.
+- **후보:** 질병별 후보 = C2 약물에서 filtered positive를 제외한 집합 (결정 6). 모든 모델·조건에 같은 candidate ID를 사용한다.
 - **평가 질병:** 해당 구간 신규 positive가 1개 이상인 질병. positive가 0인 질병은 macro 평균에서 제외하고 그 수를 보고한다.
 - **지표:** 질병별 Recall@K, NDCG@K (binary relevance, K = 10, 20, 50), MRR. 질병 macro 평균.
 - **결과 분할 보고:** warm(train positive 있음) / cold 질병, 약물 인기도 구간별 성능과 표본 수.
