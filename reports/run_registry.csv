@@ -1,0 +1,6 @@
+run_id,code_hash,data_version,config,seed,condition,metric,status,failure_reason
+popularity_N0_temporal_seed0,7c8e6e8,benchmark_v1.1_20261027,models/popularity split_mode=temporal,0,N0,"n/a (evaluator 미실행, AUROC는 outputs/checkpoints 참고)",완료,
+rgcn_N0_temporal_seed0,7c8e6e8,benchmark_v1.1_20261027,models/rgcn split_mode=temporal,0,N0,"n/a (evaluator 미실행, AUROC는 outputs/checkpoints 참고)",완료,
+degree_product_N0_temporal_seed0,7c8e6e8,benchmark_v1.1_20261027,models/degree_product split_mode=temporal,0,N0,"n/a (evaluator 미실행, AUROC는 outputs/checkpoints 참고)",완료,
+bprmf_N0_temporal_seed0,7c8e6e8,benchmark_v1.1_20261027,models/bprmf split_mode=temporal,0,N0,"n/a (evaluator 미실행, AUROC는 outputs/checkpoints 참고)",완료,
+lightgcn_N0_temporal_seed0,7c8e6e8,benchmark_v1.1_20261027,models/lightgcn split_mode=temporal,0,N0,"n/a (evaluator 미실행, AUROC는 outputs/checkpoints 참고)",완료,
