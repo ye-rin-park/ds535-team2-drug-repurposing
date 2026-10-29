@@ -1,0 +1,11 @@
+run_id: lightgcn_N0_temporal_seed0
+encoder: lightgcn
+sampler: N0_temporary (sampling/ 미구현 - negative_sampling.py placeholder)
+split_mode: temporal
+seed: 0
+data_version: benchmark_v1.1_20261027
+candidate_version: C2_local_v1.1 (팀 candidates.parquet 미수신 - diseases.parquet val_query|test_query로 재현한 잠정 후보집합)
+code_hash: 7c8e6e8
+n_query_diseases: 1026
+n_candidates: 2852
+n_rows: 2926152

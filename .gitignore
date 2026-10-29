@@ -18,7 +18,6 @@ artifacts/**/*.csv
 !artifacts/**/label_resolution_log.csv
 
 # Experiment outputs
-runs/
 outputs/
 wandb/
 mlruns/
