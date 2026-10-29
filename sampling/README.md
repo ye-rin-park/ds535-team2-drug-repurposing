@@ -16,6 +16,6 @@ sample_negatives(train_pairs, train_pair_features, n_neg: int, seed: int) -> Dat
 ```
 
 ## 원칙
-- `artifacts/benchmark_v1/train_pair_features.parquet` 등 **cutoff 이전 정보만** 사용
+- `train_pair_features.parquet`(N1/N2용 degree/exposure/ambiguity feature) 등 **cutoff 이전 정보만** 사용 — 이 파일은 아직 미생성(`artifacts/benchmark_v1/handoff.md` 5절). 그때까지는 `pairs.parquet`(`split=="train"`), `drugs.parquet`(`train_degree`, `train_degree_dated`), `diseases.parquet`(`n_train_pos`), `drug_targets.parquet`/`disease_genes.parquet`(PrimeKG 2021-06 snapshot, t_train 이전)로 직접 구성 가능
 - cutoff 당시 known positive만 negative에서 제외 (미래 positive 제외 금지)
 - 조건 간 negative 수 또는 유효 loss 규모를 맞추고, 차이가 있으면 기록
