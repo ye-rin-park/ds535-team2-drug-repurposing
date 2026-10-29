@@ -2,18 +2,39 @@
 
 **담당:** Seok Hwan Yoon · 리뷰: Dongbeen (sampler 연결), Ye Rin (데이터 입력)
 
-## 입력
-- `artifacts/benchmark_v1/graph_train.parquet`: 학습 그래프 (`head_id, relation, tail_id, ...`)
-- `artifacts/benchmark_v1/splits.parquet`에서 `split == "train"`인 positive pair만 사용
-- negative는 직접 만들지 않고 `sampling/`의 sampler를 호출 (N0/N1/N2 비교를 위해)
+## 입력 (실제 파일명은 `artifacts/benchmark_v1/handoff.md` 3절 대응표 참고 — `candidates.parquet`/`splits.parquet`라는 별도 파일은 없음)
+- `graph_train.parquet`: 학습 그래프 (`x_index, y_index, relation, display_relation`). drug-disease 직접 관계 3종은 이미 제거되어 있음
+- `pairs.parquet`의 `split == "train"` 행만 positive pair로 사용 (`load_benchmark.train_positives()`)
+- negative는 직접 만들지 않고 `sampling/`의 sampler를 호출 (N0/N1/N2 비교를 위해) — `sampling/` 미구현 시점에는 로컬 placeholder(N0만) 사용 가능, run의 `config.yaml`에 명시할 것
 
 held-out(validation/test) outcome이 들어 있는 파일은 학습 코드에서 읽지 않는다.
 
 ## 출력
 - `runs/<run_id>/scores.parquet`: `disease_id, drug_id, score` (+ `candidate_version`)
-  - `artifacts/benchmark_v1/candidates.parquet`의 모든 (질병, 후보 약물) 쌍에 대해 점수를 낸다
+  - `drugs.parquet`의 `in_C2`(주 후보집합) 또는 `in_C1` 기준 후보 약물 전체 × 평가 대상 질병(`diseases.parquet`의 `val_query`/`test_query`) 모든 쌍에 대해 점수를 낸다
 - `runs/<run_id>/config.yaml`: encoder, sampler 조건, seed, 예산, data/code hash
 - 실행 1건마다 `reports/run_registry.csv`에 한 줄 추가 (`runs/`는 git 제외)
 
 ## 비교 원칙
 N0/N1/N2 사이에서 encoder, train positive, 후보집합, negative 수, seed 집합, 학습 예산을 동일하게 유지한다.
+
+## 현재 모델 목록 (2026-10-29 기준, `PROGRESS_REPORT_OUTLINE.md` [4]/[5] 분류 기준)
+
+구현 코드는 전부 N0(uniform unlabeled, 임시 — `sampling/` 미구현) 기준이며, 아직 이 저장소 `models/`로 이관 전(개인 작업 폴더 `src/`에 있음). 수치는 pooled 3-seed test AUROC, 질병 단위 cluster bootstrap 95% CI.
+
+| 모델 | 구분 | 상태 | temporal | random_matched |
+| --- | --- | --- | --- | --- |
+| Popularity | 규칙 기반 | **최종 확정** | 0.8453 [0.8345, 0.8557] | 0.8352 [0.8173, 0.8517] |
+| Degree-product | 규칙 기반 | **최종 확정** (전체 그래프 degree 재정의 가설 기각, 원 정의 유지) | 0.7324 [0.7182, 0.7463] | 0.7615 [0.7450, 0.7773] |
+| R-GCN + DistMult decoder | 그래프 인코더 (전체 KG, 27 relation) | 임시 (N0 교체 대기) | 0.8676 [0.8578, 0.8771] | 0.8934 [0.8843, 0.9026] |
+| BPR-MF | 이분 그래프 CF, 구조 없음 (대조군) | 임시 (N0 교체 대기) — R-GCN과 CI 겹침 | 0.8552 [0.8454, 0.8652] | 0.9029 [0.8930, 0.9129] |
+| LightGCN | 이분 그래프 CF, propagation만 (대조군) | 임시 (N0 교체 대기) — R-GCN과 CI 겹침 | 0.8487 [0.8368, 0.8604] | 0.8984 [0.8883, 0.9085] |
+| TransE (KGE, PyKEEN) | 그래프 인코더 (전체 KG, 단일 relation) | 재튜닝 완료(30 epoch) — Popularity 미만 | 0.6848 [0.6751, 0.6943] | 0.7057 [0.6959, 0.7165] |
+| DistMult (KGE, PyKEEN) | 그래프 인코더 (전체 KG, 단일 relation) | 재튜닝 완료(30 epoch) — Popularity 미만 | 0.6251 [0.6156, 0.6341] | 0.6271 [0.6176, 0.6373] |
+| RotatE, ComplEx | KGE | 미착수 | — | — |
+| item-kNN disease-similarity voting | 규칙 기반 | 미착수 | — | — |
+| DWPC형 path 점수 (유전적 근거) | 경로 기반 | 미착수 | — | — |
+| HGT, TxGNN | 그래프 인코더 | 미착수 (11/8 이후) | — | — |
+| Popularity-aware debiasing 경쟁자 (Meng et al. 2025) | 처방적 전략 | 미착수 | — | — |
+
+**핵심 발견 (BPR-MF/LightGCN vs R-GCN)**: 배경 KG(27 relation)를 전혀 쓰지 않는 BPR-MF/LightGCN이 전체 KG를 쓰는 R-GCN과 CI가 겹칠 만큼 동등하거나(random_matched에서는 근소 우위) 비슷하다 — "모델 이득이 KG 구조 자체보다 단순 drug-disease 협업 필터링에서 온다"는 잠정 결론. 상세는 `PAPER_RESULTS_NARRATIVE.md` R3 및 분기 E, `PROGRESS_LOG.md` 2026-10-29 항목 참고.
