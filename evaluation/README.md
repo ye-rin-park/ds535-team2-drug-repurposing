@@ -2,8 +2,19 @@
 
 **담당:** Chanhyeok Park · 리뷰: Ye Rin (후보·split), Seok Hwan (score 입력)
 
-현재 상태: `ranking-v1-draft` 구현. 실제 benchmark 후보·split·모델 score 인계 전이며,
-synthetic fixture로만 검증했다. 팀 protocol 동결 또는 실데이터 성능 검증 완료를 의미하지 않는다.
+현재 상태: `ranking-v1-draft` 구현, synthetic fixture로 검증했다.
+2026-11-01에 최신 main을 반영했다. 실제 데이터는 benchmark v1.1이며 아래 입력 대응을 사용한다.
+실제 패키지와 모델 score의 로컬 수령·로드 검증, 팀 protocol 동결은 아직 완료하지 않았다.
+
+## 실제 benchmark 입력
+
+[handoff](../artifacts/benchmark_v1/handoff.md) 3절 기준으로 별도 `candidates.parquet`/`splits.parquet`는 없다.
+- `runs/<run_id>/scores.parquet`: `disease_id, drug_id, score` (ID 공간 확인 필요)
+- `data/pairs.parquet`: 관측 positive와 `split` 열
+- `data/drugs.parquet`: `in_C1`/`in_C2` 후보 약물 플래그
+- `data/diseases.parquet`: `val_query`/`test_query` 질의 질병 플래그
+- 공용 `load_benchmark.py`는 패키지에 포함되며 Git에는 없다. 실제 로더와의 일치 검사는 수령 후 진행한다.
+
 
 ## 찬혁이 지금 할 일 (2026-10-26 기준)
 
