@@ -1,6 +1,7 @@
 # 추가 평가 실행 안내 — filters, R4, 통계, 층별 분석
 
-현재 코드: `ranking-v3-filters`. v1.1은 실제 패키지·기준선으로 검증했다.
+현재 코드: `ranking-v4-final`. [11/01 평가 규칙](../docs/evaluation_protocol_20261101.md) 확정, 기본 프로필 `all-positive-index`.
+v1.1은 실제 패키지·기준선으로 검증했다.
 v1.2는 제공된 발표자료의 스키마/로더 API를 기준으로 구현하고 가상 데이터로 검증했다.
 **실제 v1.2 패키지, 학습 모델 scores, random_matched 실제 split, 유전적 근거 태그는 아직 수령하지 않았다.**
 가상 데이터 테스트 성공을 해당 실험 완료로 해석하지 않는다.
@@ -24,8 +25,8 @@ v1.2는 제공된 발표자료의 스키마/로더 API를 기준으로 구현하
 ```
 
 `ACTUAL_RUN`과 경로는 실제 파일로 교체한다. config의 data/candidate version·condition·seed는 실제 학습과 같아야 한다.
-`all-positive-index`는 기존 `v1.1-rc`와 같은 수학적 규칙을 버전 중립 이름으로 표현한 선택지다.
-여전히 팀 최종 합의 표기를 자동 생성하지 않는다. 하나의 비교표에서는 한 프로필만 사용한다.
+`all-positive-index`는 평가 담당이 확정한 기본값이며 기존 `v1.1-rc`와 수학적 규칙이 같다.
+이 확정이 v1.2 실제 패키지 검증이나 주 데이터 버전 결정을 뜻하지 않는다. 하나의 비교표에서는 한 프로필/코드 버전만 사용한다.
 
 기본 출력은 `known_unknown/{validation,test}`, `known/{validation,test}`, `none/{validation,test}`다.
 `--filters known+unknown known` 등으로 명시적으로 범위를 줄일 수 있다.
@@ -130,7 +131,7 @@ YAML manifest는 `evaluate-run`에 넘길 인자 목록들의 리스트다. 각 
 약물/질병 인기도는 해당 run의 train positive만 사용하며 입력 train hash를 대조한다.
 0은 cold, 나머지는 train 분포 분위로 묶고 동률 degree를 나누지 않는다. cold는 임상 train 관계 0개이지 graph에 없는 노드라는 뜻이 아니다.
 
-4개 bin/질병 10개 미만 숨김은 **변경 가능한 분석 제안값**이다. 팀 확정으로 표시하지 않는다.
+4개 bin/질병 10개 미만 숨김은 **11/01 확정한 평가용 진단 기본값**이다. sampler의 학습 bin과는 별도다.
 표본 수와 숨김 사유는 보존한다. 같은 질병은 여러 셀에 나타날 수 있어 셀 평균을 전체 macro로 해석하면 안 된다.
 각 실행의 bootstrap이며 여러 seed를 합친 CI가 아니다. 모델 간 층별 lift 차이는 같은 질병을 짝지어 계산한다.
 CSV·SVG·PNG를 생성하고, 0점 기준선에 대한 비율 lift는 비워 둔다.

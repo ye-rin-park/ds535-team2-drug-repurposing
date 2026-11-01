@@ -60,7 +60,7 @@ pd.DataFrame({
   --run-config runs/rgcn_N0_temporal_seed0/config.yaml \
   --condition N0_temporary \
   --score-id-space index \
-  --protocol-profile v1.1-rc \
+  --protocol-profile all-positive-index \
   --out-dir outputs/rgcn_N0_temporal_seed0_eval
 ```
 
@@ -92,14 +92,14 @@ outputs/<평가 폴더>/
 실패 시 종료 코드 2와 오류 메시지를 확인한다. 결과 폴더가 이미 있으면 덮어쓰지 않으므로 새 폴더 이름을 쓴다.
 metadata 오류는 평가 폴더를 만들기 전에 거부하고, 변환/평가 중 실패는 `run_manifest.json`에 남긴다.
 
-찬혁에게는 우선 **scores.parquet + config.yaml**을 전달하면 된다. 직접 평가했다면 평가 출력 폴더도 함께 공유한다.
+찬혁에게 **scores.parquet + config.yaml**을 전달하거나, 직접 평가한 경우 원본 config와 provenance를 포함한 **평가 출력 폴더**를 공유하면 된다.
 `runs/*/scores.parquet`는 이제 Git 추적 가능하다. 원본 benchmark와 `outputs/`는 git 제외이므로
 Drive 파일 또는 접근 가능한 경로로 전달해도 된다. 실제 공유 전에 `git status`에서 score가 포함됐는지 확인한다.
 
 ## 5. 해석·남은 확인
 
-- 이번 기본 결과의 `v1.1-rc`는 후보 밖 positive를 분모에 포함하고 숫자 index로 동점을 처리한다.
-- 찬혁의 10/29 제안과 차이가 있어 `chanhyeok-draft`도 별도 구현했으며 두 결과를 섞지 않는다.
-- 모델 선택에 validation NDCG@20을 쓸지, 최종 edge-case 규칙은 팀 기록으로 확정해야 한다.
-- train-only popularity 구간·cold-start·근거 태그별 분석 코드가 추가됐다. 기본 bin/최소 표본 기준은 분석 제안이며 동빈님 구간 정의와 맞춰야 한다.
+- [11/01 확정 규칙](../docs/evaluation_protocol_20261101.md)의 `all-positive-index`가 기본값이다. 후보 밖 positive를 분모에 포함하고 숫자 index로 동점을 처리하며, 정답이 전부 후보 밖인 질병도 0점으로 포함한다.
+- `v1.1-rc`는 같은 수학의 과거 재현용, `chanhyeok-draft`는 이전 제안의 민감도 분석용이다. 다른 프로필/코드 버전 결과는 섞지 않는다.
+- 향후 checkpoint 선택은 validation macro NDCG@20 최대화, 동률이면 더 이른 epoch로 고정한다. 기존 checkpoint는 실제 선택 기준을 config/인계에 기록하며 소급 변경했다고 주장하지 않는다.
+- 평가용 popularity 그림은 train 양의 degree 4분위 + cold, 질병 10개 미만 셀 숨김을 사용한다. 이는 동빈님 학습 sampler bin을 변경하지 않는다.
 - [실제 기준선 결과](../reports/baseline_v11_summary.csv), [평가 규칙 상세](README.md), [보고서 초안](../reports/chanhyeok_progress_report_draft.md).

@@ -19,7 +19,7 @@ from .benchmark import load_v11_package, normalize_v11_scores, prepare_v11, prep
 from .bundle import write_bundle, load_bundle
 from .filters import FILTER_MODES, pair_table, resolve_filter
 from .checks import check_inputs, render_check_report
-from .ranking import evaluate
+from .ranking import DEFAULT_PROTOCOL_PROFILE, PROTOCOL_PROFILES, evaluate
 from .reporting import append_registry, comparison_tables, write_json
 from .schema import PAIR, candidates_table, file_hash, identifiers, read_table, scored_candidates, splits_table
 
@@ -59,7 +59,7 @@ def nonnegative(value: str) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Team 2 shared ranking evaluation (draft protocol)")
+    parser = argparse.ArgumentParser(description="Team 2 shared ranking evaluation (evaluation rules finalized 2026-11-01)")
     sub = parser.add_subparsers(dest="action", required=True)
     export = sub.add_parser("evaluate-run", help="Check a model export and evaluate validation/test in one command")
     source = export.add_mutually_exclusive_group(required=True)
@@ -68,7 +68,8 @@ def build_parser() -> argparse.ArgumentParser:
     for name in ("scores", "run-config", "condition", "out-dir"):
         export.add_argument(f"--{name}", required=True)
     export.add_argument("--score-id-space", choices=["index", "source-id"], required=True)
-    export.add_argument("--protocol-profile", choices=["chanhyeok-draft", "v1.1-rc", "all-positive-index"], required=True)
+    export.add_argument("--protocol-profile", choices=PROTOCOL_PROFILES, default=DEFAULT_PROTOCOL_PROFILE,
+                        help="Default: all-positive-index (finalized); other profiles reproduce earlier runs")
     export.add_argument("--universe", choices=["C1", "C2", "C2_incl_unknown"], default="C2")
     export.add_argument("--filters", choices=FILTER_MODES, nargs="+")
     export.add_argument("--data-kind", choices=["fixture", "benchmark"], default="benchmark")
@@ -116,7 +117,8 @@ def build_parser() -> argparse.ArgumentParser:
     evaluation.add_argument("--seed", type=nonnegative, required=True)
     evaluation.add_argument("--split", choices=["validation", "val", "test"], required=True)
     evaluation.add_argument("--ks", type=int, nargs="+", default=[10, 20, 50])
-    evaluation.add_argument("--protocol-profile", choices=["chanhyeok-draft", "v1.1-rc", "all-positive-index"], default="chanhyeok-draft")
+    evaluation.add_argument("--protocol-profile", choices=PROTOCOL_PROFILES, default=DEFAULT_PROTOCOL_PROFILE,
+                            help="Default: all-positive-index (finalized); other profiles reproduce earlier runs")
     evaluation.add_argument("--split-mode", choices=["temporal", "random_matched"], default="temporal")
     evaluation.add_argument("--endpoint", default="any_phase")
     evaluation.add_argument("--filter-mode", choices=FILTER_MODES, default="historical")
@@ -439,13 +441,13 @@ def run_demo(out_dir: str) -> None:
     """Small fixture exercises ties, filtering, warm/cold, and candidate coverage."""
     out = fresh_directory(out_dir)
     (out / "FIXTURE_ONLY.txt").write_text("Synthetic code validation only. Not a research result.\n", encoding="utf-8")
-    candidates = pd.DataFrame([(d, r) for d in ("warm", "cold", "no_positive") for r in ("A", "B", "C", "D", "E")], columns=PAIR)
+    candidates = pd.DataFrame([(d, r) for d in ("warm", "cold", "no_positive") for r in ("1", "2", "3", "4", "5")], columns=PAIR)
     candidates["candidate_version"] = "fixture-candidates-v1"
-    splits = pd.DataFrame([("warm", "A", "train"), ("history", "B", "train"),
-                           ("warm", "B", "validation"), ("cold", "E", "validation"),
-                           ("warm", "C", "test"), ("warm", "D", "test"),
-                           ("cold", "A", "test"), ("cold", "OUTSIDE", "test"),
-                           ("outside_disease", "A", "test")], columns=PAIR + ["split"])
+    splits = pd.DataFrame([("warm", "1", "train"), ("history", "2", "train"),
+                           ("warm", "2", "validation"), ("cold", "5", "validation"),
+                           ("warm", "3", "test"), ("warm", "4", "test"),
+                           ("cold", "1", "test"), ("cold", "99", "test"),
+                           ("outside_disease", "1", "test")], columns=PAIR + ["split"])
     candidates.to_parquet(out / "candidates.parquet", index=False)
     splits.to_parquet(out / "splits.parquet", index=False)
     commands = [["prepare-train", "--splits", str(out / "splits.parquet"), "--out", str(out / "train_pairs.parquet")]]

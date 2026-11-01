@@ -2,7 +2,9 @@
 
 **담당:** Chanhyeok Park · 리뷰: Ye Rin (후보·split), Seok Hwan (score 입력)
 
-현재 상태: `ranking-v3-filters`. 2026-11-01 최신 main 반영, 실제 benchmark v1.1 수령·checksum 검증·공용 로더 연결 완료.
+현재 상태: `ranking-v4-final`. **2026-11-01 찬혁 담당 평가 규칙 확정**, 기본 프로필 `all-positive-index`.
+[확정 규칙·모델 선택 기준·남은 인계](../docs/evaluation_protocol_20261101.md).
+실제 benchmark v1.1 수령·checksum 검증·공용 로더 연결 완료.
 기본 평가와 입력 변환을 검증했다. 실제 모델 전체 후보 scores는 아직 수령하지 못했다.
 
 **추가 구현(11/01):** v1.2 Known/Unknown 필터 3종·패키지 adapter, 실제 분할 export를 받는
@@ -22,7 +24,7 @@ v1.1 기준선 8건은 실제 재검증했고 v1.2 adapter와 random_matched 연
 - 모델 score: `disease_index, drug_index, score`를 권장한다. 기존 `disease_id, drug_id, score`도 ID 공간을 명시하면 지원한다.
 - 별도 `candidates.parquet`/`splits.parquet`는 원본 패키지에 없다. 아래 준비 명령이 evaluator용으로 내보낸다.
 - 현재 남은 핵심 작업: Seok Hwan의 N0~N3 모델 score를 같은 evaluator로 평가하고, Dongbeen의 인기도 구간 분석과 연결한다.
-- 10/30 회의에서 Recall/NDCG@10/20/50 + 보조 MRR, N0~N3 2×2는 유지하기로 했다. 모델 선택 NDCG 기준은 Seok Hwan 검토 사항이다.
+- 10/30 합의의 Recall/NDCG@10/20/50 + 보조 MRR, N0~N3 2×2를 유지한다. 11/01 평가 담당이 validation macro NDCG@20을 향후 모델 선택 기준으로 확정했다. 기존 checkpoint의 실제 선택 이력은 Seok Hwan이 제공한다.
 - Progress report 제출은 **11/8**. 11/2·11/5는 기존 내부 준비 목표다.
 
 [현황·실제 결과·남은 입력](../reports/status/2026-11-01_chanhyeok.md),
@@ -73,8 +75,9 @@ validation은 train positive, test는 train+validation positive를 필터한다.
 미래 positive를 앞 구간 후보에서 미리 제외하지 않는다. MRR은 전체 순위의 첫 정답 역수다.
 작은 후보집합은 effective K=min(K, 필터 후 후보 수)를 쓴다.
 
-**서로 다른 기록을 하나의 확정안으로 합치지 않는다.** 10/27 protocol의 잠정안과 10/29 찬혁 제안이 달라
-`--protocol-profile`로 명시적으로 구분했다. 지표 구성에 대한 10/30 합의만으로 edge-case까지 합의됐다고 간주하지 않았다.
+**11/01 확정:** 전체 정답 기준·숫자 index 동점을 기본값으로 채택했다.
+10/29 제안은 명시적으로 선택하는 과거 재현/민감도 프로필로만 남긴다.
+다음 표의 `v1.1-rc` 수학적 규칙이 최종 `all-positive-index`와 같다.
 
 | 프로필 | `v1.1-rc` | `chanhyeok-draft` |
 | --- | --- | --- |
@@ -86,9 +89,11 @@ validation은 train positive, test는 train+validation positive를 필터한다.
 | 해당 구간 정답이 전혀 없는 질병 | 제외 | 제외 |
 
 NDCG ideal 길이는 min(K, 해당 프로필의 positive 수, 필터 후 후보 수)다.
-RC의 NDCG 및 후보 밖 정답만 있는 질병 처리는 **전체 positive를 세는 원칙을 일관되게 적용한 구현 해석**이며 팀 최종 확인 전이다.
-CLI 기본값은 기존 호출 호환을 위해 `chanhyeok-draft`다. **v1.1 RC 결과를 재현할 때 반드시 `--protocol-profile v1.1-rc`를 준다.**
-`all-positive-index`는 RC와 같은 수학적 규칙의 버전 중립 선택지다. 이름이 다른 프로필도 자동으로 혼합하지 않는다.
+NDCG 및 후보 밖 정답만 있는 질병의 0점 포함까지 11/01 평가 담당이 확정했다.
+Python API·`evaluate`·`evaluate-run` 기본값은 **`all-positive-index`**다.
+이전 호출의 기본값이 바뀌므로 과거 제안을 재현하려면 `--protocol-profile chanhyeok-draft`를 명시한다.
+숫자 모양만 보고 ID 공간을 추측하지 않는다. source ID는 adapter로 전역 index에 매핑한다.
+`v1.1-rc`는 과거 결과 재현용으로 남기며 이름/코드 hash가 다른 결과를 자동 혼합하지 않는다.
 프로필은 summary의 rules에 저장되며 서로 다른 프로필 결과는 자동 비교표에서 혼합할 수 없다.
 11/01 실제 기준선은 RC로 먼저 계산했고, popularity에 대해 draft 규칙의 영향도 별도 계산했다.
 두 규칙의 결과를 본 뒤 더 높은 쪽을 주 결과로 고르는 용도로 쓰지 않는다.
@@ -143,7 +148,7 @@ EVAL_CANDIDATE_VERSION='C2_benchmark_v1.1'
   --splits outputs/evaluation_v11/inputs/splits.parquet \
   --candidate-version "$EVAL_CANDIDATE_VERSION" --data-version benchmark_v1.1_20261027 \
   --split validation --run-id shared_popularity_v11_s0 --model popularity \
-  --condition baseline --seed 0 --data-kind benchmark --protocol-profile v1.1-rc \
+  --condition baseline --seed 0 --data-kind benchmark --protocol-profile all-positive-index \
   --out-dir outputs/evaluation_v11/popularity_s0/validation
 ```
 

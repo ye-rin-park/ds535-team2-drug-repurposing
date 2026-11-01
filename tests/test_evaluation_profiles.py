@@ -1,4 +1,4 @@
-"""Keep the provider RC and the later Chanhyeok proposal explicitly separate."""
+"""Freeze the primary rules and retain explicit historical-profile regression tests."""
 
 import math
 
@@ -11,11 +11,11 @@ from evaluation.schema import PAIR
 
 
 def test_protocol_profiles_cover_outside_positives_numeric_ties_and_query_exclusion():
-    candidates = pd.DataFrame([(d, r) for d in ("100", "200") for r in ("2", "10")], columns=PAIR)
+    candidates = pd.DataFrame([(d, r) for d in ("100", "200", "300") for r in ("2", "10")], columns=PAIR)
     splits = pd.DataFrame([("100", "10", "test"), ("100", "99", "test"), ("200", "99", "test")],
                           columns=PAIR + ["split"])
     scores = candidates.assign(score=1)
-    draft = evaluate(scores, candidates, splits, split="test", candidate_version="fixture", ks=[1, 2])
+    draft = evaluate(scores, candidates, splits, split="test", candidate_version="fixture", ks=[1, 2], protocol_profile="chanhyeok-draft")
     rc = evaluate(scores, candidates, splits, split="test", candidate_version="fixture", ks=[1, 2], protocol_profile="v1.1-rc")
     assert draft.summary["macro"]["all"]["n_diseases"] == 1
     assert draft.summary["macro"]["all"]["recall@1"] == 1
@@ -28,6 +28,14 @@ def test_protocol_profiles_cover_outside_positives_numeric_ties_and_query_exclus
     assert rc.summary["coverage"]["disease_coverage"] == .5
     assert rc.summary["coverage"]["n_no_candidate_positive_diseases"] == 1
     assert rc.summary["rules"] != draft.summary["rules"]
+    # No flag must select the finalized numeric-tie, all-positive convention.
+    final = evaluate(scores.iloc[::-1], candidates.iloc[::-1], splits, split="test", candidate_version="fixture", ks=[1, 2])
+    assert final.summary["rules"]["protocol_profile"] == "all-positive-index"
+    assert final.summary["macro"] == rc.summary["macro"]
+    assert final.summary["coverage"] == rc.summary["coverage"]
+    assert final.summary["coverage"]["n_zero_positive_diseases"] == 1
+    pd.testing.assert_frame_equal(final.per_disease, rc.per_disease)
+    pd.testing.assert_frame_equal(final.topk, rc.topk)
 
 
 def test_all_positive_metrics_distinguish_unreachable_queries_from_empty_queries():

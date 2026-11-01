@@ -30,6 +30,8 @@ def data():
 
 
 def assess(data, **kwargs):
+    # Preserve regression coverage for the explicitly selected historical proposal.
+    kwargs.setdefault("protocol_profile", "chanhyeok-draft")
     return evaluate(*data, split=kwargs.pop("split", "test"), candidate_version="C2-fixture", ks=(1, 2, 10), **kwargs)
 
 
@@ -82,12 +84,12 @@ def test_validation_filters_only_train_and_does_not_use_test_labels(data):
     assert result.summary["macro"] == no_future.summary["macro"]
 
 
-def test_ties_are_lexicographic_and_input_order_invariant():
+def test_legacy_ties_are_lexicographic_and_input_order_invariant():
     candidates = pd.DataFrame({"disease_id": [1] * 3, "drug_id": [2, 3, 10]})
     scores = candidates.assign(score=1)
     splits = pd.DataFrame({"disease_id": [1], "drug_id": [2], "split": ["test"]})
-    one = evaluate(scores, candidates, splits, split="test", candidate_version="v", ks=(1, 2, 10))
-    two = evaluate(scores.iloc[::-1], candidates.iloc[::-1], splits, split="test", candidate_version="v", ks=(1, 2, 10))
+    one = evaluate(scores, candidates, splits, split="test", candidate_version="v", ks=(1, 2, 10), protocol_profile="chanhyeok-draft")
+    two = evaluate(scores.iloc[::-1], candidates.iloc[::-1], splits, split="test", candidate_version="v", ks=(1, 2, 10), protocol_profile="chanhyeok-draft")
     assert one.topk.drug_id.tolist() == ["10", "2", "3"]
     assert one.summary["macro"]["all"]["mrr"] == .5
     assert one.per_disease.iloc[0].n_tied_candidates == 3
@@ -285,8 +287,10 @@ def test_cli_demo_end_to_end_and_no_overwrite(tmp_path):
     assert main(["demo", "--out-dir", str(out)]) == 0
     summary = json.loads((out / "fixture_popularity_s0/evaluation/summary.json").read_text())
     assert summary["data_kind"] == "fixture"
-    assert summary["macro"]["all"]["recall@1"] == .75
-    assert summary["macro"]["all"]["mrr"] == 1
+    assert summary["rules"]["protocol_profile"] == "all-positive-index"
+    assert summary["macro"]["all"]["recall@1"] == pytest.approx(1 / 3)
+    assert summary["macro"]["all"]["mrr"] == pytest.approx(2 / 3)
+    assert summary["macro"]["all"]["n_diseases"] == 3
     comparison = pd.read_csv(out / "comparison/comparison.csv")
     assert comparison["data_kind"].eq("fixture").all()
     assert comparison["status"].eq("completed").all()

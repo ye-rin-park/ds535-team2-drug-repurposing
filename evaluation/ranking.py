@@ -10,7 +10,9 @@ from .metrics import ranking_metrics, validate_ks
 from .filters import resolve_filter
 from .schema import PAIR, candidates_table, scored_candidates, splits_table, table_hash
 
-EVALUATOR_VERSION = "ranking-v3-filters"
+EVALUATOR_VERSION = "ranking-v4-final"
+DEFAULT_PROTOCOL_PROFILE = "all-positive-index"
+PROTOCOL_PROFILES = (DEFAULT_PROTOCOL_PROFILE, "v1.1-rc", "chanhyeok-draft")
 
 
 @dataclass
@@ -23,12 +25,12 @@ class EvaluationResult:
 
 def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFrame,
              *, split: str, candidate_version: str, ks=(10, 20, 50),
-             pairs: pd.DataFrame | None = None, protocol_profile="chanhyeok-draft",
+             pairs: pd.DataFrame | None = None, protocol_profile=DEFAULT_PROTOCOL_PROFILE,
              filter_mode="historical", known_pairs=None, unknown_pairs=None,
              split_mode="temporal") -> EvaluationResult:
     """Fail on incomplete scores; expose positives outside candidates as coverage loss."""
     ks = validate_ks(ks)
-    if protocol_profile not in {"chanhyeok-draft", "v1.1-rc", "all-positive-index"}:
+    if protocol_profile not in PROTOCOL_PROFILES:
         raise ValueError("Unknown protocol_profile")
     all_positives = protocol_profile != "chanhyeok-draft"
     if split_mode not in {"temporal", "random_matched"}:
@@ -50,7 +52,8 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
     eligible["is_positive"] = eligible["is_positive"].eq(True)
     if all_positives:
         if not candidates["drug_id"].str.fullmatch(r"0|[1-9][0-9]*").all():
-            raise ValueError("v1.1-rc requires canonical PrimeKG node indices for numeric drug_index ties")
+            raise ValueError(f"{protocol_profile} requires canonical PrimeKG node indices for numeric drug_index ties; "
+                             "normalize source IDs with prepare-benchmark or evaluate-run first")
         eligible["_tie_key"] = eligible["drug_id"].map(int)
         eligible = eligible.sort_values(["disease_id", "score", "_tie_key"], ascending=[True, False, True]).drop(columns="_tie_key")
     else:

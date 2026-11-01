@@ -1,6 +1,6 @@
 # 2026-11-01 | Chanhyeok Park
 
-> **최신 상태:** `ranking-v3-filters` 추가 구현과 실제 v1.1 재검증을 완료했다. v1.2/무작위 분할 연결은 가상 데이터 검증까지이며, 실제 새 패키지·학습 모델 점수 수령 및 최종 R3/R4/R5 표 교체는 남아 있다. 아래 시간순 기록에서 미구현으로 적힌 항목은 마지막의 구현 완료 기록으로 갱신한다.
+> **최신 상태:** 사용자 지시로 [11/01 평가 규칙](../../docs/evaluation_protocol_20261101.md)을 확정했다. `ranking-v4-final`의 기본 프로필은 `all-positive-index`이며 이전 제안은 명시적 민감도 분석으로만 남긴다. v1.2/무작위 분할 연결은 가상 데이터 검증까지이며, 실제 새 패키지·학습 모델 점수 수령 및 최종 R3/R4/R5 표 교체는 남아 있다. 아래 시간순 기록의 미구현·규칙 미확정 표기는 후속 완료 기록으로 갱신한다.
 
 - 완료: 최신 `origin/main`(5c8c6a0)을 기존 평가 작업과 병합. 실제 v1.1 패키지 수령, 제공자 로더 연결, 8개 Parquet checksum 검증. pytest **75 passed**. 실제 popularity 1회·random seed 0/1/2를 validation/test에서 평가.
 - 다음: Seok Hwan의 전체 후보 model scores를 받아 동일 evaluator로 N0~N3 비교. Dongbeen의 popularity 구간 결과와 표본 수 연결. 평가 방법과 실제 결과를 공동 보고서에 인계.
@@ -144,3 +144,24 @@ K=10/20/50 전체, validation/test, warm/cold, seed 통계는 [baseline_v11_summ
 4. 팀 기록: CH edge-case 제안, 모델 선택 기준, sampler 비율 문서 불일치, bootstrap seed 집계 규약 확인.
 
 카톡 메시지를 보내거나 팀 합의를 대신 기록하지 않았다. 모델 점수·새 데이터가 없는 동안 모델 성능 수치를 만들어 채우지 않는다.
+
+## 11/01 평가 담당 최종 결정 및 기본값 통일
+
+- 사용자 지시로 [평가 규칙](../../docs/evaluation_protocol_20261101.md)을 확정했다. 전체 positive 분모,
+  숫자 index 동점, 후보 밖 정답만 있는 질병 0점 포함, true zero-positive 제외, 작은 후보 min(K,n)을 채택한다.
+- `ranking-v4-final` API·두 CLI의 기본값을 `all-positive-index`로 통일했다.
+  `v1.1-rc`와 이전 `chanhyeok-draft`는 명시적 재현/민감도용으로 보존한다.
+- 향후 모델 선택 기준은 validation macro NDCG@20, 동률이면 이른 epoch다. 기존 checkpoint의 실제
+  선택 이력 확인은 남아 있으며 evaluator가 모델을 재선택하거나 재학습한 것으로 표시하지 않는다.
+- 질병 bootstrap 2,000회·seed 0·paired 차이, 평가용 train-degree 4분위+cold·최소 10질병 규약을 기록했다.
+  sampler bin·학습 비율을 변경하지 않았고, 데이터 버전과 실제 실행 정보는 해당 담당에게 요청한다.
+- **검증:** 수정 후 전체 테스트 **96 passed**. 프로필 플래그 없이 실제 v1.1 Popularity를
+  `evaluate-run`으로 재평가했다. validation 561/test 838질병, 2,926,152개 score의 macro·coverage·입력 hash·
+  질병별 결과·전체 positive 순위가 이전 RC 결과와 모두 일치했다.
+  [검증 기록](../evaluation_finalization_verification.json). 기존 점수의 재평가이며 독립 실험이 아니다.
+- **공동 보고서:** [5] 평가 규칙·모델 선택·통계, [6] 층별 분석 설정, [7] 다음 작업을 영어로 갱신했다.
+  모든 원래 섹션/이미지 및 변경 대상 외 텍스트 보존을 readback으로 확인했다.
+- **남은 일:** 보고서 주 데이터 버전, 모델 scores/config 또는 평가 출력, R4 실제 분할, 기존 checkpoint 선택 이력,
+  실제 sampler 설정 확인. 근거 태그는 추가 분석용이며 기본 평가를 막지 않는다. 입력 수령 후 R3/R4/R5 교체.
+- **일정:** 11/8 제출. 10/14 카톡에서 합의한 온라인 면담은 11/9 11:20이며 CSV 이후 변경 여부는 확인되지 않았다.
+- 평가 담당 결정은 완료했으며 팀원에게 카톡을 보내지는 않았다. 확정 공지와 인계 요청은 사용자 전달용 초안으로 제공한다.

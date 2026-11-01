@@ -194,7 +194,7 @@ def export_command(native_tables, tmp_path):
     (tmp_path / "config.yaml").write_text(yaml.safe_dump(config))
     return ["evaluate-run", "--benchmark-dir", str(root), "--scores", str(tmp_path / "scores.parquet"),
             "--run-config", str(tmp_path / "config.yaml"), "--condition", "N0", "--score-id-space", "index",
-            "--protocol-profile", "v1.1-rc", "--data-kind", "fixture", "--out-dir", str(tmp_path / "result")]
+            "--data-kind", "fixture", "--out-dir", str(tmp_path / "result")]
 
 
 def test_single_command_export_evaluates_both_splits_and_preserves_model_provenance(export_command, tmp_path):
@@ -210,7 +210,7 @@ def test_single_command_export_evaluates_both_splits_and_preserves_model_provena
         assert summary["data_kind"] == "fixture"
         assert summary["inputs"]["raw_scores"]["sha256"]
         assert summary["inputs"]["model_config"]["sha256"]
-        assert summary["rules"]["protocol_profile"] == "v1.1-rc"
+        assert summary["rules"]["protocol_profile"] == "all-positive-index"
     with pytest.raises(SystemExit):
         main(export_command)  # Existing results are never overwritten.
 

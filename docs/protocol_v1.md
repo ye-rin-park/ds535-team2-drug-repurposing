@@ -5,6 +5,8 @@
 > 10/30 회의에서 N0~N3와 지표 구성을 유지하기로 한 내용 및 미결 규칙은
 > [11/01 평가 인계 기록](../reports/status/2026-11-01_chanhyeok.md)에 정리했다.
 > 아래 예전 날짜·C2 수량을 v1.1 실험에 적용하지 않는다.
+> **11/01 평가 규칙 확정:** 결정 9와 평가 예외 처리는 [CH 확정 문서](evaluation_protocol_20261101.md)가 이 초안을 대체한다.
+> 이 파일의 나머지 과거 결정·데이터 수치를 일괄 확정한 것은 아니다.
 
 작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-26** (회의 없이 카카오톡으로 의견 취합, 의견 마감 10/25 23:59)
 근거 수치: [`g0_audit_report.md`](g0_audit_report.md), [`g1_options.md`](../artifacts/benchmark_v1/g1_options.md), [`temporal_coverage.md`](../artifacts/benchmark_v1/temporal_coverage.md), [`mapping_coverage.md`](../artifacts/benchmark_v1/mapping_coverage.md)
