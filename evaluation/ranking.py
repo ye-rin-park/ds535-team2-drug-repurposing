@@ -9,7 +9,7 @@ import pandas as pd
 from .metrics import ranking_metrics, validate_ks
 from .schema import PAIR, candidates_table, scored_candidates, splits_table, table_hash
 
-EVALUATOR_VERSION = "ranking-v1-draft"
+EVALUATOR_VERSION = "ranking-v2-profiles"
 
 
 @dataclass
@@ -21,9 +21,12 @@ class EvaluationResult:
 
 def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFrame,
              *, split: str, candidate_version: str, ks=(10, 20, 50),
-             pairs: pd.DataFrame | None = None) -> EvaluationResult:
+             pairs: pd.DataFrame | None = None, protocol_profile="chanhyeok-draft") -> EvaluationResult:
     """Fail on incomplete scores; expose positives outside candidates as coverage loss."""
     ks = validate_ks(ks)
+    if protocol_profile not in {"chanhyeok-draft", "v1.1-rc"}:
+        raise ValueError("protocol_profile must be chanhyeok-draft or v1.1-rc")
+    all_positives = protocol_profile == "v1.1-rc"
     split = "validation" if split == "val" else split
     if split not in {"validation", "test"}:
         raise ValueError("Evaluation split must be validation or test")
@@ -38,7 +41,13 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
     eligible = scored.loc[scored["_known"].isna()].drop(columns="_known")
     eligible = eligible.merge(target.assign(is_positive=True), on=PAIR, how="left", validate="one_to_one")
     eligible["is_positive"] = eligible["is_positive"].eq(True)
-    eligible = eligible.sort_values(["disease_id", "score", "drug_id"], ascending=[True, False, True])
+    if all_positives:
+        if not candidates["drug_id"].str.fullmatch(r"0|[1-9][0-9]*").all():
+            raise ValueError("v1.1-rc requires canonical PrimeKG node indices for numeric drug_index ties")
+        eligible["_tie_key"] = eligible["drug_id"].map(int)
+        eligible = eligible.sort_values(["disease_id", "score", "_tie_key"], ascending=[True, False, True]).drop(columns="_tie_key")
+    else:
+        eligible = eligible.sort_values(["disease_id", "score", "drug_id"], ascending=[True, False, True])
     eligible["rank"] = eligible.groupby("disease_id").cumcount() + 1
 
     candidate_counts = candidates.groupby("disease_id").size()
@@ -64,12 +73,13 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
             "positive_coverage": len(ranks) / n_all if n_all else None,
             "n_tied_candidates": int(group["score"].duplicated(keep=False).sum()),
             **{f"effective_k@{k}": min(k, len(group)) for k in ks},
-            **ranking_metrics(ranks, len(group), ks),
+            **ranking_metrics(ranks, len(group), ks, n_positives=n_all if all_positives else len(ranks)),
         }
         rows.append(row)
     per_disease = pd.DataFrame(rows)
     metric_names = [f"{metric}@{k}" for k in ks for metric in ("recall", "ndcg")] + ["mrr"]
-    evaluated = per_disease.loc[per_disease["status"].eq("evaluated")]
+    evaluated = per_disease.loc[per_disease["n_positives_total"].gt(0) if all_positives
+                               else per_disease["status"].eq("evaluated")]
     macro = {}
     for cohort in ("all", "warm", "cold"):
         subset = evaluated if cohort == "all" else evaluated.loc[evaluated["cohort"].eq(cohort)]
@@ -88,10 +98,15 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
     summary = {
         "evaluator_version": EVALUATOR_VERSION, "split": split, "ks": list(ks),
         "candidate_version": candidate_version,
-        "rules": {"tie": "score descending, canonical drug_id lexicographic ascending",
+        "rules": {"protocol_profile": protocol_profile,
+                  "tie": ("score descending, numeric drug_index ascending" if all_positives
+                          else "score descending, canonical drug_id lexicographic ascending"),
                   "zero_positive": "exclude from macro; report separately",
+                  "no_candidate_positive": "include as zero" if all_positives else "exclude from macro",
                   "small_candidate_set": "effective K=min(K,n_candidates)",
-                  "recall_denominator": "positives inside the fixed candidate set",
+                  "recall_denominator": ("all observed split positives, including outside candidates" if all_positives
+                                         else "positives inside the fixed candidate set"),
+                  "ndcg_ideal_positives": "all observed split positives" if all_positives else "in-candidate positives",
                   "relevance": "binary", "filter_splits": past, "mrr": "untruncated first-positive rank"},
         "fingerprints": {"candidates_sha256": table_hash(candidates, PAIR + ["candidate_version"]),
                          "splits_sha256": table_hash(splits, PAIR + ["split"])},
@@ -102,7 +117,8 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
             "n_evaluated_diseases": len(evaluated),
             "n_zero_positive_diseases": int(per_disease["status"].eq("zero_positive").sum()),
             "n_no_candidate_positive_diseases": int(per_disease["status"].eq("no_candidate_positive").sum()),
-            "disease_coverage": len(evaluated) / n_target_diseases if n_target_diseases else None,
+            "n_diseases_with_candidate_positive": int(per_disease["n_positives"].gt(0).sum()),
+            "disease_coverage": int(per_disease["n_positives"].gt(0).sum()) / n_target_diseases if n_target_diseases else None,
             "n_target_positives": len(target), "n_candidate_positives": n_positive,
             "n_positives_outside_candidates": len(target) - n_positive,
             "positive_coverage": n_positive / len(target) if len(target) else None,

@@ -1,0 +1,307 @@
+{
+  "review_date": "2026-11-01",
+  "source": {
+    "package_url": "https://drive.google.com/file/d/1oY7Y7NO_UDZZcOQzvqF9c2Ys2iw-L2S0/view",
+    "protocol_url": "https://drive.google.com/file/d/1ypU9FaRVTtOZBLITJ5WsalB6ZGCyQzli/view",
+    "zip_sha256": "67a8af55be04efb11d469dca19b76e3ea834f542cf59f8d2dd784874e7d42e6a",
+    "chat_export_filename": "KakaoTalk_Chat_DS535 수업 Team 2_2026-11-01-15-22-27.csv",
+    "chat_export_sha256": "286621e0136479095eec8beba4cac3ab1715796f8b19223413c04cae6d3a71c4",
+    "chat_latest_message": "2026-10-30 18:28:52"
+  },
+  "preparation": {
+    "adapter_version": "benchmark-v1.1-tables-v1",
+    "universe": "C2",
+    "candidate_version": "C2_benchmark_v1.1",
+    "canonical_id_space": "primekg_node_index",
+    "endpoint": "primary_pairs.split",
+    "include_undated_train": true,
+    "n_undated_train": 3405,
+    "n_candidate_drugs": 2852,
+    "n_query_diseases_union": 1026,
+    "n_candidate_pairs": 2926152,
+    "split_pair_counts": {
+      "train": 27798,
+      "test": 2815,
+      "validation": 1429
+    },
+    "query_counts": {
+      "val": 561,
+      "test": 838
+    },
+    "common_loader_parity": {
+      "status": "pass",
+      "query_counts": {
+        "val": 561,
+        "test": 838
+      },
+      "n_train_pairs": 27798
+    },
+    "provider_checksum_match": {
+      "status": "pass",
+      "n_files": 8,
+      "sha256": {
+        "data/disease_genes.parquet": "fedb87bb40fd5050591cb29caabd26b2e9731ae67fc0ba5b43069201412afc9f",
+        "data/diseases.parquet": "b82f9f2e19acc05d35cc8ee901794b646d0df11aedc9ce25e83454892a02f192",
+        "data/drugs.parquet": "24b6d6b14ca963d09bfdc41598f1dfd6901014219c4f24a2fbcc882bc6b31e29",
+        "data/drug_targets.parquet": "fc88383b2f9d1c745c172985b93b822dce43101a5de0882eb9e719389686af4f",
+        "data/graph_masked_edges.parquet": "ced12aa54b7bbb54197630416da77074247d013493a59fa65b8201da136f36fc",
+        "data/graph_train.parquet": "0a3f1e72f207f346332ba45837ded59461bb1fd01340f491a4bc10d9bbf26d3e",
+        "data/nodes.parquet": "1fc9f32b00b75b7b76c0679991b5ba86d073870355ea614fbd2010d59e4ec962",
+        "data/pairs.parquet": "1b02843e2c6c9143362e87a57b9889d112731026f4028e8d2ec28b77f9f45368"
+      }
+    },
+    "limitations": [
+      "Checksums and loader agreement do not establish temporal validity or protocol approval.",
+      "Phase 2+ and exclude-undated sensitivity need separate provider exports."
+    ],
+    "data_kind": "benchmark",
+    "package_stats": {
+      "version": "benchmark_v1.1",
+      "built_at": "2026-10-27T18:01:00+09:00",
+      "cutoffs": {
+        "t_train": "2021-06-30",
+        "t_val": "2022-12-31",
+        "t_test": "2026-09-30"
+      },
+      "nodes": 129375,
+      "edges_primekg": 8100498,
+      "edges_graph_train": 8015236,
+      "edges_masked": 85262,
+      "pairs_total": 32042,
+      "pairs_by_split": {
+        "train": 27798,
+        "test": 2815,
+        "val": 1429
+      },
+      "train_dated": 24393,
+      "train_undated": 3405,
+      "pairs_by_split_ph2p": {
+        "train": 16759,
+        "test": 1908,
+        "val": 904
+      },
+      "drugs_C1": 7957,
+      "drugs_C2": 2852,
+      "test_pairs_drug_in_C2": 2789,
+      "val_query_diseases": 561,
+      "test_query_diseases": 838,
+      "test_query_diseases_warm": 741,
+      "train_pairs_all_stopped_pre": 2838,
+      "drug_targets": 25653,
+      "disease_genes": 80411,
+      "undated_future_risk_proxy": {
+        "undated_pairs": 3405,
+        "drug_first_trial_after_t_train": 40,
+        "drug_without_any_dated_trial": 1054,
+        "approval_stage_pairs": 2504
+      }
+    },
+    "common_loader_present": true,
+    "score_input_id_space": null,
+    "created_at_utc": "2026-11-01T06:27:10.419955+00:00",
+    "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+    "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+    "environment": {
+      "python": "3.11.15",
+      "pandas": "3.1.0",
+      "pyarrow": "26.0.0",
+      "pyyaml": "6.0.3"
+    },
+    "inputs": {
+      "pairs": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/data/pairs.parquet",
+        "sha256": "1b02843e2c6c9143362e87a57b9889d112731026f4028e8d2ec28b77f9f45368"
+      },
+      "drugs": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/data/drugs.parquet",
+        "sha256": "24b6d6b14ca963d09bfdc41598f1dfd6901014219c4f24a2fbcc882bc6b31e29"
+      },
+      "diseases": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/data/diseases.parquet",
+        "sha256": "b82f9f2e19acc05d35cc8ee901794b646d0df11aedc9ce25e83454892a02f192"
+      },
+      "manifest": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/manifest.csv",
+        "sha256": "8f73f5f92e80d31a500c7f012f93a4cbd3ef4ccec3df73a991d7cd2f1dbea07c"
+      },
+      "checksums": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/SHA256SUMS",
+        "sha256": "fb67ad19a5d7268bf7f51a2209e60589397daececadd52718f93314377ab3226"
+      },
+      "stats": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/stats.json",
+        "sha256": "8b373e9a03e76a4c6d99fb92ef5c71c973bfa5a59a3dc46bee6346b523082736"
+      },
+      "common_loader": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/load_benchmark.py",
+        "sha256": "ad633918c4d0ffe1a2684847f78093e27114154a5fa1b4058d70aeb80377bd83"
+      }
+    },
+    "command": [
+      "prepare-benchmark",
+      "--benchmark-dir",
+      "data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1",
+      "--candidate-version",
+      "C2_benchmark_v1.1",
+      "--data-kind",
+      "benchmark",
+      "--out-dir",
+      "outputs/evaluation_v11/inputs"
+    ]
+  },
+  "input_checks": {
+    "candidate_version": "C2_benchmark_v1.1",
+    "inputs": {
+      "candidates": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+        "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031",
+        "rows": 2926152,
+        "columns": [
+          "disease_id",
+          "drug_id",
+          "candidate_version"
+        ]
+      },
+      "splits": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+        "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816",
+        "rows": 32042,
+        "columns": [
+          "disease_id",
+          "drug_id",
+          "split"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "name": "load_candidates",
+        "status": "pass",
+        "reason": "Table loaded and SHA-256 recorded; provider checksum comparison is separate"
+      },
+      {
+        "name": "load_splits",
+        "status": "pass",
+        "reason": "Table loaded and SHA-256 recorded; provider checksum comparison is separate"
+      },
+      {
+        "name": "candidate_schema",
+        "status": "pass",
+        "reason": "Validated with the shared evaluator input contract"
+      },
+      {
+        "name": "split_schema_and_disjointness",
+        "status": "pass",
+        "reason": "Validated with the shared evaluator input contract"
+      },
+      {
+        "name": "score_contract",
+        "status": "skipped",
+        "reason": "Scores were not supplied or prerequisite inputs failed"
+      },
+      {
+        "name": "required_split_presence",
+        "status": "pass",
+        "reason": "Train, validation, and test each contain positives"
+      },
+      {
+        "name": "validation_evaluable",
+        "status": "pass",
+        "reason": "558 diseases with at least one in-candidate positive; 13 out-of-candidate positives reported, not discarded"
+      },
+      {
+        "name": "test_evaluable",
+        "status": "pass",
+        "reason": "837 diseases with at least one in-candidate positive; 26 out-of-candidate positives reported, not discarded"
+      },
+      {
+        "name": "provider_checksum_match",
+        "status": "skipped",
+        "reason": "SHA-256 values are recorded, but must be compared with the provider's handoff"
+      },
+      {
+        "name": "temporal_provenance",
+        "status": "skipped",
+        "reason": "Cutoff/unknown-time eligibility requires the data owner's dated evidence and audit"
+      },
+      {
+        "name": "graph_masking",
+        "status": "skipped",
+        "reason": "Graph was not supplied; drug-disease edge masking is not checked"
+      },
+      {
+        "name": "training_controls",
+        "status": "skipped",
+        "reason": "Encoder, sampling budgets, and seeds require model configs and logs"
+      },
+      {
+        "name": "protocol_freeze",
+        "status": "skipped",
+        "reason": "Team decisions and protocol freeze must be confirmed separately"
+      }
+    ],
+    "stats": {
+      "candidates": {
+        "pairs": 2926152,
+        "diseases": 1026,
+        "drugs": 2852
+      },
+      "splits": {
+        "train": 27798,
+        "validation": 1429,
+        "test": 2815
+      },
+      "candidate_positive_coverage": {
+        "validation": {
+          "total_positives": 1429,
+          "inside_candidates": 1416,
+          "outside_candidates": 13,
+          "positive_coverage": 0.9909027291812457,
+          "target_diseases": 561,
+          "evaluable_diseases": 558,
+          "disease_coverage": 0.9946524064171123
+        },
+        "test": {
+          "total_positives": 2815,
+          "inside_candidates": 2789,
+          "outside_candidates": 26,
+          "positive_coverage": 0.9907637655417407,
+          "target_diseases": 838,
+          "evaluable_diseases": 837,
+          "disease_coverage": 0.9988066825775657
+        }
+      }
+    },
+    "fingerprints": {
+      "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+      "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+    },
+    "scope": "input contract only; not benchmark approval or model evaluation",
+    "status": "input_contract_passed",
+    "data_kind": "benchmark",
+    "created_at_utc": "2026-11-01T06:27:48.504480+00:00",
+    "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+    "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+    "environment": {
+      "python": "3.11.15",
+      "pandas": "3.1.0",
+      "pyarrow": "26.0.0",
+      "pyyaml": "6.0.3"
+    },
+    "command": [
+      "check-inputs",
+      "--candidates",
+      "outputs/evaluation_v11/inputs/candidates.parquet",
+      "--splits",
+      "outputs/evaluation_v11/inputs/splits.parquet",
+      "--candidate-version",
+      "C2_benchmark_v1.1",
+      "--data-kind",
+      "benchmark",
+      "--out-dir",
+      "outputs/evaluation_v11/input_check"
+    ]
+  },
+  "protocol_approval": "edge cases unresolved between provider RC and 2026-10-29 proposal; no approval inferred",
+  "v1_2_status": "mentioned as in progress in 2026-10-30 meeting; received linked package is v1.1"
+}

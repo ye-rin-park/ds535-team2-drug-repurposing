@@ -1,5 +1,11 @@
 # Benchmark Protocol v1 — **초안 (DRAFT, 미동결)**
 
+> 2026-11-01 확인: 이 파일은 10/23~26의 이전 초안이다. 실제 데이터는
+> [10/27 protocol v1.1 수령본](../artifacts/benchmark_v1/protocol_v1.1_received.md)을 따른다.
+> 10/30 회의에서 N0~N3와 지표 구성을 유지하기로 한 내용 및 미결 규칙은
+> [11/01 평가 인계 기록](../reports/status/2026-11-01_chanhyeok.md)에 정리했다.
+> 아래 예전 날짜·C2 수량을 v1.1 실험에 적용하지 않는다.
+
 작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-26** (회의 없이 카카오톡으로 의견 취합, 의견 마감 10/25 23:59)
 근거 수치: [`g0_audit_report.md`](g0_audit_report.md), [`g1_options.md`](../artifacts/benchmark_v1/g1_options.md), [`temporal_coverage.md`](../artifacts/benchmark_v1/temporal_coverage.md), [`mapping_coverage.md`](../artifacts/benchmark_v1/mapping_coverage.md)
 

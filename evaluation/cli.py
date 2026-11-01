@@ -15,6 +15,7 @@ import pandas as pd
 import yaml
 
 from .baselines import popularity_scores, random_scores
+from .benchmark import load_v11_package, normalize_v11_scores, prepare_v11
 from .checks import check_inputs, render_check_report
 from .ranking import evaluate
 from .reporting import append_registry, comparison_tables, write_json
@@ -58,6 +59,14 @@ def nonnegative(value: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Team 2 shared ranking evaluation (draft protocol)")
     sub = parser.add_subparsers(dest="action", required=True)
+    prepare = sub.add_parser("prepare-benchmark", help="Adapt provider v1.1 tables to the shared evaluator")
+    for name in ("benchmark-dir", "candidate-version", "out-dir"):
+        prepare.add_argument(f"--{name}", required=True)
+    prepare.add_argument("--universe", choices=["C1", "C2"], default="C2")
+    prepare.add_argument("--data-kind", choices=["fixture", "benchmark"], required=True)
+    prepare.add_argument("--scores", help="Optional score export to normalize and validate")
+    prepare.add_argument("--score-id-space", choices=["index", "source-id"],
+                         help="Required with --scores; never inferred from numeric-looking IDs")
     check = sub.add_parser("check-inputs", help="Save handoff load/schema/coverage checks, including failures")
     for name in ("candidates", "splits", "candidate-version", "out-dir"):
         check.add_argument(f"--{name}", required=True)
@@ -84,6 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
     evaluation.add_argument("--seed", type=nonnegative, required=True)
     evaluation.add_argument("--split", choices=["validation", "val", "test"], required=True)
     evaluation.add_argument("--ks", type=int, nargs="+", default=[10, 20, 50])
+    evaluation.add_argument("--protocol-profile", choices=["chanhyeok-draft", "v1.1-rc"], default="chanhyeok-draft")
     evaluation.add_argument("--data-kind", choices=["fixture", "benchmark"], required=True)
     evaluation.add_argument("--registry", help="Optional CSV registry; only real benchmark evaluations")
 
@@ -98,7 +108,39 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run(args, argv: list[str]) -> None:
-    if args.action == "check-inputs":
+    if args.action == "prepare-benchmark":
+        if bool(args.scores) != bool(args.score_id_space):
+            raise ValueError("--scores and --score-id-space must be supplied together")
+        root = Path(args.benchmark_dir)
+        stats_path = root / "stats.json"
+        stats = json.loads(stats_path.read_text(encoding="utf-8"))
+        if stats.get("version") != "benchmark_v1.1":
+            raise ValueError("prepare-benchmark supports stats.version='benchmark_v1.1' only")
+        paths = {name: root / "data" / f"{name}.parquet" for name in ("pairs", "drugs", "diseases")}
+        if args.data_kind == "benchmark":
+            prepared = load_v11_package(root, universe=args.universe, candidate_version=args.candidate_version)
+            paths.update({"manifest": root / "manifest.csv", "checksums": root / "SHA256SUMS"})
+        else:
+            prepared = prepare_v11(**{name: read_table(path) for name, path in paths.items()},
+                                   universe=args.universe, candidate_version=args.candidate_version)
+        scores = normalize_v11_scores(read_table(args.scores), prepared, id_space=args.score_id_space) if args.scores else None
+        paths.update({"stats": stats_path, "scores": args.scores})
+        loader = root / "load_benchmark.py"
+        if loader.is_file():
+            paths["common_loader"] = loader  # Record source identity; do not execute unknown package code.
+        metadata = {**prepared.metadata, "data_kind": args.data_kind, "package_stats": stats,
+                    "common_loader_present": loader.is_file(), "score_input_id_space": args.score_id_space,
+                    **provenance(paths, argv)}
+        out = fresh_directory(args.out_dir)
+        prepared.candidates.to_parquet(out / "candidates.parquet", index=False)
+        prepared.splits.to_parquet(out / "splits.parquet", index=False)
+        prepared.splits.loc[prepared.splits["split"].eq("train")].to_parquet(out / "train_pairs.parquet", index=False)
+        if scores is not None:
+            scores.to_parquet(out / "scores.parquet", index=False)
+        write_json(out / "preparation.json", metadata)
+        print(f"{args.data_kind}: prepared {len(prepared.candidates)} candidate pairs; {out / 'preparation.json'} "
+              "(see metadata for checksum and loader parity status; not protocol approval)")
+    elif args.action == "check-inputs":
         out = fresh_directory(args.out_dir)
         report = check_inputs(candidates_path=args.candidates, splits_path=args.splits,
                               candidate_version=args.candidate_version, pairs_path=args.pairs, scores_path=args.scores)
@@ -146,7 +188,7 @@ def run(args, argv: list[str]) -> None:
             raise ValueError("Fixture runs cannot be added to the research run registry")
         result = evaluate(read_table(args.scores), read_table(args.candidates), read_table(args.splits),
                           split=args.split, candidate_version=args.candidate_version, ks=args.ks,
-                          pairs=read_table(args.pairs) if args.pairs else None)
+                          pairs=read_table(args.pairs) if args.pairs else None, protocol_profile=args.protocol_profile)
         result.summary.update({"run_id": args.run_id, "model": args.model, "condition": args.condition,
                                "seed": args.seed, "data_version": args.data_version, "data_kind": args.data_kind,
                                "status": "completed", **provenance({"scores": args.scores, "candidates": args.candidates,
