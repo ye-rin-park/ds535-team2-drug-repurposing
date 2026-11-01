@@ -79,4 +79,10 @@ K=10/20/50 전체, validation/test, warm/cold, seed 통계는 [baseline_v11_summ
 3. Ye Rin/Chanhyeok: 위 edge-case 최종 기록, v1.2 변경 범위·인계 시점. v1.1 표를 v1.2 결과로 재표기하지 않는다.
 4. Dongbeen: 동일 후보/약물 ID 기준 popularity-bin 분석 결과 또는 고정 bin mapping. 같은 전체 순위를 유지해 구간별 결과·표본 수를 결합한다.
 
-평가 코드와 문서는 로컬 브랜치에 준비했으며 팀원에게 메시지·공동 문서 수정·원격 push는 수행하지 않았다.
+## 11/01 후속 — 모델 담당 실행 안내
+
+- `evaluate-run` 한 명령으로 package/score 검사 → ID 정규화 → validation/test 평가를 연결했다.
+- [석환님 실행 안내](../../evaluation/SEOKHWAN_QUICKSTART.md)에 실제 서버 경로·기존 config 예제·출력·실패 확인 방법을 정리했다.
+- **82개 테스트 통과.** 실제 popularity score 2,926,152행을 새 명령으로 재평가했고, 기존 validation/test의 macro·coverage·후보/라벨 hash·규칙이 모두 일치했다.
+- [실행 검증 기록](../evaluate_run_verification.json). 새로운 독립 실험이나 학습 모델 평가 결과로 중복 집계하지 않는다.
+- GitHub 공유 대상은 `chanhyeok/evaluator` 브랜치다. 카톡 메시지는 사용자가 전달할 초안으로 준비하며, 공동 보고서 편집과 학습 모델 평가 완료는 별도 남아 있다.

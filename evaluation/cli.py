@@ -59,6 +59,14 @@ def nonnegative(value: str) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Team 2 shared ranking evaluation (draft protocol)")
     sub = parser.add_subparsers(dest="action", required=True)
+    export = sub.add_parser("evaluate-run", help="Check a model export and evaluate validation/test in one command")
+    for name in ("benchmark-dir", "scores", "run-config", "condition", "out-dir"):
+        export.add_argument(f"--{name}", required=True)
+    export.add_argument("--score-id-space", choices=["index", "source-id"], required=True)
+    export.add_argument("--protocol-profile", choices=["chanhyeok-draft", "v1.1-rc"], required=True)
+    export.add_argument("--universe", choices=["C1", "C2"], default="C2")
+    export.add_argument("--data-kind", choices=["fixture", "benchmark"], default="benchmark")
+    export.add_argument("--splits", choices=["validation", "test"], nargs="+", default=["validation", "test"])
     prepare = sub.add_parser("prepare-benchmark", help="Adapt provider v1.1 tables to the shared evaluator")
     for name in ("benchmark-dir", "candidate-version", "out-dir"):
         prepare.add_argument(f"--{name}", required=True)
@@ -108,7 +116,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run(args, argv: list[str]) -> None:
-    if args.action == "prepare-benchmark":
+    if args.action == "evaluate-run":
+        run_export(args, argv)
+    elif args.action == "prepare-benchmark":
         if bool(args.scores) != bool(args.score_id_space):
             raise ValueError("--scores and --score-id-space must be supplied together")
         root = Path(args.benchmark_dir)
@@ -210,6 +220,69 @@ def run(args, argv: list[str]) -> None:
         print(f"Compared {len(summaries)} {summaries[0]['data_kind']} runs: {out / 'comparison.csv'}")
     else:
         run_demo(args.out_dir)
+
+
+def run_export(args, argv: list[str]) -> None:
+    """Compose the existing adapter and evaluator; never train or alter a model."""
+    config = yaml.safe_load(Path(args.run_config).read_text(encoding="utf-8"))
+    if not isinstance(config, dict):
+        raise ValueError("run config must be a YAML mapping")
+    metadata = {key: config.get(key) for key in ("run_id", "data_version", "candidate_version", "code_hash")}
+    metadata["model"] = config.get("encoder", config.get("model"))
+    for name, value in metadata.items():
+        if not isinstance(value, str) or not value.strip() or value != value.strip():
+            raise ValueError(f"run config requires a nonempty string for {name} (model or encoder)")
+    if "encoder" in config and "model" in config and config["encoder"] != config["model"]:
+        raise ValueError("run config encoder and model disagree")
+    seed = config.get("seed")
+    if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
+        raise ValueError("run config seed must be a nonnegative integer")
+    if args.data_kind == "benchmark" and metadata["data_version"] not in {"benchmark_v1.1", "benchmark_v1.1_20261027"}:
+        raise ValueError("evaluate-run supports the received benchmark v1.1 only; do not relabel other versions")
+    if config.get("split_mode", "temporal") != "temporal":
+        raise ValueError("evaluate-run requires temporal scores, not random_matched")
+    if "condition" in config and config["condition"] != args.condition:
+        raise ValueError("--condition disagrees with run config")
+    if "N0_temporary" in str(config.get("sampler", "")) and args.condition != "N0_temporary":
+        raise ValueError("Temporary sampler scores require --condition N0_temporary, separate from official N0")
+    metadata.update({"seed": seed, "condition": args.condition, "sampler": config.get("sampler")})
+    metadata["training_code_hash"] = metadata.pop("code_hash")
+    evidence = provenance({"model_config": args.run_config, "raw_scores": args.scores}, argv)
+    out = fresh_directory(args.out_dir)
+    (out / "model_config.yaml").write_bytes(Path(args.run_config).read_bytes())
+    manifest = {"status": "started", "data_kind": args.data_kind, "model_run": metadata,
+                "protocol_profile": args.protocol_profile, **evidence}
+    write_json(out / "run_manifest.json", manifest)
+    parser = build_parser()
+    def execute(command):
+        command = list(map(str, command))
+        run(parser.parse_args(command), command)
+    try:
+        inputs = out / "inputs"
+        execute(["prepare-benchmark", "--benchmark-dir", args.benchmark_dir,
+                 "--candidate-version", metadata["candidate_version"], "--universe", args.universe,
+                 "--data-kind", args.data_kind, "--scores", args.scores, "--score-id-space", args.score_id_space,
+                 "--out-dir", inputs])
+        summaries = []
+        for split in dict.fromkeys(args.splits):
+            execute(["evaluate", "--scores", inputs / "scores.parquet", "--candidates", inputs / "candidates.parquet",
+                     "--splits", inputs / "splits.parquet", "--candidate-version", metadata["candidate_version"],
+                     "--data-version", metadata["data_version"], "--run-id", metadata["run_id"], "--model", metadata["model"],
+                     "--condition", args.condition, "--seed", seed, "--split", split, "--data-kind", args.data_kind,
+                     "--protocol-profile", args.protocol_profile, "--out-dir", out / split])
+            path = out / split / "summary.json"
+            summary = json.loads(path.read_text())
+            summary["model_run"] = metadata
+            summary["inputs"].update(evidence["inputs"])
+            write_json(path, summary)
+            summaries.append(str(path.resolve()))
+        manifest.update({"status": "completed", "summaries": summaries})
+    except (ValueError, OSError, KeyError) as exc:
+        manifest.update({"status": "failed", "failure_reason": str(exc)})
+        write_json(out / "run_manifest.json", manifest)
+        raise
+    write_json(out / "run_manifest.json", manifest)
+    print(f"{args.data_kind}: model export evaluated; {out / 'run_manifest.json'}")
 
 
 def run_demo(out_dir: str) -> None:

@@ -176,3 +176,72 @@ def test_provider_query_filter_parity_and_checksum_reject_corrupt_inputs(native_
     path.write_bytes(b"changed")
     with pytest.raises(ValueError, match="checksum mismatch"):
         load_v11_package(tmp_path, universe="C2", candidate_version="fixture")
+
+
+@pytest.fixture
+def export_command(native_tables, tmp_path):
+    import yaml
+    root = tmp_path / "package"
+    (root / "data").mkdir(parents=True)
+    for name, table in native_tables.items():
+        table.to_parquet(root / "data" / f"{name}.parquet", index=False)
+    (root / "stats.json").write_text(json.dumps({"version": "benchmark_v1.1"}))
+    scores = prepare(native_tables).candidates.assign(score=1).rename(
+        columns={"disease_id": "disease_index", "drug_id": "drug_index"})
+    scores.to_parquet(tmp_path / "scores.parquet", index=False)
+    config = {"run_id": "fixture_rgcn_N0_seed0", "encoder": "rgcn", "seed": 0, "condition": "N0",
+              "data_version": "fixture", "candidate_version": "fixture-v1.1", "code_hash": "fixture-code"}
+    (tmp_path / "config.yaml").write_text(yaml.safe_dump(config))
+    return ["evaluate-run", "--benchmark-dir", str(root), "--scores", str(tmp_path / "scores.parquet"),
+            "--run-config", str(tmp_path / "config.yaml"), "--condition", "N0", "--score-id-space", "index",
+            "--protocol-profile", "v1.1-rc", "--data-kind", "fixture", "--out-dir", str(tmp_path / "result")]
+
+
+def test_single_command_export_evaluates_both_splits_and_preserves_model_provenance(export_command, tmp_path):
+    assert main(export_command) == 0
+    root = tmp_path / "result"
+    manifest = json.loads((root / "run_manifest.json").read_text())
+    assert manifest["status"] == "completed"
+    assert len(manifest["summaries"]) == 2
+    assert manifest["model_run"]["training_code_hash"] == "fixture-code"
+    for split in ("validation", "test"):
+        summary = json.loads((root / split / "summary.json").read_text())
+        assert summary["model"] == "rgcn"
+        assert summary["data_kind"] == "fixture"
+        assert summary["inputs"]["raw_scores"]["sha256"]
+        assert summary["inputs"]["model_config"]["sha256"]
+        assert summary["rules"]["protocol_profile"] == "v1.1-rc"
+    with pytest.raises(SystemExit):
+        main(export_command)  # Existing results are never overwritten.
+
+
+@pytest.mark.parametrize("change", ["missing_model", "bool_seed", "wrong_condition", "temporary_N0", "random_split"])
+def test_single_command_rejects_mislabeled_model_runs(export_command, tmp_path, change):
+    import yaml
+    p = tmp_path / "config.yaml"
+    config = yaml.safe_load(p.read_text())
+    if change == "missing_model":
+        del config["encoder"]
+    elif change == "bool_seed":
+        config["seed"] = True
+    elif change == "wrong_condition":
+        config["condition"] = "N1"
+    elif change == "temporary_N0":
+        config["sampler"] = "N0_temporary (placeholder)"
+    else:
+        config["split_mode"] = "random_matched"
+    p.write_text(yaml.safe_dump(config))
+    with pytest.raises(SystemExit):
+        main(export_command)
+    assert not (tmp_path / "result").exists()
+
+
+def test_single_command_logs_score_contract_failure(export_command, tmp_path):
+    path = tmp_path / "scores.parquet"
+    pd.read_parquet(path).iloc[1:].to_parquet(path, index=False)
+    with pytest.raises(SystemExit):
+        main(export_command)
+    manifest = json.loads((tmp_path / "result/run_manifest.json").read_text())
+    assert manifest["status"] == "failed"
+    assert "missing=1" in manifest["failure_reason"]
+    assert not (tmp_path / "result/test/summary.json").exists()

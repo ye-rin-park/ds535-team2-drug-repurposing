@@ -5,6 +5,10 @@
 현재 상태: `ranking-v2-profiles`. 2026-11-01 최신 main 반영, 실제 benchmark v1.1 수령·checksum 검증·공용 로더 연결 완료.
 기본 평가와 입력 변환을 검증했다. 실제 모델 전체 후보 scores는 아직 수령하지 못했다.
 
+**모델 담당 빠른 실행:** [Seok Hwan 실행 안내](SEOKHWAN_QUICKSTART.md).
+`evaluate-run` 한 명령으로 패키지 검증 → score 정규화 → validation/test 결과 저장을 수행한다.
+학습 config/원본 score hash와 실패 사유를 보존한다. 사용자가 모델 score를 export하는 단계는 별도다.
+
 ## 실제 benchmark 입력과 현재 할 일
 
 - 패키지: `data/pairs.parquet`(split 포함), `data/drugs.parquet`(in_C1/in_C2), `data/diseases.parquet`(val_query/test_query).
@@ -180,7 +184,7 @@ random 기준선은 `baseline --method random`으로 `--train-pairs` 없이 seed
 - 실제 benchmark 평가에만 `--registry reports/evaluation_registry.csv`를 추가해 등록할 수 있다. 기존 registry schema가 다르면 덮어쓰지 않고 오류를 낸다. 중복 `(run_id, split)`도 거부한다. 여러 실행의 등록은 순차적으로 수행한다.
 - main의 `reports/run_registry.csv`는 학습 기록이며 열 구조가 다르다. 이를 덮어쓰지 않고 평가 registry를 따로 생성하고 `run_id`로 연결한다.
 - 평가 registry의 `code_hash`는 평가 코드, `config`는 평가 명령이다. 모델 학습 코드/hash·예산·실패 로그는 Seok Hwan이 제공한 run config와 함께 보관해야 한다.
-- 모든 입력을 메모리에 올리는 full-candidate 구현이다. 대규모 실데이터 성능·메모리는 인계 후 확인한다.
+- 모든 입력을 메모리에 올리는 full-candidate 구현이다. v1.1의 2,926,152행 입력으로 실제 실행했으며 더 큰 후보집합의 성능·메모리는 별도 확인한다.
 
 ## Python 연결
 
