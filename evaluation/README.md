@@ -2,8 +2,14 @@
 
 **담당:** Chanhyeok Park · 리뷰: Ye Rin (후보·split), Seok Hwan (score 입력)
 
-현재 상태: `ranking-v2-profiles`. 2026-11-01 최신 main 반영, 실제 benchmark v1.1 수령·checksum 검증·공용 로더 연결 완료.
+현재 상태: `ranking-v3-filters`. 2026-11-01 최신 main 반영, 실제 benchmark v1.1 수령·checksum 검증·공용 로더 연결 완료.
 기본 평가와 입력 변환을 검증했다. 실제 모델 전체 후보 scores는 아직 수령하지 못했다.
+
+**추가 구현(11/01):** v1.2 Known/Unknown 필터 3종·패키지 adapter, 실제 분할 export를 받는
+`random_matched` 경로, disease bootstrap/paired contrasts, 인기도 교차 히트맵, batch 실행을 추가했다.
+v1.1 기준선 8건은 실제 재검증했고 v1.2 adapter와 random_matched 연결은 가상 데이터로 검증했다.
+**실제 v1.2 패키지·학습 모델 scores·무작위 split·유전적 태그는 미수령**이며 보고서 R3/R4/R5 모델 표 교체는 남아 있다.
+[추가 실행 안내](EXTENDED_QUICKSTART.md), [작업 현황](../reports/status/2026-11-01_chanhyeok.md).
 
 **모델 담당 빠른 실행:** [Seok Hwan 실행 안내](SEOKHWAN_QUICKSTART.md).
 `evaluate-run` 한 명령으로 패키지 검증 → score 정규화 → validation/test 결과 저장을 수행한다.
@@ -61,6 +67,8 @@ uv pip install --python .venv/bin/python -r requirements.txt
 ## 구현한 평가 규칙
 
 공통: binary relevance, K=10/20/50, 질병 macro, warm/cold 별도 집계.
+아래는 기존 v1.1 `historical` 필터 설명이다. 추가 필터는 `--filter-mode known+unknown`, `known`, `none`으로 명시한다.
+모든 실제 필터 pair hash와 split_mode/endpoint를 기록하며 서로 다른 계약은 한 비교에 섞지 않는다.
 validation은 train positive, test는 train+validation positive를 필터한다.
 미래 positive를 앞 구간 후보에서 미리 제외하지 않는다. MRR은 전체 순위의 첫 정답 역수다.
 작은 후보집합은 effective K=min(K, 필터 후 후보 수)를 쓴다.
@@ -80,6 +88,7 @@ validation은 train positive, test는 train+validation positive를 필터한다.
 NDCG ideal 길이는 min(K, 해당 프로필의 positive 수, 필터 후 후보 수)다.
 RC의 NDCG 및 후보 밖 정답만 있는 질병 처리는 **전체 positive를 세는 원칙을 일관되게 적용한 구현 해석**이며 팀 최종 확인 전이다.
 CLI 기본값은 기존 호출 호환을 위해 `chanhyeok-draft`다. **v1.1 RC 결과를 재현할 때 반드시 `--protocol-profile v1.1-rc`를 준다.**
+`all-positive-index`는 RC와 같은 수학적 규칙의 버전 중립 선택지다. 이름이 다른 프로필도 자동으로 혼합하지 않는다.
 프로필은 summary의 rules에 저장되며 서로 다른 프로필 결과는 자동 비교표에서 혼합할 수 없다.
 11/01 실제 기준선은 RC로 먼저 계산했고, popularity에 대해 draft 규칙의 영향도 별도 계산했다.
 두 규칙의 결과를 본 뒤 더 높은 쪽을 주 결과로 고르는 용도로 쓰지 않는다.
@@ -168,6 +177,7 @@ random 기준선은 `baseline --method random`으로 `--train-pairs` 없이 seed
 | baseline `scores.parquet`, `config.yaml` | 전체 후보 점수, seed, 입력 경로/hash, 코드 hash, 환경, 명령 |
 | evaluation `per_disease.csv` | 질병별 지표·분모·warm/cold·coverage·제외 사유 |
 | evaluation `topk.parquet` | 최대 K까지의 약물·score·rank·관측 정답 여부. 후보 질병 전체 포함 |
+| evaluation `positive_ranks.parquet` | 후보 밖 정답을 포함한 모든 target positive와 전체 후보 내 순위. 층별 평가 입력 |
 | evaluation `summary.json` | macro 결과, 규칙/version, coverage, 후보/라벨 hash, 실행 근거 |
 | summary `per_seed.csv`, `comparison.csv` | seed별 값, 평균, 표본 표준편차(ddof=1), 누락 seed·상태·run ID |
 

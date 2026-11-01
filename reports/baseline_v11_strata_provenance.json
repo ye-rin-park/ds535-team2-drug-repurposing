@@ -1,0 +1,87 @@
+{
+  "contract": {
+    "data_kind": "benchmark",
+    "data_version": "benchmark_v1.1_20261027",
+    "candidate_version": "C2_benchmark_v1.1",
+    "split": "test",
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "rules": {
+      "protocol_profile": "v1.1-rc",
+      "tie": "score descending, numeric drug_index ascending",
+      "zero_positive": "exclude from macro; report separately",
+      "no_candidate_positive": "include as zero",
+      "small_candidate_set": "effective K=min(K,n_candidates)",
+      "recall_denominator": "all observed split positives, including outside candidates",
+      "ndcg_ideal_positives": "all observed split positives",
+      "relevance": "binary",
+      "filter_mode": "historical",
+      "filter_splits": [
+        "train",
+        "validation"
+      ],
+      "mrr": "untruncated first-positive rank"
+    },
+    "fingerprints": {
+      "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+      "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc",
+      "train_pairs_sha256": "ccc7e0c7e3190c10ec3318974b6f911dfd9f65ac8cd89c123d2b0587e32c4a71",
+      "filter_sha256": "9b2d537d4bc5369bba6a26e693ebcafab926532cf6bea91a7b7e0cc9ccaad37e"
+    },
+    "evaluator_version": "ranking-v3-filters",
+    "evaluator_source_sha256": "07dbc1597ac7f801c81783562afe444ac7e00d1351b4e84d33ba59c7313a7fb3",
+    "split_mode": "temporal",
+    "endpoint": "any_phase"
+  },
+  "run_id": "shared_popularity_v11_s0",
+  "analysis_source_sha256": "701595fa86baf42d3a1ba5d478e1c9ca823033dc0bd235de65737a2fedc9f661",
+  "environment": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.0"
+  },
+  "model": "popularity",
+  "condition": "baseline",
+  "seed": 0,
+  "bin_rules": [
+    {
+      "axis": "disease_id",
+      "cutpoints": [
+        2.0,
+        4.0,
+        12.0
+      ],
+      "n_requested_bins": 4,
+      "rule": "zero=cold; positive-degree train-node quantiles; equal degrees stay together"
+    },
+    {
+      "axis": "drug_id",
+      "cutpoints": [
+        1.0,
+        3.0,
+        9.0
+      ],
+      "n_requested_bins": 4,
+      "rule": "zero=cold; positive-degree train-node quantiles; equal degrees stay together"
+    }
+  ],
+  "min_diseases": 10,
+  "n_bootstrap": 2000,
+  "bootstrap_seed": 0,
+  "tags_supplied": false,
+  "inputs": {
+    "summary": "6dbe02e9c826bc8939d316ec1a25a354e7eba9eb7057300230fbd06ce619ffab",
+    "train": "3814a223d42c063930c4013f9306c9b1f8efa528857e2f561e36511e4512393c",
+    "tags": null,
+    "reference": null
+  },
+  "limitations": [
+    "Bins/minimum cell size are configurable analysis choices, not team-approved defaults.",
+    "All ranks stay in the original full candidate list; relevance is conditioned on the stratum.",
+    "Disease can appear in multiple cells; do not average cells to recover overall macro.",
+    "Cold means no train clinical-positive association, not an unseen graph node.",
+    "Single-run bootstrap conditions on this seed. No genetic tag is inferred from target overlap."
+  ]
+}

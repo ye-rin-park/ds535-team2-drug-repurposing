@@ -1,6 +1,8 @@
 # Progress report — evaluation contribution (Chanhyeok, 2026-11-01)
 
-This draft supplies evaluation content for sections [5] and [6]. It has not been inserted into the shared Google Doc. The full section-owner breakdown in the KakaoTalk attachment `PROGRESS_REPORT_OUTLINE.md` was not available in the exported transcript.
+This draft supplies evaluation content for sections [5] and [6]. A scoped evaluation contribution, including the reproduced v1.1 baseline confidence intervals, was inserted into [the shared Google Doc](https://docs.google.com/document/d/1Ud-ab8c1PQgWXeKxtz1nvYcgDcC7eWmTVhnxeiwkvSs) on November 1 and read back for verification. Other contributors' sections were preserved. The full `PROGRESS_REPORT_OUTLINE.md` assigns Chanhyeok the metric description in [5] and replacement of the existing R3/R4/R5 tables in [6], after Seok Hwan evaluates the model checkpoints. The baseline table below is supporting evidence, not completion of those model comparisons.
+
+**Version scope:** all measured numbers below are v1.1 temporal results. The October 30 presentation describes a v1.2 rebuild with changed known/unknown labels, C2 candidates, and three evaluation filters. The filter contract and adapter are now implemented and tested with fixtures, but the real v1.2 package has not been received or verified. Confirm the report's main dataset version before adopting this text. Metric-only reevaluation of v1.1 checkpoints does not require retraining; the presentation explicitly calls for retraining on v1.2's changed positives and negatives.
 
 ## [5] Experimental setup: evaluation
 
@@ -27,8 +29,25 @@ The modeling branch contains reported AUROC values for R-GCN, BPR-MF, and LightG
 
 As a rule-sensitivity check, the same popularity scores evaluated under the earlier Chanhyeok proposal give Recall@20=0.162461 and NDCG@20=0.087869 over 837 evaluable test diseases. This difference reflects denominator, query-inclusion, and tie conventions, not a model improvement. The two conventions must not be mixed in a model comparison table.
 
+## Confidence intervals and preliminary strata
+
+The updated evaluator reproduced all prior macro metrics and coverage in eight v1.1 baseline evaluations. Disease-cluster bootstrap (2,000 resamples, seed 0) gives the following test macro intervals:
+
+| Baseline | Recall@20 [95% CI] | NDCG@20 [95% CI] | MRR [95% CI] |
+| --- | --- | --- | --- |
+| Popularity | 0.161763 [0.142122, 0.182663] | 0.087600 [0.076178, 0.100136] | 0.104084 [0.089208, 0.119848] |
+| Random, mean of seeds 0/1/2 | 0.008093 [0.005494, 0.010962] | 0.003587 [0.002536, 0.004703] | 0.007934 [0.006250, 0.009816] |
+
+Seeds are averaged within each disease before disease resampling. These CIs condition on the observed seed set; the seed SDs above are separate. Paired model-minus-Popularity and N-condition contrasts are implemented with shared disease resamples. The statistics owner should confirm this explicit seed-aggregation convention for learned-model results. [All intervals](baseline_v11_cluster_bootstrap.csv), [paired baseline differences](baseline_v11_paired_bootstrap.csv).
+
+Train-only disease-popularity × drug-popularity strata were run for Popularity and Random seed 0, preserving full-candidate ranks. Four requested positive-degree quantile bins plus a cold group, and suppression below 10 diseases, are configurable analysis proposals. No genetic tags were supplied. These single-run stratified intervals are not across-seed model evidence. [Popularity strata](baseline_v11_popularity_strata.csv), [NDCG@20 heatmap](baseline_v11_popularity_heatmap_ndcg20.svg).
+
 ## Remaining integration before submission
 
+- Receive and verify the official v1.2 package/loader if selected for the main report. Known+Unknown primary, Known-only sensitivity and unfiltered supplementary evaluation are implemented; real package parity remains unverified. Retain all v1.1 results under their original version.
+- Obtain the actual random-matched split inputs for R4. `prepare-inputs` and `evaluate-run --prepared-dir` now accept that supplied split, without inventing or reshuffling labels.
+- Replace the existing R3/R4/R5 tables with model ranking results, rather than treating the separate baseline table above as the final contribution. Request raw logits to avoid sigmoid-saturation ties.
+- Share the implemented per-disease bootstrap and paired contrasts with Seok Hwan, the statistics owner. Cross-split significance of a difference in lift is not implemented; the R4 export contains separate split estimates.
 - Evaluate learned-model exports with the same candidate IDs, evaluator profile, and split hashes. Distinguish temporary N0 runs from runs using the official fixed negative sets.
 - Use the N0–N3 2×2 interpretation: N0 neither control, N1 popularity only, N2 ambiguity only, N3 both. The comparison N3 versus N1 examines ambiguity control while matching popularity.
 - Combine the ranking results with the sampling owner's popularity-bin analysis and sample counts; do not recompute separate within-bin rankings as though they were the same task.

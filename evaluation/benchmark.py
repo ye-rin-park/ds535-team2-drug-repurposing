@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .filters import pair_table, resolve_filter
 from .schema import (PAIR, candidates_table, identifiers, positive_only, require,
                      scored_candidates, splits_table, unique, file_hash)
 
@@ -24,6 +25,8 @@ class PreparedBenchmark:
     drugs: pd.DataFrame
     diseases: pd.DataFrame
     metadata: dict
+    known: pd.DataFrame | None = None
+    unknown: pd.DataFrame | None = None
 
 
 def _indices(frame: pd.DataFrame, columns: list[str], name: str) -> pd.DataFrame:
@@ -114,6 +117,48 @@ def prepare_v11(pairs: pd.DataFrame, drugs: pd.DataFrame, diseases: pd.DataFrame
     return PreparedBenchmark(candidates, splits, drugs, diseases, metadata)
 
 
+def prepare_v12(pairs, drugs, diseases, primekg_treat_pairs, ot2106_pairs, *, universe, candidate_version):
+    """Adapt the documented v1.2 contract; real packages additionally require loader parity.
+
+    No dates, candidate eligibility or snapshot mappings are reconstructed here.
+    The supplied known snapshots affect filters, not the OT training-positive set.
+    """
+    require(pairs, ["split"], "v1.2 pairs")
+    if not pairs.split.isin(["train", "val", "validation", "test", "unknown"]).all():
+        raise ValueError("v1.2 pairs: unexpected split value")
+    pairs = _indices(pairs, ["disease_index", "drug_index"], "v1.2 pairs")
+    unique(pairs, ["disease_index", "drug_index"], "v1.2 pairs")
+    base_universe = "C2" if universe == "C2_incl_unknown" else universe
+    selected_drugs = drugs.copy()
+    if universe == "C2_incl_unknown":
+        selected_drugs["in_C2"] = _flag(drugs, "in_C2_incl_unknown", "drugs")
+    bm = prepare_v11(pairs.loc[~pairs.split.eq("unknown")], selected_drugs, diseases,
+                     universe=base_universe, candidate_version=candidate_version)
+    def mapped(frame, name):
+        frame = _indices(frame, ["disease_index", "drug_index"], name)
+        for kind, catalog in (("drug", bm.drugs), ("disease", bm.diseases)):
+            if not frame[f"{kind}_index"].isin(catalog[f"{kind}_index"]).all():
+                raise ValueError(f"{name}: unknown {kind} index")
+            if f"{kind}_id" in frame:
+                expected = frame[f"{kind}_index"].map(catalog.set_index(f"{kind}_index")[f"{kind}_id"])
+                if not expected.eq(frame[f"{kind}_id"].astype(str)).all():
+                    raise ValueError(f"{name}: source ID mapping mismatch")
+        return pair_table(frame[["disease_index", "drug_index"]].rename(
+            columns={"disease_index": "disease_id", "drug_index": "drug_id"}), name)
+    bm.unknown = mapped(pairs.loc[pairs.split.eq("unknown")], "unknown")
+    bm.known = pd.concat([bm.splits.loc[bm.splits.split.eq("train"), PAIR],
+                          mapped(primekg_treat_pairs, "primekg_treat_pairs"),
+                          mapped(ot2106_pairs, "ot2106_pairs")], ignore_index=True).drop_duplicates(PAIR)
+    for split in ("validation", "test"):
+        resolve_filter(bm.splits, split, mode="known+unknown", known_pairs=bm.known, unknown_pairs=bm.unknown)
+    bm.metadata.update({"adapter_version": "benchmark-v1.2-tables-v1", "universe": universe,
+                        "include_unknown_train": False, "n_unknown_pairs": len(bm.unknown),
+                        "default_filter": "known+unknown", "supported_filters": ["known+unknown", "known", "none"],
+                        "limitations": ["v1.2 schema implemented from supplied presentation; real package parity required.",
+                                        "Phase 2+ requires an explicit endpoint export."]})
+    return bm
+
+
 def normalize_v11_scores(scores: pd.DataFrame, benchmark: PreparedBenchmark,
                          *, id_space: str) -> pd.DataFrame:
     """Require explicit index vs source-ID interpretation, even for numeric IDs."""
@@ -153,17 +198,19 @@ def check_loader_parity(prepared: PreparedBenchmark, loader) -> dict:
     counts = {}
     for name, split, past in (("val", "validation", ["train"]), ("test", "test", ["train", "validation"])):
         targets = {d: set(g.drug_id) for d, g in prepared.splits.loc[prepared.splits.split.eq(split)].groupby("disease_id")}
-        known = {d: set(g.drug_id) for d, g in prepared.splits.loc[prepared.splits.split.isin(past)].groupby("disease_id")}
-        actual = {str(d): (set(map(str, pos)), set(map(str, filt)))
-                  for d, (pos, filt) in loader.eval_queries(name).items()}
-        expected = {d: (pos, known.get(d, set())) for d, pos in targets.items()}
-        if actual != expected:
-            raise ValueError(f"common loader {name} query/positive/filter sets disagree with prepared splits")
-        counts[name] = len(actual)
+        for mode in prepared.metadata.get("supported_filters", ["historical"]):
+            filt = resolve_filter(prepared.splits, split, mode=mode, known_pairs=prepared.known, unknown_pairs=prepared.unknown)
+            known = {d: set(g.drug_id) for d, g in filt.groupby("disease_id")}
+            queries = loader.eval_queries(name) if mode == "historical" else loader.eval_queries(name, filter=mode)
+            actual = {str(d): (set(map(str, pos)), set(map(str, filt))) for d, (pos, filt) in queries.items()}
+            expected = {d: (pos, known.get(d, set())) for d, pos in targets.items()}
+            if actual != expected:
+                raise ValueError(f"common loader {name} {mode} query/positive/filter sets disagree with prepared splits")
+            counts[name if mode == "historical" else f"{name}/{mode}"] = len(actual)
     return {"status": "pass", "query_counts": counts, "n_train_pairs": len(expected_train)}
 
 
-def load_v11_package(root: str | Path, *, universe: str, candidate_version: str) -> PreparedBenchmark:
+def load_v11_package(root: str | Path, *, universe: str, candidate_version: str, package_version="benchmark_v1.1") -> PreparedBenchmark:
     """Import the inspected provider loader and verify package bytes and input parity.
 
     Only use a package whose load_benchmark.py source has been reviewed. The loader
@@ -180,7 +227,12 @@ def load_v11_package(root: str | Path, *, universe: str, candidate_version: str)
         if not path.is_relative_to(root) or file_hash(path) != digest:
             raise ValueError(f"Provider checksum mismatch or invalid path: {relative}")
         records[relative] = digest
-    for name in ("pairs", "drugs", "diseases"):
+    names = ["pairs", "drugs", "diseases"]
+    if package_version == "benchmark_v1.2":
+        names += ["primekg_treat_pairs", "ot2106_pairs"]
+    elif package_version != "benchmark_v1.1":
+        raise ValueError("Unsupported benchmark package version")
+    for name in names:
         if f"data/{name}.parquet" not in records:
             raise ValueError(f"SHA256SUMS does not cover required table {name}")
     spec = importlib.util.spec_from_file_location("team_benchmark_v11", root / "load_benchmark.py")
@@ -188,8 +240,9 @@ def load_v11_package(root: str | Path, *, universe: str, candidate_version: str)
     spec.loader.exec_module(module)
     if not module.verify():
         raise ValueError("Provider manifest verification failed")
-    prepared = prepare_v11(module.load("pairs"), module.load("drugs"), module.load("diseases"),
-                           universe=universe, candidate_version=candidate_version)
+    adapter = prepare_v12 if package_version == "benchmark_v1.2" else prepare_v11
+    prepared = adapter(**{name: module.load(name) for name in names},
+                       universe=universe, candidate_version=candidate_version)
     prepared.metadata.update({"common_loader_parity": check_loader_parity(prepared, module),
                               "provider_checksum_match": {"status": "pass", "n_files": len(records), "sha256": records}})
     prepared.metadata["limitations"] = ["Checksums and loader agreement do not establish temporal validity or protocol approval.",

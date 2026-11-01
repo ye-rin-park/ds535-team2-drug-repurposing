@@ -27,6 +27,7 @@ Python 3.10 이상이면 된다. 모델 환경의 torch/PyG/DGL은 필요 없다
 권장 score 열은 `disease_index, drug_index, score`다. 인덱스는 전체 PrimeKG node index이며 모델 내부의
 연속 번호/local embedding index가 아니다. `disease_id, drug_id` 열이라면 전역 index인지 원래 ID인지 명시한다.
 두 종류의 ID 열을 한 파일에 동시에 넣지 않는다. 큰 score가 높은 순위이며 확률로 정규화할 필요는 없다.
+**sigmoid 적용 전 raw logit을 권장한다.** 포화 때문에 동점으로 바뀐 점수는 evaluator가 복원할 수 없다.
 
 기본 C2는 **2,852 약물 × 1,026 질병(val_query OR test_query) = 2,926,152행**이다.
 알려진 positive도 점수를 포함한다. evaluator가 split에 맞춰 필터한다.
@@ -67,7 +68,8 @@ pd.DataFrame({
 임시 N0를 정식 N0로 표시하면 중단한다. `config.condition`이 있으면 명령과 같아야 한다.
 원본 drug_id/disease_id를 사용한 export는 `--score-id-space source-id`로 바꾼다.
 validation만 우선 연결하려면 `--splits validation`을 추가한다. 기본값은 validation과 test 둘 다다.
-이 명령은 v1.1 temporal 실험용이며 random_matched 및 다른 버전은 받아들이지 않는다.
+위 예제는 v1.1 temporal용이다. v1.2 세 필터, `--prepared-dir`을 쓰는 random_matched,
+여러 run 일괄 실행·CI·결과표·히트맵은 [추가 실행 안내](EXTENDED_QUICKSTART.md)에 있다.
 
 후보 version 문자열은 config의 값을 그대로 사용한다. `C2_local_v1.1 ...`와 `C2_benchmark_v1.1`을 자동으로
 같다고 간주하지 않는다. 모델 간 비교표를 합치기 전에 실제 후보 hash와 version 계약을 대조한다.
@@ -82,9 +84,9 @@ outputs/<평가 폴더>/
   inputs/preparation.json # provider checksum·공용 로더 대조 근거
   inputs/*.parquet        # ID를 정규화한 evaluator 입력
   validation/
-    summary.json, per_disease.csv, topk.parquet
+    summary.json, per_disease.csv, topk.parquet, positive_ranks.parquet
   test/
-    summary.json, per_disease.csv, topk.parquet
+    summary.json, per_disease.csv, topk.parquet, positive_ranks.parquet
 ```
 
 실패 시 종료 코드 2와 오류 메시지를 확인한다. 결과 폴더가 이미 있으면 덮어쓰지 않으므로 새 폴더 이름을 쓴다.
@@ -99,5 +101,5 @@ Drive 파일 또는 접근 가능한 경로로 전달해도 된다. 실제 공�
 - 이번 기본 결과의 `v1.1-rc`는 후보 밖 positive를 분모에 포함하고 숫자 index로 동점을 처리한다.
 - 찬혁의 10/29 제안과 차이가 있어 `chanhyeok-draft`도 별도 구현했으며 두 결과를 섞지 않는다.
 - 모델 선택에 validation NDCG@20을 쓸지, 최종 edge-case 규칙은 팀 기록으로 확정해야 한다.
-- popularity 구간별 분석은 동빈님 결과와의 후속 연결 항목이다. 현재 자동 출력은 전체·warm/cold·coverage다.
+- train-only popularity 구간·cold-start·근거 태그별 분석 코드가 추가됐다. 기본 bin/최소 표본 기준은 분석 제안이며 동빈님 구간 정의와 맞춰야 한다.
 - [실제 기준선 결과](../reports/baseline_v11_summary.csv), [평가 규칙 상세](README.md), [보고서 초안](../reports/chanhyeok_progress_report_draft.md).

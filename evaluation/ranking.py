@@ -7,9 +7,10 @@ from dataclasses import dataclass
 import pandas as pd
 
 from .metrics import ranking_metrics, validate_ks
+from .filters import resolve_filter
 from .schema import PAIR, candidates_table, scored_candidates, splits_table, table_hash
 
-EVALUATOR_VERSION = "ranking-v2-profiles"
+EVALUATOR_VERSION = "ranking-v3-filters"
 
 
 @dataclass
@@ -17,16 +18,21 @@ class EvaluationResult:
     per_disease: pd.DataFrame
     topk: pd.DataFrame
     summary: dict
+    positive_ranks: pd.DataFrame
 
 
 def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFrame,
              *, split: str, candidate_version: str, ks=(10, 20, 50),
-             pairs: pd.DataFrame | None = None, protocol_profile="chanhyeok-draft") -> EvaluationResult:
+             pairs: pd.DataFrame | None = None, protocol_profile="chanhyeok-draft",
+             filter_mode="historical", known_pairs=None, unknown_pairs=None,
+             split_mode="temporal") -> EvaluationResult:
     """Fail on incomplete scores; expose positives outside candidates as coverage loss."""
     ks = validate_ks(ks)
-    if protocol_profile not in {"chanhyeok-draft", "v1.1-rc"}:
-        raise ValueError("protocol_profile must be chanhyeok-draft or v1.1-rc")
-    all_positives = protocol_profile == "v1.1-rc"
+    if protocol_profile not in {"chanhyeok-draft", "v1.1-rc", "all-positive-index"}:
+        raise ValueError("Unknown protocol_profile")
+    all_positives = protocol_profile != "chanhyeok-draft"
+    if split_mode not in {"temporal", "random_matched"}:
+        raise ValueError("split_mode must be temporal or random_matched")
     split = "validation" if split == "val" else split
     if split not in {"validation", "test"}:
         raise ValueError("Evaluation split must be validation or test")
@@ -36,7 +42,8 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
 
     target = splits.loc[splits["split"].eq(split), PAIR]
     past = ["train"] if split == "validation" else ["train", "validation"]
-    known = splits.loc[splits["split"].isin(past), PAIR].assign(_known=True)
+    filters = resolve_filter(splits, split, mode=filter_mode, known_pairs=known_pairs, unknown_pairs=unknown_pairs)
+    known = filters.assign(_known=True)
     scored = scored.merge(known, on=PAIR, how="left", validate="one_to_one")
     eligible = scored.loc[scored["_known"].isna()].drop(columns="_known")
     eligible = eligible.merge(target.assign(is_positive=True), on=PAIR, how="left", validate="one_to_one")
@@ -96,7 +103,7 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
     n_positive = int(per_disease["n_positives"].sum())
     n_target_diseases = int(target["disease_id"].nunique())
     summary = {
-        "evaluator_version": EVALUATOR_VERSION, "split": split, "ks": list(ks),
+        "evaluator_version": EVALUATOR_VERSION, "split": split, "split_mode": split_mode, "ks": list(ks),
         "candidate_version": candidate_version,
         "rules": {"protocol_profile": protocol_profile,
                   "tie": ("score descending, numeric drug_index ascending" if all_positives
@@ -107,9 +114,13 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
                   "recall_denominator": ("all observed split positives, including outside candidates" if all_positives
                                          else "positives inside the fixed candidate set"),
                   "ndcg_ideal_positives": "all observed split positives" if all_positives else "in-candidate positives",
-                  "relevance": "binary", "filter_splits": past, "mrr": "untruncated first-positive rank"},
+                  "relevance": "binary", "filter_mode": filter_mode,
+                  "filter_splits": [] if filter_mode == "none" else past,
+                  "mrr": "untruncated first-positive rank"},
         "fingerprints": {"candidates_sha256": table_hash(candidates, PAIR + ["candidate_version"]),
-                         "splits_sha256": table_hash(splits, PAIR + ["split"])},
+                         "splits_sha256": table_hash(splits, PAIR + ["split"]),
+                         "train_pairs_sha256": table_hash(splits.loc[splits.split.eq("train"), PAIR], PAIR),
+                         "filter_sha256": table_hash(filters, PAIR)},
         "coverage": {
             "n_candidate_pairs": len(candidates), "n_scored_pairs": len(scores), "score_coverage": 1.0,
             "n_candidate_diseases": int(candidates["disease_id"].nunique()),
@@ -133,4 +144,7 @@ def evaluate(scores: pd.DataFrame, candidates: pd.DataFrame, splits: pd.DataFram
                         "Temporal provenance of the supplied benchmark is not verified by this evaluator."],
     }
     topk = eligible.loc[eligible["rank"].le(max(ks)), PAIR + ["score", "rank", "is_positive", "candidate_version"]]
-    return EvaluationResult(per_disease, topk.reset_index(drop=True), summary)
+    positives = target.merge(eligible[PAIR + ["rank"]], on=PAIR, how="left", validate="one_to_one")
+    positives["rank"] = positives["rank"].astype("Int64")
+    positives = positives.merge(per_disease[["disease_id", "n_candidates", "cohort"]], on="disease_id", validate="many_to_one")
+    return EvaluationResult(per_disease, topk.reset_index(drop=True), summary, positives)

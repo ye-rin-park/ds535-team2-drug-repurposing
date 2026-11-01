@@ -1,5 +1,7 @@
 # 2026-11-01 | Chanhyeok Park
 
+> **최신 상태:** `ranking-v3-filters` 추가 구현과 실제 v1.1 재검증을 완료했다. v1.2/무작위 분할 연결은 가상 데이터 검증까지이며, 실제 새 패키지·학습 모델 점수 수령 및 최종 R3/R4/R5 표 교체는 남아 있다. 아래 시간순 기록에서 미구현으로 적힌 항목은 마지막의 구현 완료 기록으로 갱신한다.
+
 - 완료: 최신 `origin/main`(5c8c6a0)을 기존 평가 작업과 병합. 실제 v1.1 패키지 수령, 제공자 로더 연결, 8개 Parquet checksum 검증. pytest **75 passed**. 실제 popularity 1회·random seed 0/1/2를 validation/test에서 평가.
 - 다음: Seok Hwan의 전체 후보 model scores를 받아 동일 evaluator로 N0~N3 비교. Dongbeen의 popularity 구간 결과와 표본 수 연결. 평가 방법과 실제 결과를 공동 보고서에 인계.
 - 입력 필요: 모델별 `scores.parquet`, run config/학습 코드 hash, 임시 N0와 정식 sampler N0 구분. edge-case 최종안 및 validation 모델 선택 기준 확인.
@@ -20,7 +22,7 @@
 | 10/30 17:54 | Progress report **11/8**, 추가 미팅 없이 카톡·공동 Docs로 작성 | 11/2·11/5는 기존 내부 준비 목표. 공식 제출 안내와 구분 |
 
 공동 Google Docs는 11/1 확인 시 [1]~[7] 제목과 placeholder 상태였다.
-카톡 첨부 `PROGRESS_REPORT_OUTLINE.md`의 세부 내용은 CSV에 없고 Drive 검색에서도 찾지 못했으므로 섹션 내 세부 분담을 추가로 지어내지 않았다.
+최초 점검 당시에는 카톡 첨부 `PROGRESS_REPORT_OUTLINE.md` 원문이 없었다. 이후 11/01 사용자가 원문을 제공하여 전체 분담을 확인했다. 아래 후속 검토에 반영했다.
 
 ## 실제 데이터 수령·검증
 
@@ -86,3 +88,59 @@ K=10/20/50 전체, validation/test, warm/cold, seed 통계는 [baseline_v11_summ
 - **82개 테스트 통과.** 실제 popularity score 2,926,152행을 새 명령으로 재평가했고, 기존 validation/test의 macro·coverage·후보/라벨 hash·규칙이 모두 일치했다.
 - [실행 검증 기록](../evaluate_run_verification.json). 새로운 독립 실험이나 학습 모델 평가 결과로 중복 집계하지 않는다.
 - GitHub 공유 대상은 `chanhyeok/evaluator` 브랜치다. 카톡 메시지는 사용자가 전달할 초안으로 준비하며, 공동 보고서 편집과 학습 모델 평가 완료는 별도 남아 있다.
+
+## 11/01 추가 자료·노션 검토 — v1.2와 보고서 범위
+
+확인한 자료: `261030_DS_Project_Team2_PYR-2.pptx` 18장(삽입 이미지 7개 포함), `PROGRESS_REPORT_OUTLINE.md` 전체, `v1.1.md` 수작업 감사 전체, 사용자 제공 `PAPER_RESULTS_NARRATIVE.md` 본문 전체.
+노션에서는 [Overview](https://app.notion.com/p/Overview-407ef5afa62880149b8ae2f37786d73c), [Discussions](https://app.notion.com/p/Discussions-405ef5afa62880fdad3acb4d1596ad59), [10/30 회의 안건](https://app.notion.com/p/10-30-408ef5afa62880a09cafc3285c855c55), [데이터 현황](https://app.notion.com/p/408ef5afa628805a94a0c688c981a583), [Evaluation & Robustness](https://app.notion.com/p/Evaluation-Robustness-405ef5afa628806180d1eaa93a942b30)를 직접 열어 관련 내용을 확인했다. 전체 워크스페이스를 모두 읽었다는 뜻은 아니다. Evaluation 페이지 본문은 비어 있고 상태는 `준비`였으며, 공유 페이지는 편집하지 않았다.
+
+### 문서가 서로 다른 단계에 있어 구분할 항목
+
+| 항목 | 확인 내용 | 적용 원칙 / 남은 일 |
+| --- | --- | --- |
+| 결정표 | Discussions 본문과 PPT 마지막 표는 10/26 기록. 구 cutoff·후보 수·N0→N1→N2 설계와 미확인 표시가 남아 있음 | 페이지 `완료`를 모든 쟁점 확정으로 해석하지 않음. 후속 카톡·배포본·분담표와 대조 |
+| v1.2 규모 | 노션 초기안은 C2 2,168 / Unknown 2,921. PPT 6~12장의 OT 21.06 반영안은 C2 2,646 / Unknown 1,498 / train 26,748 / val 1,257 / test 2,539 | PPT도 매핑 QC 완료 전 수치라고 명시. 실제 v1.2 패키지/로더/manifest 수령 후 검증. PPT 1장의 484쌍만 Known 설명도 이전 단계 |
+| v1.2 평가 | Known+Unknown 제외가 primary, Known-only가 필수 sensitivity, unfiltered가 보조. C1 및 Phase 2+도 추가 분석 축 | 현재 v1.1 adapter는 이 필터 계약을 지원하지 않음. 새 버전 지원과 필터별 테스트 필요 |
+| 학습 negative 수 | PPT 5장은 1:10, 10/29 카톡과 10/30 노션 안건은 1:1 | sampler/model 담당이 실제 config로 확인. 지표 코드가 임의 변경하지 않음 |
+| 재학습 | outline의 지표 전환은 기존 v1.1 checkpoint 재평가로 충분. PPT 12장의 v1.2는 바뀐 train positive와 negative로 재학습 요구 | graph가 동일하다는 것과 학습 데이터가 동일하다는 것을 구분. v1.1 모델 결과를 v1.2 실험으로 재표기하지 않음 |
+| 모델 선택 | PPT 5장은 val macro NDCG@20 표기, 카톡 회의록은 SH 검토 | 실제 checkpoint 선택 규칙/실행 기록 확인. test 결과를 선택에 사용하지 않음 |
+| 지표·결론 | Recall/NDCG@10/20/50 + 보조 MRR 확정. 기존 R3/R4/R5는 AUROC | 최종 표를 Top-K 결과로 교체하고 결론 재확인. 개별 CI 겹침만으로 “동등”을 확정하지 않음 |
+
+공유 데이터 폴더 재확인 및 Drive 검색에서 v1.2 실행 패키지를 찾지 못했다. 현재 실제 수령·검증한 것은 v1.1이다. v1.2의 배포 여부를 전체 조직 범위에서 단정하지 않는다.
+
+### 찬혁 담당과 협업 순서
+
+1. **지금:** evaluator 규칙 최종 제안과 실제 지원 범위를 전달. numeric index tie, 전체 split positive 분모, 후보 밖 정답만 있는 질병 0점 포함, 진짜 zero-positive 질병 제외, 작은 후보는 min(K, 후보 수)라는 RC 계열 제안을 명시하되 팀 합의 완료로 표기하지 않는다.
+2. **버전 연결:** 11/8 주 표가 v1.1인지 v1.2인지 팀 기록을 맞춘다. v1.2라면 예린의 QC 배포본/공용 로더와 새 후보·정답·필터를 연결하고 기준선부터 재평가한다. v1.1 기준선 숫자는 v1.1로 보존한다.
+3. **모델 인계:** 석환이 전체 후보 raw logit score와 config를 export하여 평가기를 실행. sigmoid 포화로 이미 잃은 순서는 evaluator가 복원할 수 없다. R4 무작위 비교에는 그 분할의 실제 라벨·train·후보 입력도 필요하며 현재 `evaluate-run`은 `random_matched`를 명시적으로 거부한다.
+4. **보고서 필수:** 찬혁은 [5]의 지표 설명, [6]의 **R3/R4/R5 기존 표 교체와 해석**을 담당. 별도 기준선 표만 추가하고 완료로 처리하지 않는다. 전체 모델 학습/추론은 석환 담당이다.
+5. **통계:** outline에서 질병 cluster bootstrap 95% CI와 paired 차이 검정의 담당은 **석환**. evaluator의 질병별 결과를 제공하여 연결한다. 현재 seed 표준편차는 bootstrap CI를 대체하지 않는다.
+6. **P1:** 찬혁은 질병 popularity×약물 popularity·cold-start·유전적 근거 층별 분석. 현재 warm/cold 질병 집계만 구현돼 있으며 교차 히트맵은 미완료. bin 정의/최소 표본 기준 및 예린·지현의 근거 태그가 필요하다. 약물/질병 cold-start 확장은 P2에도 중복 기재돼 있어 11/8 포함 범위를 분리한다.
+
+카톡의 “오늘 이후 변경사항은 (찬혁님 평가 기준에 따른 모델 결과 수정 이외) 따로 말씀”은 **이미 예정된 지표 전환 외의 변경은 공유하라**는 일정 안내로 해석한다. 모든 쟁점 확정 또는 데이터·규칙 변경의 포괄 승인으로 해석하지 않는다. 특히 v1.2 데이터/후보/학습 변경은 단순 metric 교체와 다르다.
+
+수작업 감사 `v1.1.md`는 protocol 문서가 아니다. 표본 50쌍에서 split 일치는 50/50이지만 질병 매핑 6건·약물 매핑 3건의 문제가 보고됐고 한 쌍이 중복된다. 날짜 분할 검사 통과와 positive 의미 정확성을 구분하며, 라벨을 평가 단계에서 임의 수정하지 않는다.
+
+## 11/01 구현 완료 — 추가 요청 후
+
+위 검토에서 미구현으로 확인한 항목을 다음과 같이 보완했다.
+
+- **필터/입력:** Known+Unknown / Known-only / unfiltered, 발표자료 기준 v1.2 adapter, 공용 로더의 세 필터 대조, 정답/Unknown 충돌 검사. 실제 v1.2 패키지는 없으므로 fixture 검증과 실제 데이터 검증을 구분한다.
+- **R4/endpoint:** 외부에서 확정한 실제 split을 `prepare-inputs`로 보존하고 `evaluate-run --prepared-dir`로 평가한다. random_matched 분할을 새로 만들어 팀 실험을 대체하지 않는다. Phase 2+도 공식 label/filter export를 받는 경로가 있으며, 자동 라벨 생성은 하지 않는다.
+- **통계/표:** 질병 내 seed 평균 → 질병 bootstrap 2,000회, seed SD 별도. 동일 재추출의 모델−Popularity, N1−N0, N2−N0, N3−N1, N3−N2 및 2×2 interaction. 다른 contract는 분리하고 seed 부족은 preliminary로 표시. R3/R4/R5 CSV와 report 생성. R4 분할 간 lift 차이의 유의성 검정은 미구현이며 분할별 CI를 그 검정으로 대체하지 않는다.
+- **층별:** train hash를 검사하고 질병/약물 popularity·cold-start, 선택적 유전적 근거 태그로 분석. 원래 전체 후보 순위를 유지하고 작은 셀을 숨긴다. CSV/SVG/PNG와 표본 수·paired 기준선 차이를 출력. 분위 4개/최소 10질병은 분석 제안값이며 팀 확정으로 표기하지 않는다.
+- **일괄 실행:** 여러 모델·조건·seed의 평가를 manifest로 실행하고, 한 건 실패 후에도 나머지를 처리하며 실패 이유를 저장한다.
+- **실제 재검증:** v1.1 패키지 checksum/loader 재확인. Popularity 1회·Random 3회 × val/test **8건의 기존 macro와 coverage 모두 일치**. 실제 신뢰구간·기준선 paired 차이·층별 히트맵 생성. 새 독립 실험으로 중복 집계하지 않는다.
+- **테스트:** 필터 순위 손계산, snapshot-only known의 train 유입 방지, 실제 분할 bundle 무결성, seed 평균/paired bootstrap, N3−N1 및 interaction, 셀 내 재정렬 방지, 작은 표본 숨김, 태그 결측, batch 실패 후 계속 실행 등을 포함해 **96 passed**.
+- **공동 보고서:** [Google Docs](https://docs.google.com/document/d/1Ud-ab8c1PQgWXeKxtz1nvYcgDcC7eWmTVhnxeiwkvSs)의 [5]·[6] placeholder에 찬혁의 평가 기여 초안을 반영. v1.1 실측값과 CI, 버전/규칙 잠정 상태, R3/R4/R5 미완료 입력을 명시했다. 다른 5개 섹션 placeholder와 원본 이미지·제목은 보존했고 readback으로 확인했다.
+
+산출물: [추가 실행 안내](../../evaluation/EXTENDED_QUICKSTART.md), [CI](../baseline_v11_cluster_bootstrap.csv), [paired 차이](../baseline_v11_paired_bootstrap.csv), [층별 표](../baseline_v11_popularity_strata.csv), [히트맵](../baseline_v11_popularity_heatmap_ndcg20.svg), [검증 기록](../evaluation_extension_verification.json).
+
+### 실제 실험을 끝내려면 필요한 입력
+
+1. 예린: 최종 QC v1.2 패키지/로더/manifest 및 11/8 주 결과 버전.
+2. 석환: 모델별·조건별·seed별 전체 후보 raw score와 config. R4는 실제 random_matched split/후보도 필요. v1.2 전환이면 그 버전으로 학습한 모델임을 기록.
+3. 예린/지현: 유전적 근거 present/absent/missing pair 태그. 미제공 상태에서 이를 overlap proxy로 대신 만들지 않음.
+4. 팀 기록: CH edge-case 제안, 모델 선택 기준, sampler 비율 문서 불일치, bootstrap seed 집계 규약 확인.
+
+카톡 메시지를 보내거나 팀 합의를 대신 기록하지 않았다. 모델 점수·새 데이터가 없는 동안 모델 성능 수치를 만들어 채우지 않는다.

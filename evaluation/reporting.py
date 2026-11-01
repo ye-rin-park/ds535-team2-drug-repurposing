@@ -25,11 +25,17 @@ def comparison_tables(summaries: list[dict], expected_seeds=(0, 1, 2)) -> tuple[
     contract_keys = ["data_kind", "data_version", "candidate_version", "split", "ks",
                      "evaluator_version", "fingerprints", "rules", "evaluator_source_sha256"]
     reference = {key: summaries[0][key] for key in contract_keys}
+    reference["split_mode"] = summaries[0].get("split_mode", "temporal")
+    reference["endpoint"] = summaries[0].get("endpoint", "any_phase")
     metric_schema = {cohort: set(metrics) for cohort, metrics in summaries[0]["macro"].items()}
     seen = set()
     run_ids = set()
     rows = []
     for summary in summaries:
+        if summary.get("split_mode", "temporal") != reference["split_mode"]:
+            raise ValueError("Cannot compare runs with different split_mode")
+        if summary.get("endpoint", "any_phase") != reference["endpoint"]:
+            raise ValueError("Cannot compare runs with different endpoint")
         for key in contract_keys:
             if summary[key] != reference[key]:
                 raise ValueError(f"Cannot compare runs with different {key}")
