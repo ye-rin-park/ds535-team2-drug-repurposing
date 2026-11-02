@@ -1,0 +1,81 @@
+{
+  "evaluations": [
+    {
+      "model": "popularity",
+      "seed": 0,
+      "split": "validation",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "popularity",
+      "seed": 0,
+      "split": "test",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "random",
+      "seed": 0,
+      "split": "validation",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "random",
+      "seed": 0,
+      "split": "test",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "random",
+      "seed": 1,
+      "split": "validation",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "random",
+      "seed": 1,
+      "split": "test",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "random",
+      "seed": 2,
+      "split": "validation",
+      "previous_macro_and_coverage_match": true
+    },
+    {
+      "model": "random",
+      "seed": 2,
+      "split": "test",
+      "previous_macro_and_coverage_match": true
+    }
+  ],
+  "learned_model_scores_received": false,
+  "v12_real_package_received": false,
+  "strata_genetic_tags_received": false,
+  "notes": "Existing v1.1 scores re-evaluated; not new independent model runs.",
+  "published_artifacts": {
+    "baseline_v11_cluster_bootstrap.csv": "a2e9332c1f952270bcd69914986bcfcb4b191bd5cee48f84fbed15a605664d2a",
+    "baseline_v11_paired_bootstrap.csv": "2c93a7c73d877d255121e418dec57b07e50bafe8e41fa253179fb6277d2c14c1",
+    "baseline_v11_bootstrap_provenance.json": "0c6604e3babc7872b6d2217e16ac2d20650a59f9ec8226fe3e43427e64c82c30",
+    "baseline_v11_popularity_strata.csv": "f7f30384e166efcf6a02d4ba65932441a6c32df8ae6782021b3883f54a67efd9",
+    "baseline_v11_strata_provenance.json": "12fcf1a38eaf52b63d3b6a37091cc342fff884e525c1899e067657a05969b33f",
+    "baseline_v11_popularity_heatmap_ndcg20.svg": "81a26f96f0871e617b50ad42b68d0be7cd705ae303fb791041ca3cbf8b04e542",
+    "baseline_v11_popularity_heatmap_ndcg20.png": "381229e4c36395918abb8960d507b3b8aa0aa9fbe176e2f326cedf3f76de2e61"
+  },
+  "implemented_features": [
+    "explicit Known/Unknown filters",
+    "documented v1.2 adapter with loader parity",
+    "actual split bundle ingestion",
+    "disease cluster bootstrap",
+    "paired model and N-condition contrasts",
+    "full-rank train-only popularity/cold-start strata",
+    "optional genetic tags",
+    "batch execution and report tables"
+  ],
+  "scope": "v1.1 baselines verified on real data; v1.2/random_matched validated with fixtures only",
+  "shared_report_sections_updated": [
+    "5: evaluation draft",
+    "6: v1.1 baseline evidence and pending model tables"
+  ],
+  "shared_report_url": "https://docs.google.com/document/d/1Ud-ab8c1PQgWXeKxtz1nvYcgDcC7eWmTVhnxeiwkvSs"
+}

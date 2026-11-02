@@ -9,6 +9,7 @@ Temporal leakage와 popularity bias는 해석을 위한 통제 축이다.
 - **데이터 점검 보고서**: [docs/g0_audit_report.md](docs/g0_audit_report.md)
 - **팀 실행 타임라인 (10/23~11/08, 공식 미팅은 10/30 오프라인 한 번)**: [docs/team_timeline.md](docs/team_timeline.md)
 - **Benchmark protocol v1 (초안, 10/26 동결 예정)**: [docs/protocol_v1.md](docs/protocol_v1.md)
+- **공통 평가 규칙 (11/01 찬혁 확정)**: [docs/evaluation_protocol_20261101.md](docs/evaluation_protocol_20261101.md), [모델 담당 실행 안내](evaluation/SEOKHWAN_QUICKSTART.md)
 - 협업 규칙: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 역할

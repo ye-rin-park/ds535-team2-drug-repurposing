@@ -1,5 +1,12 @@
 # Benchmark v1.1 — handoff
 
+> **11/01 수신 확인 (Chanhyeok):** 10/27 공유 Drive의 실제 v1.1 ZIP을 수령했다.
+> Parquet 8개 SHA256SUMS 및 manifest 일치, 공용 loader의 후보·train·val/test 정답/필터 집합 일치를 확인했다.
+> 로컬 패키지: `data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1/` (git 제외).
+> [수령 검증 기록](../../reports/benchmark_v11_receipt.json), [평가 현황](../../reports/status/2026-11-01_chanhyeok.md) 참고.
+> 아래 §5의 sampler 미구현 상태는 작성 당시 기록이다. 10/29 공유 sampler와 R5 N0~N3 실행 기록이 이후 생겼다.
+> 10/30 회의에서 v1.2 작업 중이라고 안내했으나, 이번에 받은 패키지는 v1.1이다.
+
 > **작성 경위**: 이 파일은 원래 Ye Rin 담당(`docs/01_Ye_Rin_Claude_Code_Execution_Brief_KO.md` G2 체크리스트)이지만 git에는 아직 올라오지 않았었다. 아래 내용은 Ye Rin이 2026-10-27에 전달한 `Benchmark_v1.1/` 패키지를 **받아서 쓰고 있는 Seok Hwan 쪽에서, 그 패키지 자체의 README/manifest/stats.json을 근거로** 채워 넣었다. Ye Rin의 확인·서명이 아직 필요하다 — 틀린 부분 있으면 직접 고쳐줘.
 
 ## 1. 실제 생성 경로
@@ -78,6 +85,6 @@ v1 → v1.1 변경점은 `t_train` 하나뿐: 2020-12-31 → 2021-06-30 (PrimeKG
 | 담당자 | 사용처 | 확인 상태 |
 | --- | --- | --- |
 | Seok Hwan Yoon | `models/` 학습 루프 입력 | 사용 중 (R2~R4 전부 이 패키지 기준) |
-| Chanhyeok Park | `evaluation/` evaluator 입력 | 미확인 — 3절 대응표로 로드 가능한지 확인 필요 |
+| Chanhyeok Park | `evaluation/` evaluator 입력 | 11/01 실제 수령·checksum·공용 로더 대조 및 popularity/random 평가 완료. 모델 score 인계 대기 |
 | Dongbeen Kim | `sampling/` N0/N1/N2 구현 | 미확인 — `train_pair_features` 없는 상태로 N1/N2 설계 가능한지 확인 필요 |
 | Ye Rin Park | 원 작성자 | 이 handoff.md 자체의 서명/정정 필요 |

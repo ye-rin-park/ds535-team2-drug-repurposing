@@ -1,0 +1,93 @@
+{
+  "status": "pass",
+  "data_kind": "benchmark",
+  "input_model": "popularity",
+  "purpose": "Re-execute the existing baseline score export through the model handoff command; not a new independent experiment.",
+  "learned_model_exports_tested": false,
+  "checks": [
+    {
+      "split": "validation",
+      "status": "pass",
+      "n_evaluated_diseases": 561,
+      "matching_fields": [
+        "macro",
+        "coverage",
+        "fingerprints",
+        "rules",
+        "evaluator_source_sha256"
+      ],
+      "reference_run_id": "shared_popularity_v11_s0",
+      "summary_path": "outputs/evaluation_v11/handoff_smoke/validation/summary.json"
+    },
+    {
+      "split": "test",
+      "status": "pass",
+      "n_evaluated_diseases": 838,
+      "matching_fields": [
+        "macro",
+        "coverage",
+        "fingerprints",
+        "rules",
+        "evaluator_source_sha256"
+      ],
+      "reference_run_id": "shared_popularity_v11_s0",
+      "summary_path": "outputs/evaluation_v11/handoff_smoke/test/summary.json"
+    }
+  ],
+  "run_manifest": {
+    "status": "completed",
+    "data_kind": "benchmark",
+    "model_run": {
+      "run_id": "shared_popularity_v11_s0",
+      "data_version": "benchmark_v1.1_20261027",
+      "candidate_version": "C2_benchmark_v1.1",
+      "model": "popularity",
+      "seed": 0,
+      "condition": "baseline",
+      "sampler": null,
+      "training_code_hash": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05"
+    },
+    "protocol_profile": "v1.1-rc",
+    "created_at_utc": "2026-11-01T07:09:18.928238+00:00",
+    "source_sha256": "1d46ae99332060a5024eed756332cde7f3898eee23db919c847ab24c792f818b",
+    "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+    "environment": {
+      "python": "3.11.15",
+      "pandas": "3.1.0",
+      "pyarrow": "26.0.0",
+      "pyyaml": "6.0.3"
+    },
+    "inputs": {
+      "model_config": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/popularity_handoff_config.yaml",
+        "sha256": "721cc7afb6755bfa13c7f4db575f7ea869c8d11332ae18168e0b9367414457c3"
+      },
+      "raw_scores": {
+        "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+        "sha256": "a5a1fa90ac27b437e5be7351839aae9175bbe4c7921f59e0a591595c4755fa25"
+      }
+    },
+    "command": [
+      "evaluate-run",
+      "--benchmark-dir",
+      "data/received/benchmark_v1.1_20261027/benchmark_v1.1_20261027/Benchmark_v1.1",
+      "--scores",
+      "outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+      "--run-config",
+      "outputs/evaluation_v11/popularity_handoff_config.yaml",
+      "--condition",
+      "baseline",
+      "--score-id-space",
+      "index",
+      "--protocol-profile",
+      "v1.1-rc",
+      "--out-dir",
+      "outputs/evaluation_v11/handoff_smoke"
+    ],
+    "summaries": [
+      "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/handoff_smoke/validation/summary.json",
+      "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/handoff_smoke/test/summary.json"
+    ]
+  },
+  "pytest": "82 passed"
+}

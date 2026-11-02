@@ -1,0 +1,1508 @@
+[
+  {
+    "summary_path": "outputs/evaluation_v11/shared_popularity_v11_s0/test/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "test",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train",
+          "validation"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 838,
+        "n_evaluated_diseases": 838,
+        "n_zero_positive_diseases": 188,
+        "n_no_candidate_positive_diseases": 1,
+        "n_diseases_with_candidate_positive": 837,
+        "disease_coverage": 0.9988066825775657,
+        "n_target_positives": 2815,
+        "n_candidate_positives": 2789,
+        "n_positives_outside_candidates": 26,
+        "positive_coverage": 0.9907637655417407,
+        "n_filtered_pairs": 25140,
+        "n_ranking_pairs": 2901012,
+        "candidate_count_min": 2494,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2824.2458233890216,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 51,
+            "eligible_drugs": 2852,
+            "coverage": 0.01788218793828892
+          },
+          "20": {
+            "recommended_drugs": 86,
+            "eligible_drugs": 2852,
+            "coverage": 0.030154277699859747
+          },
+          "50": {
+            "recommended_drugs": 162,
+            "eligible_drugs": 2852,
+            "coverage": 0.056802244039270686
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 838,
+          "recall@10": 0.10697501241954012,
+          "ndcg@10": 0.07050189864513756,
+          "recall@20": 0.16176301180541253,
+          "ndcg@20": 0.08759989338087702,
+          "recall@50": 0.25480420009990196,
+          "ndcg@50": 0.11231548672710841,
+          "mrr": 0.10408381997552858
+        },
+        "warm": {
+          "n_diseases": 741,
+          "recall@10": 0.09578696776564312,
+          "ndcg@10": 0.06558276008757766,
+          "recall@20": 0.14755446021694363,
+          "ndcg@20": 0.08174754065322269,
+          "recall@50": 0.24353627643265863,
+          "ndcg@50": 0.10733733737237962,
+          "mrr": 0.10277325160820239
+        },
+        "cold": {
+          "n_diseases": 97,
+          "recall@10": 0.19244244632199056,
+          "ndcg@10": 0.1080800602034045,
+          "recall@20": 0.2703046275482521,
+          "ndcg@20": 0.13230704153749417,
+          "recall@50": 0.34088184378471953,
+          "ndcg@50": 0.15034444210704695,
+          "mrr": 0.114095481420773
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_popularity_v11_s0",
+      "model": "popularity",
+      "condition": "baseline",
+      "seed": 0,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:27:59.140094+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+          "sha256": "a5a1fa90ac27b437e5be7351839aae9175bbe4c7921f59e0a591595c4755fa25"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "test",
+        "--run-id",
+        "shared_popularity_v11_s0",
+        "--model",
+        "popularity",
+        "--condition",
+        "baseline",
+        "--seed",
+        "0",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_popularity_v11_s0/test",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_popularity_v11_s0/test_draft_rules/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "test",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "chanhyeok-draft",
+        "tie": "score descending, canonical drug_id lexicographic ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "exclude from macro",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "positives inside the fixed candidate set",
+        "ndcg_ideal_positives": "in-candidate positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train",
+          "validation"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 838,
+        "n_evaluated_diseases": 837,
+        "n_zero_positive_diseases": 188,
+        "n_no_candidate_positive_diseases": 1,
+        "n_diseases_with_candidate_positive": 837,
+        "disease_coverage": 0.9988066825775657,
+        "n_target_positives": 2815,
+        "n_candidate_positives": 2789,
+        "n_positives_outside_candidates": 26,
+        "positive_coverage": 0.9907637655417407,
+        "n_filtered_pairs": 25140,
+        "n_ranking_pairs": 2901012,
+        "candidate_count_min": 2494,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2824.219832735962,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 51,
+            "eligible_drugs": 2852,
+            "coverage": 0.01788218793828892
+          },
+          "20": {
+            "recommended_drugs": 86,
+            "eligible_drugs": 2852,
+            "coverage": 0.030154277699859747
+          },
+          "50": {
+            "recommended_drugs": 162,
+            "eligible_drugs": 2852,
+            "coverage": 0.056802244039270686
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 837,
+          "recall@10": 0.10737512461458219,
+          "ndcg@10": 0.07067648257174577,
+          "recall@20": 0.16246083593506633,
+          "ndcg@20": 0.08786860626680836,
+          "recall@50": 0.25568719557938485,
+          "ndcg@50": 0.11263555764849963,
+          "mrr": 0.10420817340441213
+        },
+        "warm": {
+          "n_diseases": 740,
+          "recall@10": 0.09622440812050298,
+          "ndcg@10": 0.06577358117948783,
+          "recall@20": 0.14832455514252707,
+          "ndcg@20": 0.08204356812997524,
+          "recall@50": 0.24451978899030719,
+          "ndcg@50": 0.10769263630731168,
+          "mrr": 0.1029121343806459
+        },
+        "cold": {
+          "n_diseases": 97,
+          "recall@10": 0.19244244632199056,
+          "ndcg@10": 0.1080800602034045,
+          "recall@20": 0.2703046275482521,
+          "ndcg@20": 0.13230704153749417,
+          "recall@50": 0.34088184378471953,
+          "ndcg@50": 0.15034444210704695,
+          "mrr": 0.114095481420773
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_popularity_v11_s0_draft_rules",
+      "model": "popularity",
+      "condition": "baseline",
+      "seed": 0,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:02.926977+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+          "sha256": "a5a1fa90ac27b437e5be7351839aae9175bbe4c7921f59e0a591595c4755fa25"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "test",
+        "--run-id",
+        "shared_popularity_v11_s0_draft_rules",
+        "--model",
+        "popularity",
+        "--condition",
+        "baseline",
+        "--seed",
+        "0",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "chanhyeok-draft",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_popularity_v11_s0/test_draft_rules"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_popularity_v11_s0/validation/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "validation",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 561,
+        "n_evaluated_diseases": 561,
+        "n_zero_positive_diseases": 465,
+        "n_no_candidate_positive_diseases": 3,
+        "n_diseases_with_candidate_positive": 558,
+        "disease_coverage": 0.9946524064171123,
+        "n_target_positives": 1429,
+        "n_candidate_positives": 1416,
+        "n_positives_outside_candidates": 13,
+        "positive_coverage": 0.9909027291812457,
+        "n_filtered_pairs": 23724,
+        "n_ranking_pairs": 2902428,
+        "candidate_count_min": 2519,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2817.4064171122996,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 50,
+            "eligible_drugs": 2852,
+            "coverage": 0.01753155680224404
+          },
+          "20": {
+            "recommended_drugs": 85,
+            "eligible_drugs": 2852,
+            "coverage": 0.029803646563814866
+          },
+          "50": {
+            "recommended_drugs": 159,
+            "eligible_drugs": 2852,
+            "coverage": 0.05575035063113604
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 561,
+          "recall@10": 0.06789481265417094,
+          "ndcg@10": 0.04663421622607543,
+          "recall@20": 0.11786361192778305,
+          "ndcg@20": 0.061480827173131906,
+          "recall@50": 0.21611109825013566,
+          "ndcg@50": 0.08642551848070339,
+          "mrr": 0.08519776977447566
+        },
+        "warm": {
+          "n_diseases": 511,
+          "recall@10": 0.06247029986756014,
+          "ndcg@10": 0.04592282850049704,
+          "recall@20": 0.1104790990700971,
+          "ndcg@20": 0.06040828536025821,
+          "recall@50": 0.20953358014023377,
+          "ndcg@50": 0.08610865137780538,
+          "mrr": 0.0887097892313326
+        },
+        "cold": {
+          "n_diseases": 50,
+          "recall@10": 0.12333333333333332,
+          "ndcg@10": 0.05390459878148666,
+          "recall@20": 0.19333333333333333,
+          "ndcg@20": 0.07244220450070107,
+          "recall@50": 0.2833333333333334,
+          "ndcg@50": 0.0896639002723211,
+          "mrr": 0.04930493092539781
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_popularity_v11_s0",
+      "model": "popularity",
+      "condition": "baseline",
+      "seed": 0,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:27:54.469859+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+          "sha256": "a5a1fa90ac27b437e5be7351839aae9175bbe4c7921f59e0a591595c4755fa25"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_popularity_v11_s0/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "validation",
+        "--run-id",
+        "shared_popularity_v11_s0",
+        "--model",
+        "popularity",
+        "--condition",
+        "baseline",
+        "--seed",
+        "0",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_popularity_v11_s0/validation",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_random_v11_s0/test/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "test",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train",
+          "validation"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 838,
+        "n_evaluated_diseases": 838,
+        "n_zero_positive_diseases": 188,
+        "n_no_candidate_positive_diseases": 1,
+        "n_diseases_with_candidate_positive": 837,
+        "disease_coverage": 0.9988066825775657,
+        "n_target_positives": 2815,
+        "n_candidate_positives": 2789,
+        "n_positives_outside_candidates": 26,
+        "positive_coverage": 0.9907637655417407,
+        "n_filtered_pairs": 25140,
+        "n_ranking_pairs": 2901012,
+        "candidate_count_min": 2494,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2824.2458233890216,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 2697,
+            "eligible_drugs": 2852,
+            "coverage": 0.9456521739130435
+          },
+          "20": {
+            "recommended_drugs": 2842,
+            "eligible_drugs": 2852,
+            "coverage": 0.9964936886395512
+          },
+          "50": {
+            "recommended_drugs": 2852,
+            "eligible_drugs": 2852,
+            "coverage": 1.0
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 838,
+          "recall@10": 0.005209000251468312,
+          "ndcg@10": 0.0030052236409623934,
+          "recall@20": 0.008505539630943254,
+          "ndcg@20": 0.003937594068178211,
+          "recall@50": 0.023774114287813022,
+          "ndcg@50": 0.007632031581808721,
+          "mrr": 0.008755266629640967
+        },
+        "warm": {
+          "n_diseases": 741,
+          "recall@10": 0.004766273788660072,
+          "ndcg@10": 0.0029545196141386875,
+          "recall@20": 0.008494343964098667,
+          "ndcg@20": 0.004008941230882081,
+          "recall@50": 0.02238781975688796,
+          "ndcg@50": 0.007498594190972406,
+          "mrr": 0.00921199962211604
+        },
+        "cold": {
+          "n_diseases": 97,
+          "recall@10": 0.008591065292096219,
+          "ndcg@10": 0.003392560588141429,
+          "recall@20": 0.008591065292096219,
+          "ndcg@20": 0.003392560588141429,
+          "recall@50": 0.034364261168384876,
+          "ndcg@50": 0.008651383196341811,
+          "mrr": 0.005266203254135544
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_random_v11_s0",
+      "model": "random",
+      "condition": "baseline",
+      "seed": 0,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:18.711213+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_random_v11_s0/scores.parquet",
+          "sha256": "1b4dabf75b706a8ad6b0a24f978725664bc0cc37abd9b4e651a977a5803ae73d"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_random_v11_s0/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "test",
+        "--run-id",
+        "shared_random_v11_s0",
+        "--model",
+        "random",
+        "--condition",
+        "baseline",
+        "--seed",
+        "0",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_random_v11_s0/test",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_random_v11_s0/validation/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "validation",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 561,
+        "n_evaluated_diseases": 561,
+        "n_zero_positive_diseases": 465,
+        "n_no_candidate_positive_diseases": 3,
+        "n_diseases_with_candidate_positive": 558,
+        "disease_coverage": 0.9946524064171123,
+        "n_target_positives": 1429,
+        "n_candidate_positives": 1416,
+        "n_positives_outside_candidates": 13,
+        "positive_coverage": 0.9909027291812457,
+        "n_filtered_pairs": 23724,
+        "n_ranking_pairs": 2902428,
+        "candidate_count_min": 2519,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2817.4064171122996,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 2449,
+            "eligible_drugs": 2852,
+            "coverage": 0.8586956521739131
+          },
+          "20": {
+            "recommended_drugs": 2794,
+            "eligible_drugs": 2852,
+            "coverage": 0.979663394109397
+          },
+          "50": {
+            "recommended_drugs": 2852,
+            "eligible_drugs": 2852,
+            "coverage": 1.0
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 561,
+          "recall@10": 0.0017867753161870809,
+          "ndcg@10": 0.001513554496794389,
+          "recall@20": 0.0047675635910930025,
+          "ndcg@20": 0.002431487729421135,
+          "recall@50": 0.016876043346631585,
+          "ndcg@50": 0.00525387907379642,
+          "mrr": 0.006295002194063475
+        },
+        "warm": {
+          "n_diseases": 511,
+          "recall@10": 0.001961606560432392,
+          "ndcg@10": 0.0016616518056783798,
+          "recall@20": 0.005234057093156897,
+          "ndcg@20": 0.0026694023800494264,
+          "recall@50": 0.018527319603640544,
+          "ndcg@50": 0.005767957261056343,
+          "mrr": 0.0067531694212385526
+        },
+        "cold": {
+          "n_diseases": 50,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.0,
+          "ndcg@50": 0.0,
+          "mrr": 0.0016125331323341898
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_random_v11_s0",
+      "model": "random",
+      "condition": "baseline",
+      "seed": 0,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:13.820307+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_random_v11_s0/scores.parquet",
+          "sha256": "1b4dabf75b706a8ad6b0a24f978725664bc0cc37abd9b4e651a977a5803ae73d"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_random_v11_s0/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "validation",
+        "--run-id",
+        "shared_random_v11_s0",
+        "--model",
+        "random",
+        "--condition",
+        "baseline",
+        "--seed",
+        "0",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_random_v11_s0/validation",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_random_v11_s1/test/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "test",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train",
+          "validation"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 838,
+        "n_evaluated_diseases": 838,
+        "n_zero_positive_diseases": 188,
+        "n_no_candidate_positive_diseases": 1,
+        "n_diseases_with_candidate_positive": 837,
+        "disease_coverage": 0.9988066825775657,
+        "n_target_positives": 2815,
+        "n_candidate_positives": 2789,
+        "n_positives_outside_candidates": 26,
+        "positive_coverage": 0.9907637655417407,
+        "n_filtered_pairs": 25140,
+        "n_ranking_pairs": 2901012,
+        "candidate_count_min": 2494,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2824.2458233890216,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 2695,
+            "eligible_drugs": 2852,
+            "coverage": 0.9449509116409537
+          },
+          "20": {
+            "recommended_drugs": 2842,
+            "eligible_drugs": 2852,
+            "coverage": 0.9964936886395512
+          },
+          "50": {
+            "recommended_drugs": 2852,
+            "eligible_drugs": 2852,
+            "coverage": 1.0
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 838,
+          "recall@10": 0.002714086828048642,
+          "ndcg@10": 0.0017368524147627102,
+          "recall@20": 0.008853042012349887,
+          "ndcg@20": 0.003516611955933142,
+          "recall@50": 0.02412505429367965,
+          "ndcg@50": 0.0074053999110600165,
+          "mrr": 0.00776499312716324
+        },
+        "warm": {
+          "n_diseases": 741,
+          "recall@10": 0.0030693721483195167,
+          "ndcg@10": 0.0019642136620393403,
+          "recall@20": 0.008662414583467214,
+          "ndcg@20": 0.003653317614715036,
+          "recall@50": 0.023645488227124204,
+          "ndcg@50": 0.007486616317400062,
+          "mrr": 0.008330511630220047
+        },
+        "cold": {
+          "n_diseases": 97,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "recall@20": 0.010309278350515464,
+          "ndcg@20": 0.0024722934697745513,
+          "recall@50": 0.02778854352375785,
+          "ndcg@50": 0.006784973549225249,
+          "mrr": 0.0034448981708220636
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_random_v11_s1",
+      "model": "random",
+      "condition": "baseline",
+      "seed": 1,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:34.442956+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_random_v11_s1/scores.parquet",
+          "sha256": "1e2fd18bb3468e94cb6db6f5fced4ae5062e3d810268f16ce7b267200a239bf3"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_random_v11_s1/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "test",
+        "--run-id",
+        "shared_random_v11_s1",
+        "--model",
+        "random",
+        "--condition",
+        "baseline",
+        "--seed",
+        "1",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_random_v11_s1/test",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_random_v11_s1/validation/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "validation",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 561,
+        "n_evaluated_diseases": 561,
+        "n_zero_positive_diseases": 465,
+        "n_no_candidate_positive_diseases": 3,
+        "n_diseases_with_candidate_positive": 558,
+        "disease_coverage": 0.9946524064171123,
+        "n_target_positives": 1429,
+        "n_candidate_positives": 1416,
+        "n_positives_outside_candidates": 13,
+        "positive_coverage": 0.9909027291812457,
+        "n_filtered_pairs": 23724,
+        "n_ranking_pairs": 2902428,
+        "candidate_count_min": 2519,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2817.4064171122996,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 2453,
+            "eligible_drugs": 2852,
+            "coverage": 0.8600981767180925
+          },
+          "20": {
+            "recommended_drugs": 2798,
+            "eligible_drugs": 2852,
+            "coverage": 0.9810659186535764
+          },
+          "50": {
+            "recommended_drugs": 2852,
+            "eligible_drugs": 2852,
+            "coverage": 1.0
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 561,
+          "recall@10": 0.00710239651416122,
+          "ndcg@10": 0.003874773064680961,
+          "recall@20": 0.01019706872648049,
+          "ndcg@20": 0.004791100114456383,
+          "recall@50": 0.018663384545737485,
+          "ndcg@50": 0.007070870719699015,
+          "mrr": 0.009163982145259068
+        },
+        "warm": {
+          "n_diseases": 511,
+          "recall@10": 0.00584040008697543,
+          "ndcg@10": 0.0036882247807595524,
+          "recall@20": 0.0072809306370950205,
+          "ndcg@20": 0.00422491168556558,
+          "recall@50": 0.016575653092287142,
+          "ndcg@50": 0.006727751821653871,
+          "mrr": 0.00961600702539229
+        },
+        "cold": {
+          "n_diseases": 50,
+          "recall@10": 0.02,
+          "ndcg@10": 0.005781296526357758,
+          "recall@20": 0.04,
+          "ndcg@20": 0.010577545857720387,
+          "recall@50": 0.04,
+          "ndcg@50": 0.010577545857720387,
+          "mrr": 0.004544287870297527
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_random_v11_s1",
+      "model": "random",
+      "condition": "baseline",
+      "seed": 1,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:29.520646+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_random_v11_s1/scores.parquet",
+          "sha256": "1e2fd18bb3468e94cb6db6f5fced4ae5062e3d810268f16ce7b267200a239bf3"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_random_v11_s1/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "validation",
+        "--run-id",
+        "shared_random_v11_s1",
+        "--model",
+        "random",
+        "--condition",
+        "baseline",
+        "--seed",
+        "1",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_random_v11_s1/validation",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_random_v11_s2/test/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "test",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train",
+          "validation"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 838,
+        "n_evaluated_diseases": 838,
+        "n_zero_positive_diseases": 188,
+        "n_no_candidate_positive_diseases": 1,
+        "n_diseases_with_candidate_positive": 837,
+        "disease_coverage": 0.9988066825775657,
+        "n_target_positives": 2815,
+        "n_candidate_positives": 2789,
+        "n_positives_outside_candidates": 26,
+        "positive_coverage": 0.9907637655417407,
+        "n_filtered_pairs": 25140,
+        "n_ranking_pairs": 2901012,
+        "candidate_count_min": 2494,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2824.2458233890216,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 2706,
+            "eligible_drugs": 2852,
+            "coverage": 0.9488078541374474
+          },
+          "20": {
+            "recommended_drugs": 2846,
+            "eligible_drugs": 2852,
+            "coverage": 0.9978962131837307
+          },
+          "50": {
+            "recommended_drugs": 2852,
+            "eligible_drugs": 2852,
+            "coverage": 1.0
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 838,
+          "recall@10": 0.004795691686522389,
+          "ndcg@10": 0.0025729303767056434,
+          "recall@20": 0.0069208020574561485,
+          "ndcg@20": 0.003306099980825896,
+          "recall@50": 0.01761585317911308,
+          "ndcg@50": 0.005960859230784685,
+          "mrr": 0.007281750016897003
+        },
+        "warm": {
+          "n_diseases": 741,
+          "recall@10": 0.0054234677912358455,
+          "ndcg@10": 0.0029097377269626575,
+          "recall@20": 0.007489382083870787,
+          "ndcg@20": 0.0036169856214732943,
+          "recall@50": 0.0182670640862433,
+          "ndcg@50": 0.006243100487490761,
+          "mrr": 0.007824944388243426
+        },
+        "cold": {
+          "n_diseases": 97,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "recall@20": 0.002577319587628866,
+          "ndcg@20": 0.0009311900868081437,
+          "recall@50": 0.012641138929798722,
+          "ndcg@50": 0.0038047688058444685,
+          "mrr": 0.003132193015168128
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_random_v11_s2",
+      "model": "random",
+      "condition": "baseline",
+      "seed": 2,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:50.280449+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_random_v11_s2/scores.parquet",
+          "sha256": "8947c4ee79f7ac4974376b4fe7bcf00202d90539fa80062175bcdeceb51f5fb1"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_random_v11_s2/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "test",
+        "--run-id",
+        "shared_random_v11_s2",
+        "--model",
+        "random",
+        "--condition",
+        "baseline",
+        "--seed",
+        "2",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_random_v11_s2/test",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  },
+  {
+    "summary_path": "outputs/evaluation_v11/shared_random_v11_s2/validation/summary.json",
+    "summary": {
+      "evaluator_version": "ranking-v2-profiles",
+      "split": "validation",
+      "ks": [
+        10,
+        20,
+        50
+      ],
+      "candidate_version": "C2_benchmark_v1.1",
+      "rules": {
+        "protocol_profile": "v1.1-rc",
+        "tie": "score descending, numeric drug_index ascending",
+        "zero_positive": "exclude from macro; report separately",
+        "no_candidate_positive": "include as zero",
+        "small_candidate_set": "effective K=min(K,n_candidates)",
+        "recall_denominator": "all observed split positives, including outside candidates",
+        "ndcg_ideal_positives": "all observed split positives",
+        "relevance": "binary",
+        "filter_splits": [
+          "train"
+        ],
+        "mrr": "untruncated first-positive rank"
+      },
+      "fingerprints": {
+        "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+        "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc"
+      },
+      "coverage": {
+        "n_candidate_pairs": 2926152,
+        "n_scored_pairs": 2926152,
+        "score_coverage": 1.0,
+        "n_candidate_diseases": 1026,
+        "n_diseases_reported": 1026,
+        "n_target_diseases": 561,
+        "n_evaluated_diseases": 561,
+        "n_zero_positive_diseases": 465,
+        "n_no_candidate_positive_diseases": 3,
+        "n_diseases_with_candidate_positive": 558,
+        "disease_coverage": 0.9946524064171123,
+        "n_target_positives": 1429,
+        "n_candidate_positives": 1416,
+        "n_positives_outside_candidates": 13,
+        "positive_coverage": 0.9909027291812457,
+        "n_filtered_pairs": 23724,
+        "n_ranking_pairs": 2902428,
+        "candidate_count_min": 2519,
+        "candidate_count_max": 2852,
+        "candidate_count_mean": 2817.4064171122996,
+        "catalog_at_k": {
+          "10": {
+            "recommended_drugs": 2464,
+            "eligible_drugs": 2852,
+            "coverage": 0.8639551192145862
+          },
+          "20": {
+            "recommended_drugs": 2788,
+            "eligible_drugs": 2852,
+            "coverage": 0.9775596072931276
+          },
+          "50": {
+            "recommended_drugs": 2851,
+            "eligible_drugs": 2852,
+            "coverage": 0.9996493688639552
+          }
+        }
+      },
+      "macro": {
+        "all": {
+          "n_diseases": 561,
+          "recall@10": 0.0035524586326725364,
+          "ndcg@10": 0.001960765965173886,
+          "recall@20": 0.00896003580495559,
+          "ndcg@20": 0.0037128072915374754,
+          "recall@50": 0.023328510467547903,
+          "ndcg@50": 0.007109864218861707,
+          "mrr": 0.007870412473410297
+        },
+        "warm": {
+          "n_diseases": 511,
+          "recall@10": 0.003900057324714859,
+          "ndcg@10": 0.0021526217347603714,
+          "recall@20": 0.009836751637143025,
+          "ndcg@20": 0.004076095676228032,
+          "recall@50": 0.025284985725298838,
+          "ndcg@50": 0.007672753628886449,
+          "mrr": 0.008416314595318794
+        },
+        "cold": {
+          "n_diseases": 50,
+          "recall@10": 0.0,
+          "ndcg@10": 0.0,
+          "recall@20": 0.0,
+          "ndcg@20": 0.0,
+          "recall@50": 0.003333333333333333,
+          "ndcg@50": 0.00135713444840884,
+          "mrr": 0.0022912927875054696
+        }
+      },
+      "limitations": [
+        "Metrics use incomplete observed clinical-entry labels, not clinical efficacy.",
+        "Temporal provenance of the supplied benchmark is not verified by this evaluator."
+      ],
+      "run_id": "shared_random_v11_s2",
+      "model": "random",
+      "condition": "baseline",
+      "seed": 2,
+      "data_version": "benchmark_v1.1_20261027",
+      "data_kind": "benchmark",
+      "status": "completed",
+      "created_at_utc": "2026-11-01T06:28:45.298287+00:00",
+      "source_sha256": "0480140904a5ca2dc0805ed6d3c2b5983f185944d9db7f2e1c7138e565441b05",
+      "evaluator_source_sha256": "3d6deb05cf5cc7d2a0b75a89e90cbea9519fef6a587836f250f0068df4220a39",
+      "environment": {
+        "python": "3.11.15",
+        "pandas": "3.1.0",
+        "pyarrow": "26.0.0",
+        "pyyaml": "6.0.3"
+      },
+      "inputs": {
+        "scores": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/shared_random_v11_s2/scores.parquet",
+          "sha256": "8947c4ee79f7ac4974376b4fe7bcf00202d90539fa80062175bcdeceb51f5fb1"
+        },
+        "candidates": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/candidates.parquet",
+          "sha256": "83b9d3ffa01019400e5c83c75bab9edbfeab5c2073746f3b0dbede76b1492031"
+        },
+        "splits": {
+          "path": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_v11/inputs/splits.parquet",
+          "sha256": "862379d5528a5fcb6c45f82e1bb0d1c82800d63452cbd669ea698dafcba3d816"
+        }
+      },
+      "command": [
+        "evaluate",
+        "--scores",
+        "outputs/evaluation_v11/shared_random_v11_s2/scores.parquet",
+        "--candidates",
+        "outputs/evaluation_v11/inputs/candidates.parquet",
+        "--splits",
+        "outputs/evaluation_v11/inputs/splits.parquet",
+        "--candidate-version",
+        "C2_benchmark_v1.1",
+        "--data-version",
+        "benchmark_v1.1_20261027",
+        "--split",
+        "validation",
+        "--run-id",
+        "shared_random_v11_s2",
+        "--model",
+        "random",
+        "--condition",
+        "baseline",
+        "--seed",
+        "2",
+        "--data-kind",
+        "benchmark",
+        "--protocol-profile",
+        "v1.1-rc",
+        "--out-dir",
+        "outputs/evaluation_v11/shared_random_v11_s2/validation",
+        "--registry",
+        "reports/evaluation_registry.csv"
+      ]
+    }
+  }
+]

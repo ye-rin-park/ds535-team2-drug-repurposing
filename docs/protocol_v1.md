@@ -1,5 +1,13 @@
 # Benchmark Protocol v1 — **초안 (DRAFT, 미동결)**
 
+> 2026-11-01 확인: 이 파일은 10/23~26의 이전 초안이다. 실제 데이터는
+> [10/27 protocol v1.1 수령본](../artifacts/benchmark_v1/protocol_v1.1_received.md)을 따른다.
+> 10/30 회의에서 N0~N3와 지표 구성을 유지하기로 한 내용 및 미결 규칙은
+> [11/01 평가 인계 기록](../reports/status/2026-11-01_chanhyeok.md)에 정리했다.
+> 아래 예전 날짜·C2 수량을 v1.1 실험에 적용하지 않는다.
+> **11/01 평가 규칙 확정:** 결정 9와 평가 예외 처리는 [CH 확정 문서](evaluation_protocol_20261101.md)가 이 초안을 대체한다.
+> 이 파일의 나머지 과거 결정·데이터 수치를 일괄 확정한 것은 아니다.
+
 작성: Ye Rin Park · 2026-10-23 · 동결 목표: **2026-10-26** (회의 없이 카카오톡으로 의견 취합, 의견 마감 10/25 23:59)
 근거 수치: [`g0_audit_report.md`](g0_audit_report.md), [`g1_options.md`](../artifacts/benchmark_v1/g1_options.md), [`temporal_coverage.md`](../artifacts/benchmark_v1/temporal_coverage.md), [`mapping_coverage.md`](../artifacts/benchmark_v1/mapping_coverage.md)
 
@@ -52,6 +60,7 @@
 - 유효 범위: 1990-01-01 ~ 2026-09-30. 범위 밖이거나 비어 있는 날짜는 무시한다 (보고서 193건 범위 밖, 1,084건 결측).
 - **한계:** 시험 시작일은 사건일이며 공개일이 아니다. 공개일(first posted)은 사용하지 않는다. 필요하면 민감도 분석에서 CT.gov API로 보충한다.
 - **날짜 없는 쌍:** DailyMed·TTD·ATC 등 label 출처에만 근거가 있는 쌍 (3,405개, 그중 APPROVAL 2,504). 결정 4에 따라 처리하며 test 사건으로는 쓰지 않는다.
+- **10/26 평가 담당 검토:** 날짜 없는 쌍을 train known으로 포함하는 것은 cutoff 이전 가용성을 확인한 사실이 아니라 가정이다. `g1_options.py`의 C2 ≈2,848개도 이 가정을 포함한 train 약물 합집합이다. unknown-time 플래그를 보존하고, 후보 eligibility·popularity degree·warm/cold 집계가 이 가정의 영향을 받음을 명시한다. 날짜가 검증되지 않은 행을 날짜 누수 검사에서 pass로 처리하지 않는다. 상세 검토는 [`chanhyeok_evaluation_notes.md`](../reports/chanhyeok_evaluation_notes.md) 참고; 팀 확인 전이다.
 
 ### 3.2 분할 (제안 결정 3 기준)
 
@@ -128,7 +137,8 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 - **평가 질병:** 해당 구간 신규 positive가 1개 이상인 질병. positive가 0인 질병은 macro 평균에서 제외하고 그 수를 보고한다.
 - **지표:** 질병별 Recall@K, NDCG@K (binary relevance, K = 10, 20, 50), MRR. 질병 macro 평균.
 - **결과 분할 보고:** warm(train positive 있음) / cold 질병, 약물 인기도 구간별 성능과 표본 수.
-- **동점·후보 수 < K 처리:** Chanhyeok이 정하고 손계산 예제로 검증한다 (TBD).
+- **동점·후보 수 < K 처리 (10/26 구현 제안, 팀 확인 전):** score 내림차순, 문자열로 정규화한 drug_id 사전순 오름차순으로 동점을 처리한다. 후보 수가 K보다 적으면 effective K=min(K, 필터 후 후보 수)를 쓴다. 정수 ID도 문자열 사전순이므로 `"10" < "2"`다. 질병별 동점 후보 수도 보고한다.
+- **분모·coverage (10/26 구현 제안, 팀 확인 전):** Recall 분모는 해당 질병의 후보 안 positive 수. NDCG의 ideal 길이는 min(K, 후보 안 positive 수, 필터 후 후보 수). MRR은 K에서 자르지 않는다. 후보 안 positive가 없는 질병은 macro에서 제외하되, 구간 positive 0개와 전부 후보 밖인 경우를 분리 보고한다. 전체 구간 positive 대비 후보 안 positive coverage 및 전체 구간 positive 질병 대비 평가 질병 coverage를 함께 제시한다. 손계산 검증과 CLI는 [`evaluation/README.md`](../evaluation/README.md), [`tests/test_evaluation.py`](../tests/test_evaluation.py) 참고.
 - **기준선:** popularity (train degree), 무작위, graph baseline 1개 이상.
 - 지표는 unlabeled를 negative로 계산한 것이므로 **불완전 라벨 기준 성능**임을 명시한다.
 
@@ -162,3 +172,5 @@ Phase 2+ endpoint(보조): train 16,358 / val 1,305 / test 1,908.
 | 날짜 | 버전 | 변경 | 결정자 | 영향 |
 | --- | --- | --- | --- | --- |
 | 2026-10-23 | v1-draft | 초안 작성 | Ye Rin | — |
+| 2026-10-26 | v1-draft | evaluator 구현 제안: 동점, 작은 후보집합, 후보 안 positive 분모 및 coverage 명시 | Chanhyeok 담당 작업으로 제안; 팀 확인 전 | synthetic fixture 검증만 수행. 결정 요약표·protocol 동결 상태는 변경하지 않음 |
+| 2026-10-26 | v1-draft | 날짜 없는 근거의 train 편입 및 C2 집계가 시간 가정을 포함함을 명시 | Chanhyeok 담당 검토; 결정 4/6 담당자 확인 전 | 코드의 train-only 접근과 실제 pre-cutoff 가용성 검증을 구분. 수치·결정·분할 변경 없음 |
