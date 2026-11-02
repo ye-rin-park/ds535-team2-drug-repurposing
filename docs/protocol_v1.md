@@ -49,7 +49,7 @@
 | 실패 근거 (보조) | OT `clinical_report` 중단 사유, repoDB v2.1 | repoDB 날짜 없음 |
 
 - **쌍 단위:** PrimeKG (약물 노드, 질병 노드). OT 쌍이 같은 PrimeKG 쌍으로 매핑되면 병합한다 (32,920 → 32,042).
-- **노드 키:** PrimeKG `x_index`. 같은 (id, type)의 중복 유전자 노드 63쌍은 병합 여부를 Seok Hwan이 결정한다 (약물·질병은 중복 없음).
+- **노드 키:** PrimeKG `x_index`. 같은 (id, type)의 중복 노드 63쌍(gene/protein 61, anatomy 2)은 병합 여부를 Seok Hwan이 결정한다 (약물·질병은 중복 없음).
 - **매핑 규칙:** 정확한 ID 교차참조만 사용한다. 이름·fuzzy 매칭은 쓰지 않는다. 다대다 매핑은 임의로 병합하지 않는다 (`mapping_issues.csv`).
 
 ## 3. 시간 계약
