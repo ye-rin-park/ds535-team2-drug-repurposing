@@ -12,8 +12,9 @@ held-out(validation/test) outcome이 들어 있는 파일은 학습 코드에서
 ## 출력
 - `runs/<run_id>/scores.parquet`: `disease_id, drug_id, score` (+ `candidate_version`)
   - `drugs.parquet`의 `in_C2`(주 후보집합) 또는 `in_C1` 기준 후보 약물 전체 × 평가 대상 질병(`diseases.parquet`의 `val_query`/`test_query`) 모든 쌍에 대해 점수를 낸다
+  - 10/29 카톡의 `disease_index, drug_index, score` 형식도 evaluator에서 지원한다. 이 형식은 전역 PrimeKG node index로 해석한다. `_id` 열을 쓰는 기존 export는 index인지 원본 ID인지 명시한다. [입력 정규화](../evaluation/README.md) 참고
 - `runs/<run_id>/config.yaml`: encoder, sampler 조건, seed, 예산, data/code hash
-- 실행 1건마다 `reports/run_registry.csv`에 한 줄 추가 (`runs/`는 git 제외)
+- 실행 1건마다 `reports/run_registry.csv`에 한 줄 추가. `runs/*/scores.parquet`와 config는 공유 대상이며, 원본 benchmark와 로컬 synthetic 출력은 git 제외다
 
 ## 비교 원칙
 N0/N1/N2 사이에서 encoder, train positive, 후보집합, negative 수, seed 집합, 학습 예산을 동일하게 유지한다.

@@ -1,0 +1,165 @@
+{
+  "groups": [
+    {
+      "contract_id": "424f2fd060f0fcc5",
+      "contract": {
+        "data_kind": "benchmark",
+        "data_version": "benchmark_v1.1_20261027",
+        "candidate_version": "C2_benchmark_v1.1",
+        "split": "test",
+        "ks": [
+          10,
+          20,
+          50
+        ],
+        "rules": {
+          "protocol_profile": "v1.1-rc",
+          "tie": "score descending, numeric drug_index ascending",
+          "zero_positive": "exclude from macro; report separately",
+          "no_candidate_positive": "include as zero",
+          "small_candidate_set": "effective K=min(K,n_candidates)",
+          "recall_denominator": "all observed split positives, including outside candidates",
+          "ndcg_ideal_positives": "all observed split positives",
+          "relevance": "binary",
+          "filter_mode": "historical",
+          "filter_splits": [
+            "train",
+            "validation"
+          ],
+          "mrr": "untruncated first-positive rank"
+        },
+        "fingerprints": {
+          "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+          "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc",
+          "train_pairs_sha256": "ccc7e0c7e3190c10ec3318974b6f911dfd9f65ac8cd89c123d2b0587e32c4a71",
+          "filter_sha256": "9b2d537d4bc5369bba6a26e693ebcafab926532cf6bea91a7b7e0cc9ccaad37e"
+        },
+        "evaluator_version": "ranking-v3-filters",
+        "evaluator_source_sha256": "07dbc1597ac7f801c81783562afe444ac7e00d1351b4e84d33ba59c7313a7fb3",
+        "split_mode": "temporal",
+        "endpoint": "any_phase"
+      },
+      "n_bootstrap": 2000,
+      "bootstrap_seed": 0,
+      "analysis_source_sha256": "896ce4cbd5b240245089bd42f8e0a009be22f1a3178bc0c289d462288a46df45",
+      "environment": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.0"
+      },
+      "method": "percentile disease-cluster bootstrap after within-disease seed averaging; paired shared resamples",
+      "confidence_level": 0.95,
+      "expected_seeds": [
+        0,
+        1,
+        2
+      ],
+      "inputs": [
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/popularity_s0/test/summary.json",
+          "summary_sha256": "6dbe02e9c826bc8939d316ec1a25a354e7eba9eb7057300230fbd06ce619ffab",
+          "per_disease_sha256": "770ed4a5dea8a9c839169e82259080356de7530e56c3ba930ebd2b73d6a40f0e"
+        },
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/random_s0/test/summary.json",
+          "summary_sha256": "6cd93f8037fed804e4684ab1dfec394baddda5c992457d024e54f0be2d4cb057",
+          "per_disease_sha256": "0121d5ab113b0b352a8abf78c2a517917e68e03d62f7cf5007faf9119c7c370b"
+        },
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/random_s1/test/summary.json",
+          "summary_sha256": "f74bc9294d84c7fdf44664cde58cdfbda78a7a084c38fc4397893c7b8a0ef41d",
+          "per_disease_sha256": "ad5a1355a0c5b061144a6b3c89207347421ebdfcdf06d54fe16f3dfa3d51de75"
+        },
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/random_s2/test/summary.json",
+          "summary_sha256": "59a0d17d97f92e181b94ec8f8cc8c4dc65087a382b6aee7fee99f080854187a5",
+          "per_disease_sha256": "8adee29f948116056d18d92e4395667073d321f8ff13f5219b5bd049936c4ebf"
+        }
+      ],
+      "limitations": [
+        "CI conditions on observed seeds; seed variability is reported separately.",
+        "Exploratory contrasts are not adjusted for multiple testing.",
+        "CI containing zero does not establish equivalence."
+      ]
+    },
+    {
+      "contract_id": "90c500ac0440f3e7",
+      "contract": {
+        "data_kind": "benchmark",
+        "data_version": "benchmark_v1.1_20261027",
+        "candidate_version": "C2_benchmark_v1.1",
+        "split": "validation",
+        "ks": [
+          10,
+          20,
+          50
+        ],
+        "rules": {
+          "protocol_profile": "v1.1-rc",
+          "tie": "score descending, numeric drug_index ascending",
+          "zero_positive": "exclude from macro; report separately",
+          "no_candidate_positive": "include as zero",
+          "small_candidate_set": "effective K=min(K,n_candidates)",
+          "recall_denominator": "all observed split positives, including outside candidates",
+          "ndcg_ideal_positives": "all observed split positives",
+          "relevance": "binary",
+          "filter_mode": "historical",
+          "filter_splits": [
+            "train"
+          ],
+          "mrr": "untruncated first-positive rank"
+        },
+        "fingerprints": {
+          "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+          "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc",
+          "train_pairs_sha256": "ccc7e0c7e3190c10ec3318974b6f911dfd9f65ac8cd89c123d2b0587e32c4a71",
+          "filter_sha256": "ccc7e0c7e3190c10ec3318974b6f911dfd9f65ac8cd89c123d2b0587e32c4a71"
+        },
+        "evaluator_version": "ranking-v3-filters",
+        "evaluator_source_sha256": "07dbc1597ac7f801c81783562afe444ac7e00d1351b4e84d33ba59c7313a7fb3",
+        "split_mode": "temporal",
+        "endpoint": "any_phase"
+      },
+      "n_bootstrap": 2000,
+      "bootstrap_seed": 0,
+      "analysis_source_sha256": "896ce4cbd5b240245089bd42f8e0a009be22f1a3178bc0c289d462288a46df45",
+      "environment": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.0"
+      },
+      "method": "percentile disease-cluster bootstrap after within-disease seed averaging; paired shared resamples",
+      "confidence_level": 0.95,
+      "expected_seeds": [
+        0,
+        1,
+        2
+      ],
+      "inputs": [
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/popularity_s0/validation/summary.json",
+          "summary_sha256": "d2ddbdf4b81eb8b1149308ea38b945376e6876c3e8c5e03054aead5e006baa01",
+          "per_disease_sha256": "8303159e489b3887e9cc81a4b5e69daa4a6529f3a1e56cd5e9539983d37f2aa5"
+        },
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/random_s0/validation/summary.json",
+          "summary_sha256": "42ab13fc00416b904c31c8bb3139f022c07358bffe3ae9fee47214696e4811f8",
+          "per_disease_sha256": "4fb27f30412c85939968a7906617211aed772478caeddc0b0259e9571ca67530"
+        },
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/random_s1/validation/summary.json",
+          "summary_sha256": "ae403d9dec104e8df9406e97b51816d17728ef296165c881e5b7762dfb1732a5",
+          "per_disease_sha256": "c00cd970989914dfa9d6705c92f5cb0304549cb5ee77742a0affc2c4fa077801"
+        },
+        {
+          "summary": "/Users/chpark/Desktop/Cloud/Programming/Course Works/ds535-team2-drug-repurposing/outputs/evaluation_20261101_v3/random_s2/validation/summary.json",
+          "summary_sha256": "4f84ab3b1826a54153fc3bc2da1304c7f9b26335433a1ff3c8bba5520209788d",
+          "per_disease_sha256": "2dd22c0edbea99c7655a5fb91c9e3cc54547aef05f02289af7c5daedd3cfeb2a"
+        }
+      ],
+      "limitations": [
+        "CI conditions on observed seeds; seed variability is reported separately.",
+        "Exploratory contrasts are not adjusted for multiple testing.",
+        "CI containing zero does not establish equivalence."
+      ]
+    }
+  ]
+}

@@ -4,6 +4,9 @@ Data/
 *.zip
 *.gz
 *.parquet
+# 10/29 team agreement: share model score exports under runs/.
+# Removing runs/ alone was insufficient because *.parquet still excluded scores.
+!runs/*/scores.parquet
 *.feather
 *.pt
 *.ckpt
@@ -18,6 +21,8 @@ artifacts/**/*.csv
 !artifacts/**/label_resolution_log.csv
 
 # Experiment outputs
+## Keep shared run configs tracked, but exclude local synthetic demo output.
+runs/evaluation_demo*/
 outputs/
 wandb/
 mlruns/

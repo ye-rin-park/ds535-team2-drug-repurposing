@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-01",
+  "decision": "evaluation-2026-11-01",
+  "evaluator_version": "ranking-v4-final",
+  "default_profile": "all-positive-index",
+  "source_sha256": "a51591e07000889d2299939d20b1718dcad53fd44c2fba4c7e8d8b4a8783a5e7",
+  "test_command": ".venv/bin/python -m pytest -q",
+  "tests_passed": 96,
+  "default_evaluate_run_without_profile_flag_verified": true,
+  "evaluations": [
+    {
+      "split": "validation",
+      "n_diseases": 561,
+      "n_score_pairs": 2926152,
+      "previous_rc_macro_coverage_fingerprints_match": true,
+      "per_disease_and_positive_ranks_match": true,
+      "summary_sha256": "81f05b226198156e12f3bcca81aebbb9284682f72006de4296f4d889ae22ea43",
+      "reference_summary_sha256": "d2ddbdf4b81eb8b1149308ea38b945376e6876c3e8c5e03054aead5e006baa01"
+    },
+    {
+      "split": "test",
+      "n_diseases": 838,
+      "n_score_pairs": 2926152,
+      "previous_rc_macro_coverage_fingerprints_match": true,
+      "per_disease_and_positive_ranks_match": true,
+      "summary_sha256": "bf6e43fced067d31c3639ac94a37a43dcf4dd2382dd03c1a2783f23fd1b0b892",
+      "reference_summary_sha256": "6dbe02e9c826bc8939d316ec1a25a354e7eba9eb7057300230fbd06ce619ffab"
+    }
+  ],
+  "scope": "Existing v1.1 popularity scores re-evaluated, not new independent experiments. Learned-model scores and real v1.2 package remain pending.",
+  "original_rc_artifacts_preserved": true
+}
