@@ -18,9 +18,22 @@ held-out(validation/test) outcome이 들어 있는 파일은 학습 코드에서
 ## 비교 원칙
 N0/N1/N2 사이에서 encoder, train positive, 후보집합, negative 수, seed 집합, 학습 예산을 동일하게 유지한다.
 
+## 코드 구조 (2026-11-02 이관 완료)
+
+개인 작업 폴더 `src/`에 있던 구현 코드를 이 디렉터리로 옮겼다.
+- `official_data.py`, `negative_sampling.py`, `r4_matched_split.py`: 공용 데이터/분할/negative 유틸
+- `r2_baselines.py`, `r3_train_{rgcn,bprmf,lightgcn,kge}.py`: 모델별 학습 스크립트
+- `r4_bootstrap.py`, `r4_report.py`, `r5_report.py`: 통계·리포트 스크립트
+- `export_scores.py`: 저장된 체크포인트에서 `evaluation/`으로 넘길 전체 후보 score 생성
+- `encoders/`: R-GCN·BPR-MF·LightGCN 모델 클래스 정의
+- `legacy/`: 이전 버전 구현 (참고용, 활성 코드에서 참조하지 않음)
+- `IMPLEMENTATION_NOTES.md`: 모델별 구현 세부사항 (구 `src/README.md`)
+
+체크포인트(`outputs/checkpoints/`)는 용량 때문에 레포 밖(`/data/user_home/ysk6491/DS535/outputs/`)에 그대로 둔다 — 각 스크립트의 `--ckpt_dir` 기본값이 그 절대경로를 가리킨다.
+
 ## 현재 모델 목록 (2026-10-29 기준, `PROGRESS_REPORT_OUTLINE.md` [4]/[5] 분류 기준)
 
-구현 코드는 전부 N0(uniform unlabeled, 임시 — `sampling/` 미구현) 기준이며, 아직 이 저장소 `models/`로 이관 전(개인 작업 폴더 `src/`에 있음). 수치는 pooled 3-seed test AUROC, 질병 단위 cluster bootstrap 95% CI.
+수치는 pooled 3-seed test AUROC, 질병 단위 cluster bootstrap 95% CI. (아래는 N0 placeholder 기준 수치이며, R5의 N0~N3 공식 sampler 결과는 `PAPER_RESULTS_NARRATIVE.md` 참고.)
 
 | 모델 | 구분 | 상태 | temporal | random_matched |
 | --- | --- | --- | --- | --- |
