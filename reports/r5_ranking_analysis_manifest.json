@@ -1,0 +1,375 @@
+{
+  "groups": [
+    {
+      "contract_id": "18c5a9a80f13c239",
+      "contract": {
+        "data_kind": "benchmark",
+        "data_version": "benchmark_v1.1_20261027",
+        "candidate_version": "C2_benchmark_v1.1",
+        "split": "test",
+        "ks": [
+          10,
+          20,
+          50
+        ],
+        "rules": {
+          "protocol_profile": "all-positive-index",
+          "tie": "score descending, numeric drug_index ascending",
+          "zero_positive": "exclude from macro; report separately",
+          "no_candidate_positive": "include as zero",
+          "small_candidate_set": "effective K=min(K,n_candidates)",
+          "recall_denominator": "all observed split positives, including outside candidates",
+          "ndcg_ideal_positives": "all observed split positives",
+          "relevance": "binary",
+          "filter_mode": "historical",
+          "filter_splits": [
+            "train",
+            "validation"
+          ],
+          "mrr": "untruncated first-positive rank"
+        },
+        "fingerprints": {
+          "candidates_sha256": "91b8a2c979a77110b1582a342f47c02e2ba36a6cfe8a1e552ac16fb6ef470591",
+          "splits_sha256": "1cf866312f76febe6991eac90e04a0bad1e520a533452cf50d0321cb21c248fc",
+          "train_pairs_sha256": "ccc7e0c7e3190c10ec3318974b6f911dfd9f65ac8cd89c123d2b0587e32c4a71",
+          "filter_sha256": "9b2d537d4bc5369bba6a26e693ebcafab926532cf6bea91a7b7e0cc9ccaad37e"
+        },
+        "evaluator_version": "ranking-v4-final",
+        "evaluator_source_sha256": "45204adf40e5e93b07cc8ab5d25ca637e977e1ef6c27d8e7a8fb8787d63184f1",
+        "split_mode": "temporal",
+        "endpoint": "any_phase"
+      },
+      "n_bootstrap": 2000,
+      "bootstrap_seed": 0,
+      "analysis_source_sha256": "896ce4cbd5b240245089bd42f8e0a009be22f1a3178bc0c289d462288a46df45",
+      "environment": {
+        "numpy": "2.4.6",
+        "pandas": "3.1.0"
+      },
+      "method": "percentile disease-cluster bootstrap after within-disease seed averaging; paired shared resamples",
+      "confidence_level": 0.95,
+      "expected_seeds": [
+        0,
+        1,
+        2
+      ],
+      "inputs": [
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "3017c4d87f8f153c634df8889f63e4ec9d8fbedd5fd66f7f79068f1a1424d026",
+          "per_disease_sha256": "5a9031b355aa86360e0e749465e42ce03c3970a129425d9657e1715f9cef1d49"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N0_seed1_eval/test/summary.json",
+          "summary_sha256": "4add14b909beb6569e2b031ac0cb691898c1041748131dcd9c91534bfd1560e9",
+          "per_disease_sha256": "f7be6a5fcb3a982be88d23123a140606d96605645c6aea5179c7e0023a079b26"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N0_seed2_eval/test/summary.json",
+          "summary_sha256": "dd41b41192dbde7fa82704194e248982c98a214c4e1975074b8887a6750e4bea",
+          "per_disease_sha256": "86c6e4e288cd7be317715e5ce844ebeee7c41c48deb24f27d6027496307150df"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N1_seed0_eval/test/summary.json",
+          "summary_sha256": "82f4c3271bb4285f2f19094ef0517fff5f61e6669831961c1f383f9fcf39345a",
+          "per_disease_sha256": "293639e7fbd434cefbbe790787cecf74fb28e1a879ba69cda792dfcfd1547d77"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N1_seed1_eval/test/summary.json",
+          "summary_sha256": "7fb6b464dce5fd3e2ec6f6dae89c8a06c84784bff83311637515f58499ed7587",
+          "per_disease_sha256": "3b20b37fe68c467956da690b2dd3dc544924a24ac9d93c5803ae24ab2ae2b9ff"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N1_seed2_eval/test/summary.json",
+          "summary_sha256": "534e230a0ccb38b6f051d8d4516be3f3be6bc62d2da7d197abee8e1c4a2c20e5",
+          "per_disease_sha256": "727707f2d2725fb3125abf4bcb2d8426c54791be97828e27ec26fd517eb9788e"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N2_seed0_eval/test/summary.json",
+          "summary_sha256": "f2931c204c9e85e2bf960ba42bdbf15c7aab230c40319aa821f92eca28ba33ec",
+          "per_disease_sha256": "0a11c5e8000ca6a21e5b0a95ab257327516f9520ebeceecd54c4e59fd5b05b17"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N2_seed1_eval/test/summary.json",
+          "summary_sha256": "defdd9a09fcc030cb7f0166b97298962f3867f445d7a922dd29e85dae868bf27",
+          "per_disease_sha256": "0e6c2f4c90831ff08b986476fc141e0005d3e11df42077ced7484d617d37e202"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N2_seed2_eval/test/summary.json",
+          "summary_sha256": "92223f58ee29ed401f5cefc353db1771e41899168659b16fb8d5a7130adec0fb",
+          "per_disease_sha256": "8c558528eaaf06c55173c89d28c34c10a4fc96aa6ba501e0f61bf1f14a43d122"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N3_seed0_eval/test/summary.json",
+          "summary_sha256": "22849311f885e492e62cf31b2c126a8175e471aef48dde1a171dc67950880a41",
+          "per_disease_sha256": "e02a5898aa6a8ce1a55ebe5ded2ebac899c8fe3d220528173954f9ee829a38d3"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N3_seed1_eval/test/summary.json",
+          "summary_sha256": "3cede4928e29b400234281b4c5cee2a83952195a838dcd20e3d5708f0c65ef97",
+          "per_disease_sha256": "9d6f4c525fa13fe0818c739e8596c65edc7f6f8e34f7d9d1da5fa07d2cd60bab"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/bprmf_N3_seed2_eval/test/summary.json",
+          "summary_sha256": "73b62eb8758fe994e8f98a1c3a1e034a0baa797718e60adf9d89d64295596292",
+          "per_disease_sha256": "7672afea03ccc351f0e4d085dbbfdcd44abd4eb9c74efeeb71a79fd292667aab"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/degree_product_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "0c7e72a62d18465b025e3e1d28861f11fc16b1aedcab6fb64e7dc8ec0ed135fb",
+          "per_disease_sha256": "949c6a5f4b9599864d37ce200e6bd1d36b95c32f98c4b33c09ff4185ac7a43c9"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "b2a3a5825b44550136d91af702afa137499744de7752dc9f0aead78c164d2944",
+          "per_disease_sha256": "0920fe2d54439fe0e1573317981bd28af56868b841245e2f8705a366dea6985f"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N0_seed1_eval/test/summary.json",
+          "summary_sha256": "07a550a55cf7362413d38bbf5748ea4a1f4b4de22f9f96e1b2839a30ca4a05ef",
+          "per_disease_sha256": "c01a22cb65ee98286d47f5781439a378be4506fcb15b3289d76da60f7daf1cdd"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N0_seed2_eval/test/summary.json",
+          "summary_sha256": "a0067daa9cf7ebe75e632f65227c40c9b647b1cf804cc3a672a0304ed99c9d9d",
+          "per_disease_sha256": "dd024d13bcfecbc641c8b44982b978654b4b31e166c3d4de29efef745c9e428f"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N1_seed0_eval/test/summary.json",
+          "summary_sha256": "124794fe96c02a77e5954725ca20cab3a03509b9de434d3e4896f50c074c3e99",
+          "per_disease_sha256": "5f426e2ce36b9e349684e119c9d86e7bcdebd006691618a00b0ee3d7057a88e4"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N1_seed1_eval/test/summary.json",
+          "summary_sha256": "39aafc0ce6457a6e31223ae3a5c5db894fa46262759efd907a0df6e872d92947",
+          "per_disease_sha256": "84903baeb797415edcc68a7c8ca6780ec6cc92fba749b5323ba8f60b8c378168"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N1_seed2_eval/test/summary.json",
+          "summary_sha256": "a5c65f5537374897a07b22b51d570c364b604393f0ba87cd3e28caec03764f2d",
+          "per_disease_sha256": "6e4876a833009755ffc4f9c7da4c6070d92a3ef1181e9d13a8330635e4321483"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N2_seed0_eval/test/summary.json",
+          "summary_sha256": "3c3d0a377249221811238ab5ba3d56940769ed9132b2c9dae00d19441d95c5d6",
+          "per_disease_sha256": "4c55dc365b79af894790fb93ed6fd4a651f2c285d77de88c7c6698a7e8118b04"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N2_seed1_eval/test/summary.json",
+          "summary_sha256": "50b31e8aff56716f3434f13001122403285ce7a28c67a4c8ff45a8f3bd28a225",
+          "per_disease_sha256": "bce0629672f92fb81f7a9de6be25a4734569c134e4f80393baf2d369dcae8d90"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N2_seed2_eval/test/summary.json",
+          "summary_sha256": "ebdcccc0d6c1a54110fe5e2b7870030bb571926d226964f840dbb590f3d8c27f",
+          "per_disease_sha256": "5cfcc0327b9d74dd1985853139ee9b9fbe1e0b2c8b639a0a521877addf558b06"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N3_seed0_eval/test/summary.json",
+          "summary_sha256": "270a6e50cadbfcc5844d3df7d96e32c608e0d0c3e3e2bde2587f8ccf1b90b250",
+          "per_disease_sha256": "9e2d13413baaf3abaf7d66b3b25d811443143d4c55b6891d02944c60aba61f24"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N3_seed1_eval/test/summary.json",
+          "summary_sha256": "8efec1843af1d56e0b44385aba469a9ab221f23fade16a7848e770ee133405b4",
+          "per_disease_sha256": "7a241aa0d76d4602b618f45aa43ab7d5bd1187901c4a7e52277531961e9e0354"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/distmult_N3_seed2_eval/test/summary.json",
+          "summary_sha256": "9173b616bc57d6626284fb0a436bb1878d60426512733b267e8627d40d18d10d",
+          "per_disease_sha256": "ca54831d173438448dee8144d2d97427637e263b998b6f93acfe5a8acd71d4f5"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "bb8a77185b7318b3f30f9391625859afc24dbf89dff1465710869a1ede3ea4a4",
+          "per_disease_sha256": "a4acf4245794cad7d41f47d01f5ad871bccfc3f5975b4223a47bc00c3a856413"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N0_seed1_eval/test/summary.json",
+          "summary_sha256": "bc8577d33c26570ed9ebbf80d8dcf19acc069e0035dafc690075d743ffee64d8",
+          "per_disease_sha256": "3c382338d8f5acd0bf757f57589d35e9682b12675a7eceeb35d97cadb6f565af"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N0_seed2_eval/test/summary.json",
+          "summary_sha256": "ffc47c9600c65935c6004c049e05313cde9befa61730afb3f7ea337dd3d5bdcd",
+          "per_disease_sha256": "084ede7e3c6cdf4acb297db26508563ae451c8e082b777659e35e53808ae26f9"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N1_seed0_eval/test/summary.json",
+          "summary_sha256": "0f5dd19560a4a4bfcdee853c0e9fab9d63a435ddab020ff481d8d27c18ec7220",
+          "per_disease_sha256": "3ec6f8e2182f702f14cc1adfbe0aa43dc2e22ca60a5cbe065c22ad273e79c0d9"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N1_seed1_eval/test/summary.json",
+          "summary_sha256": "9498b07cbc07b6c6ed9bedb0fc88d105f60952878d69a54ead7e45a89b3b44cd",
+          "per_disease_sha256": "60891caf99dfcbc545be8c464ef5565a5eab9759da9193b6ff8365643693a5a0"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N1_seed2_eval/test/summary.json",
+          "summary_sha256": "31ffe003c7f9802bedd7d962f9b63f331904c7bb2b7c354098a193c4eb9ac2a4",
+          "per_disease_sha256": "37983950d235dbd6128517151ba1cbda6bdb0f02ee0d3e61027ac393f7a5c40d"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N2_seed0_eval/test/summary.json",
+          "summary_sha256": "dde69431e14c3f76448f251fbb03e83528fba978e58cac2cd839db18c3b7d15f",
+          "per_disease_sha256": "61fce6cd4ddc611bffb29ea8a3394d30170592a71c1719f537cb52bad7c696a1"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N2_seed1_eval/test/summary.json",
+          "summary_sha256": "6618b52741a6f340d21e4c64b56c8aa96aa0250d928dde4d66a7fd35a2ca2b55",
+          "per_disease_sha256": "be675cbbe819f629ce2cefd198b7cca838294a6b9a299ed4307a114192f9aaae"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N2_seed2_eval/test/summary.json",
+          "summary_sha256": "3a75473c091b487b46c4805c10c314143c1fb618c4a53811166aa9c02bce98d0",
+          "per_disease_sha256": "6e4cdb5fad8b437394f1398f91e9795cd29ac5131d90aeb0f0f87f79ba4ae52c"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N3_seed0_eval/test/summary.json",
+          "summary_sha256": "1de8bf5e8518a3458c146ad41771c88b90f91c1f49975c178e758f139904a761",
+          "per_disease_sha256": "0fd6c7541c05eeda528170a6cb0110832f45cadcaae521a9acf04a2666cc10d5"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N3_seed1_eval/test/summary.json",
+          "summary_sha256": "236b7b046e27ad48f88df8bcdd3e55cc2a85e53c7a580b564c98fc88dda218c2",
+          "per_disease_sha256": "5f50fe646027ede6ad747c54f8c71170180d025b799f13421d16a14257e3f43c"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/lightgcn_N3_seed2_eval/test/summary.json",
+          "summary_sha256": "6cc99ec5cf5a1a11c8c57e15c5958cd95b2cdbdfb1d876f2db95d8d05eef1c80",
+          "per_disease_sha256": "e107a20303ed44738d49627573d53f02f991772751b7350d58d79fa1ff11282b"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/popularity_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "85b4951f5c2ca049d896c5d89855e25eea6b50bcbda887f8491fa8dd9df46aa8",
+          "per_disease_sha256": "770ed4a5dea8a9c839169e82259080356de7530e56c3ba930ebd2b73d6a40f0e"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "6cc4af205069244c025544ed6acf973f9ef7b0a6b2bb7cf971ba067a8bb6e7ff",
+          "per_disease_sha256": "bb677a50606907b6025dbf804348d890fe889c1c76c37f70e7d8db65f2838d95"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N0_seed1_eval/test/summary.json",
+          "summary_sha256": "25594608a5a25f2ebd99b40392d02d94d587ba7b28497011a8d3482bfc69f49d",
+          "per_disease_sha256": "9c251c01d37b288ad63451eedc669679e106d1bbc8f793cecf10a50f712c6694"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N0_seed2_eval/test/summary.json",
+          "summary_sha256": "163e067c8158e8230b9fcb72e74e8df817d9b10ce56b99b4eb0c160ce4d671b1",
+          "per_disease_sha256": "2998e072458d9803b9fe4436bcfb15a4d67ba5be30b0aa901422cfc90032f336"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N1_seed0_eval/test/summary.json",
+          "summary_sha256": "b55a861cc4d66553330bf9ffd3cc7c2ae3dda484d88f4b853c7f95ee0549d51a",
+          "per_disease_sha256": "09932b333599610d27611d8d6eb1630910e5d195519c93ed9941bf1943ec6e39"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N1_seed1_eval/test/summary.json",
+          "summary_sha256": "bb5bcf55d29128e6aff97ae584acc923889bdb2f4b688f7b75301ac0fab8c7a3",
+          "per_disease_sha256": "186aecfc91808dc107e8b00328e7b91f3d3310cad753a13787305a3633141de4"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N1_seed2_eval/test/summary.json",
+          "summary_sha256": "5ab8efb31e441e0aba59c78a1b5d3efd7d2f5bee3f15bdef39521ff448854848",
+          "per_disease_sha256": "62dfc781f57dee946325206e5e80a228726eadea5607cfefae75e89c4d0fb7c7"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N2_seed0_eval/test/summary.json",
+          "summary_sha256": "84a50dfd63853950e181920d6080fb83442e160f06141dc5920ab065e0b5785e",
+          "per_disease_sha256": "9f6a0d21b64b1e7027c110d8aea8284d5ed632a268621347349b47488a17ea59"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N2_seed1_eval/test/summary.json",
+          "summary_sha256": "16b7cc8ad602b1c83ce48683abbff17eb5657c2443d809564e8d32651defc27b",
+          "per_disease_sha256": "dbe79ef7037dd61105a29ca8dca987854e032312349a119711fa76f353952dbf"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N2_seed2_eval/test/summary.json",
+          "summary_sha256": "303178f7a5e7fd5037fe8eb7162c6a9da76761cde1bdb9296aa9074a65d60938",
+          "per_disease_sha256": "3aea2538ac0abe1f25b74ff2f24babf10ca112a4eea3a64f24ea81e8d9896286"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N3_seed0_eval/test/summary.json",
+          "summary_sha256": "c27eef6689a88934660b5f2ce6513e92b2af8e124dbb0358c8fbef57fb3f8107",
+          "per_disease_sha256": "3933b41191acf582a44b56228faccfcbea6ccf2db726aef80bf9db9a488011fa"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N3_seed1_eval/test/summary.json",
+          "summary_sha256": "1b8fb2839b0c023f381622b67bd96365b50921fcea269cb2633aa82df931df52",
+          "per_disease_sha256": "0ecfc1e3d2b6124d473b0534942d7e5a4e369896b94b5cc9ab2035b5631199b4"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/rgcn_N3_seed2_eval/test/summary.json",
+          "summary_sha256": "2491ffd5d68cf2767f800c2cdaab8e9d1f79689ad867f9f20381c32b4fac8648",
+          "per_disease_sha256": "87b7226493ed62896123fb53067cbf75d4de208fc7d444891c522cbfd7a2d34b"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N0_seed0_eval/test/summary.json",
+          "summary_sha256": "da667fbe37b65b6c389f1b0540f944e289a6a406a984f6d5fee9a3cf576ccf71",
+          "per_disease_sha256": "c7d535dc7008289a6949b17937a41641698e74991afae80709686035dec8d840"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N0_seed1_eval/test/summary.json",
+          "summary_sha256": "ed117a7aaf2599a18546040b575d331bfa2962b2ed75020b75d8e63afe534a70",
+          "per_disease_sha256": "6af0b00241939c4e1716072f7a548393b9ece8eb89500a156df07c47f8196345"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N0_seed2_eval/test/summary.json",
+          "summary_sha256": "d5df2265a854b8da7efbc526177fa8f094532351e61ba97e4d6699efe453f1f4",
+          "per_disease_sha256": "c7dc20c2378557dbd3ce853ce699b66653b710cf7a24e04c1e6b0116d136237a"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N1_seed0_eval/test/summary.json",
+          "summary_sha256": "a34387087b279149633827428d4346c66d52180e620e42a8978dd55a916df6f6",
+          "per_disease_sha256": "5d87d3c4ba5d5beae966371806cbf403183a39976207790cb3429945976769df"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N1_seed1_eval/test/summary.json",
+          "summary_sha256": "f17da5417bcd3c23606ac5113274696bef37e15db87428f322d5ec5c27931953",
+          "per_disease_sha256": "631c7f919c06bbc418e1b2a2291a6e9dbc6c07939c8d43dda630c40e5f3eb68a"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N1_seed2_eval/test/summary.json",
+          "summary_sha256": "49f015af1c2db17a38cacba9cd88f512630daa72e212223047e187db8e990aee",
+          "per_disease_sha256": "bf03e621a60044b91e54c7ccd19edff5248dd65132f7bbfe6f81276e76bb2177"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N2_seed0_eval/test/summary.json",
+          "summary_sha256": "8616ef4dc23937c34ff564dbf171f5d11dba0eb8be1aa12dcb3751ba070dfd9d",
+          "per_disease_sha256": "88b6b1966ab32beca9c02f54ec58940252aaf43f02532b6d5cacf05ae033e40f"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N2_seed1_eval/test/summary.json",
+          "summary_sha256": "20daacafb7c3be901261eae1d16df2cb3276c7ea87a358c60b001945dcf64527",
+          "per_disease_sha256": "60e8e711146acafb16990eafb38b787deade22d95e1303bd90ef3296c65b76bd"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N2_seed2_eval/test/summary.json",
+          "summary_sha256": "edabf3df2c2abab02c0d9edc0dce716b349f16ec9b8edbbde8e01ac86a60ccc3",
+          "per_disease_sha256": "274a77bd53c7942c4b39289758e75c7b6b94e2133c8ceb0a2f7eefa04078dd9f"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N3_seed0_eval/test/summary.json",
+          "summary_sha256": "902c7441bbaf9fd4c401709f2b9d3f284df1d6949c754845600f608cec66365c",
+          "per_disease_sha256": "f4378b1f60ccc516c28cce7321868c5112785dc865f8f03108cbfc59ee7a9752"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N3_seed1_eval/test/summary.json",
+          "summary_sha256": "45ec79c36eb2df6d634969657a9aa78b7f36ed7f564073faca54888c19589292",
+          "per_disease_sha256": "26a9a7415d624171520a600bae25de02b9964d24be6fc741edaeb24626498f8a"
+        },
+        {
+          "summary": "/data/user_home/ysk6491/DS535/teamrepo/outputs/transe_N3_seed2_eval/test/summary.json",
+          "summary_sha256": "fc5131c3f838d52add758867457a0c9ee885a7c2da306519fdbdab80359a905e",
+          "per_disease_sha256": "eb1c76e025dcb564f636d052ead622035d1335797d215a9c5f8a2971c42279c7"
+        }
+      ],
+      "limitations": [
+        "CI conditions on observed seeds; seed variability is reported separately.",
+        "Exploratory contrasts are not adjusted for multiple testing.",
+        "CI containing zero does not establish equivalence."
+      ]
+    }
+  ]
+}

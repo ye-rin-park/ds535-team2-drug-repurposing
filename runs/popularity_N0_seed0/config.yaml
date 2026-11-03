@@ -1,0 +1,12 @@
+run_id: popularity_N0_seed0
+encoder: popularity
+sampler: N0
+split_mode: temporal
+seed: 0
+data_version: benchmark_v1.1_20261027
+candidate_version: C2_benchmark_v1.1
+code_hash: c6fc412
+n_query_diseases: 1026
+n_candidates: 2852
+n_rows: 2926152
+selection_criterion: n/a (rule-based)
