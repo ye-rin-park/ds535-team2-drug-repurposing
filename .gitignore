@@ -26,6 +26,7 @@ runs/evaluation_demo*/
 outputs/
 wandb/
 mlruns/
+runs/**/scores.parquet
 
 # Python / editors
 __pycache__/
