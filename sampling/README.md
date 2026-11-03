@@ -9,7 +9,7 @@
 **drug popularity**와 **negative-pair ambiguity**가 모델 성능에 미치는 영향을 분리하기 위해 N0–N3의 2×2 negative-sampling 조건을 사용한다.
 
 > sampled negatives는 임상적으로 확인된 true negative가 아니라  
-> **“unlabeled pairs treated as negatives during training”**으로 해석한다.
+> “unlabeled pairs treated as negatives during training”으로 해석한다.
 
 ---
 
