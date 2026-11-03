@@ -1,0 +1,15 @@
+run_id: distmult_N3_seed2
+encoder: distmult
+sampler: N3
+split_mode: temporal
+seed: 2
+data_version: benchmark_v1.1_20261027
+candidate_version: C2_benchmark_v1.1
+code_hash: e2b2aea
+n_query_diseases: 1026
+n_candidates: 2852
+n_rows: 2926152
+selection_criterion: unknown (pre-NDCG20-selection code)
+selected_epoch: None
+val_ndcg20_at_selection: None
+total_epochs: None
