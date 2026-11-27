@@ -1,0 +1,25 @@
+{
+  "n_train_pairs": 25272,
+  "created_at_utc": "2026-11-26T08:36:16.015904+00:00",
+  "source_sha256": "b52a88ab638b0100477961bb6f9890d31f47f36319418019fc4517e5e425a073",
+  "evaluator_source_sha256": "c483a422a3e66ec52bbd85fd46f1149c8f95669d13d6005a4f5c963664f74324",
+  "environment": {
+    "python": "3.11.7",
+    "pandas": "2.1.4",
+    "pyarrow": "14.0.2",
+    "pyyaml": "6.0.1"
+  },
+  "inputs": {
+    "splits": {
+      "path": "/data/user_home/ysk6491/DS535/teamrepo/runs/random_matched_benchmark_v1.2.1/split_seed0/splits.parquet",
+      "sha256": "ca3d180edfbfb5ba0616784f20a4bf49c2a4a5c38b4bf2180a2737b914354fc3"
+    }
+  },
+  "command": [
+    "prepare-train",
+    "--splits",
+    "runs/random_matched_benchmark_v1.2.1/split_seed0/splits.parquet",
+    "--out",
+    "runs/tmp_train_only_seed0.parquet"
+  ]
+}

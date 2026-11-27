@@ -221,16 +221,20 @@ def run(args, argv: list[str]) -> None:
         stats_path = root / "stats.json"
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
         package_version = stats.get("version")
-        if package_version not in {"benchmark_v1.1", "benchmark_v1.2"}:
-            raise ValueError("prepare-benchmark supports benchmark_v1.1 or benchmark_v1.2")
+        # benchmark_v1.2.1은 README 기준 v1.2와 같은 API/스키마(pairs/drugs/diseases
+        # 재계산 + trial_evidence 추가뿐) — v1.2 어댑터를 그대로 쓰고
+        # check_loader_parity가 실제 호환 여부를 검증한다.
+        v12_family = {"benchmark_v1.2", "benchmark_v1.2.1"}
+        if package_version not in ({"benchmark_v1.1"} | v12_family):
+            raise ValueError("prepare-benchmark supports benchmark_v1.1 or benchmark_v1.2(.1)")
         paths = {name: root / "data" / f"{name}.parquet" for name in ("pairs", "drugs", "diseases")}
-        if package_version == "benchmark_v1.2":
+        if package_version in v12_family:
             paths.update({name: root / "data" / f"{name}.parquet" for name in ("primekg_treat_pairs", "ot2106_pairs")})
         if args.data_kind == "benchmark":
             prepared = load_v11_package(root, universe=args.universe, candidate_version=args.candidate_version, package_version=package_version)
             paths.update({"manifest": root / "manifest.csv", "checksums": root / "SHA256SUMS"})
         else:
-            adapter = prepare_v12 if package_version == "benchmark_v1.2" else prepare_v11
+            adapter = prepare_v12 if package_version in v12_family else prepare_v11
             prepared = adapter(**{name: read_table(path) for name, path in paths.items()},
                                    universe=args.universe, candidate_version=args.candidate_version)
         scores = normalize_v11_scores(read_table(args.scores), prepared, id_space=args.score_id_space) if args.scores else None

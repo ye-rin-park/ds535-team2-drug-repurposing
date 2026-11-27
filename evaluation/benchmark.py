@@ -46,11 +46,19 @@ def _flag(frame: pd.DataFrame, column: str, name: str) -> pd.Series:
 
 
 def prepare_v11(pairs: pd.DataFrame, drugs: pd.DataFrame, diseases: pd.DataFrame,
-                *, universe: str, candidate_version: str) -> PreparedBenchmark:
+                *, universe: str, candidate_version: str,
+                allow_undated_outside_train: bool = False) -> PreparedBenchmark:
     """Use provider flags and split values; output IDs are always global node indices.
 
     Candidates cover the union of val/test query diseases, matching the score export
     described in the handoff. Out-of-C2 positives remain in splits for coverage.
+
+    allow_undated_outside_train: v1.1/v1.2 only ever placed undated positives in
+    train (so the invariant below caught format errors). v1.2.1 adds a small set of
+    "future"-status val/test positives whose exact first_date is unresolved
+    (undated=True) but which are legitimately post-cutoff by protocol construction
+    (protocol_v1.2.1.md R1 case 3) — those are not a parity violation. Only
+    prepare_v12 sets this to True; direct v1.1 callers keep the strict check.
     """
     if universe not in {"C1", "C2"}:
         raise ValueError("universe must be C1 or C2")
@@ -67,7 +75,7 @@ def prepare_v11(pairs: pd.DataFrame, drugs: pd.DataFrame, diseases: pd.DataFrame
     pairs = _indices(pairs, ["disease_index", "drug_index"], "pairs")
     pairs = identifiers(pairs, PAIR, "pairs")
     undated = _flag(pairs, "undated", "pairs")
-    if (undated & ~pairs["split"].eq("train")).any():
+    if not allow_undated_outside_train and (undated & ~pairs["split"].eq("train")).any():
         raise ValueError("pairs: undated positives must remain in train for this primary endpoint")
     for kind, table in maps.items():
         expected = pairs[f"{kind}_index"].map(table.set_index(f"{kind}_index")[f"{kind}_id"])
@@ -133,7 +141,8 @@ def prepare_v12(pairs, drugs, diseases, primekg_treat_pairs, ot2106_pairs, *, un
     if universe == "C2_incl_unknown":
         selected_drugs["in_C2"] = _flag(drugs, "in_C2_incl_unknown", "drugs")
     bm = prepare_v11(pairs.loc[~pairs.split.eq("unknown")], selected_drugs, diseases,
-                     universe=base_universe, candidate_version=candidate_version)
+                     universe=base_universe, candidate_version=candidate_version,
+                     allow_undated_outside_train=True)
     def mapped(frame, name):
         frame = _indices(frame, ["disease_index", "drug_index"], name)
         for kind, catalog in (("drug", bm.drugs), ("disease", bm.diseases)):
@@ -146,6 +155,12 @@ def prepare_v12(pairs, drugs, diseases, primekg_treat_pairs, ot2106_pairs, *, un
         return pair_table(frame[["disease_index", "drug_index"]].rename(
             columns={"disease_index": "disease_id", "drug_index": "drug_id"}), name)
     bm.unknown = mapped(pairs.loc[pairs.split.eq("unknown")], "unknown")
+    # primekg_treat_pairs/ot2106_pairs are static legacy snapshots, independent of the
+    # package's own per-pair "unknown" review — the real load_benchmark.py's _known()
+    # unions them in unconditionally even for pairs the newer review marked unknown
+    # (e.g. v121_reason=R1_hypothesis_public_before_cutoff), so known/unknown overlap
+    # here is expected, not an error. Do not drop the overlap; it must match the
+    # loader's own "known" (sensitivity) filter exactly for check_loader_parity.
     bm.known = pd.concat([bm.splits.loc[bm.splits.split.eq("train"), PAIR],
                           mapped(primekg_treat_pairs, "primekg_treat_pairs"),
                           mapped(ot2106_pairs, "ot2106_pairs")], ignore_index=True).drop_duplicates(PAIR)
@@ -223,12 +238,18 @@ def load_v11_package(root: str | Path, *, universe: str, candidate_version: str,
             continue
         digest, relative = line.split(maxsplit=1)
         relative = relative.lstrip("*")
+        if relative.startswith("./"):
+            # v1.2.1 SHA256SUMS는 "./data/x.parquet" 형식(v1.1/v1.2는 "data/x.parquet")으로
+            # 생성됨 — 키를 정규화해서 동일하게 다룬다. 체크섬 계산 자체는 두 형식 모두
+            # 같은 파일로 resolve되므로 영향 없음.
+            relative = relative[2:]
         path = (root / relative).resolve()
         if not path.is_relative_to(root) or file_hash(path) != digest:
             raise ValueError(f"Provider checksum mismatch or invalid path: {relative}")
         records[relative] = digest
+    v12_family = {"benchmark_v1.2", "benchmark_v1.2.1"}
     names = ["pairs", "drugs", "diseases"]
-    if package_version == "benchmark_v1.2":
+    if package_version in v12_family:
         names += ["primekg_treat_pairs", "ot2106_pairs"]
     elif package_version != "benchmark_v1.1":
         raise ValueError("Unsupported benchmark package version")
@@ -240,7 +261,7 @@ def load_v11_package(root: str | Path, *, universe: str, candidate_version: str,
     spec.loader.exec_module(module)
     if not module.verify():
         raise ValueError("Provider manifest verification failed")
-    adapter = prepare_v12 if package_version == "benchmark_v1.2" else prepare_v11
+    adapter = prepare_v12 if package_version in v12_family else prepare_v11
     prepared = adapter(**{name: module.load(name) for name in names},
                        universe=universe, candidate_version=candidate_version)
     prepared.metadata.update({"common_loader_parity": check_loader_parity(prepared, module),

@@ -1,0 +1,15 @@
+run_id: complex_N0_seed0_v121
+encoder: complex
+sampler: N0
+split_mode: temporal
+seed: 0
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: a9e9acc
+n_query_diseases: 824
+n_candidates: 2632
+n_rows: 2168768
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 29
+val_ndcg20_at_selection: 0.0072785670198273625
+total_epochs: 30

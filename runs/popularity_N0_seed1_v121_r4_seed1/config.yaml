@@ -1,0 +1,12 @@
+run_id: popularity_N0_seed1_v121_r4_seed1
+encoder: popularity
+sampler: N0
+split_mode: random_matched
+seed: 1
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: a9e9acc
+n_query_diseases: 822
+n_candidates: 2632
+n_rows: 2163504
+selection_criterion: n/a (rule-based)

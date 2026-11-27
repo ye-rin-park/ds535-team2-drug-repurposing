@@ -26,8 +26,9 @@ from negative_sampling import (
     load_fixed_negatives_aligned,
     sample_n0_negatives,
 )
-from official_data import bm, pairs_to_edge_index
+from official_data import DATA_VERSION, bm, pairs_to_edge_index
 from r4_matched_split import build_random_split, eval_queries_random, train_positives_random
+from r7_permuted_split import build_permuted_split, train_positives_permuted
 from val_selection import BestCheckpointTracker, macro_val_ndcg20
 
 
@@ -60,10 +61,14 @@ def main(args):
     if args.split_mode == "temporal":
         train_df = bm.train_positives()
         query_fn = lambda split: None  # noqa: E731
-    else:
+    elif args.split_mode == "random_matched":
         pairs_r = build_random_split(args.split_seed)
         train_df = train_positives_random(pairs_r)
         query_fn = lambda split: eval_queries_random(pairs_r, split)  # noqa: E731
+    else:  # permuted_audit
+        pairs_p = build_permuted_split(args.split_seed)
+        train_df = train_positives_permuted(pairs_p)
+        query_fn = lambda split: None  # noqa: E731
     known_by_disease = known_positive_sets(train_df)
     train_edge_index = pairs_to_edge_index(train_df)
     print(
@@ -88,7 +93,9 @@ def main(args):
         fixed_neg_drug = torch.tensor(neg_drug_fixed_np, dtype=torch.long)
         print(f"fixed negatives: strategy={args.strategy} ({args.negatives_path})")
 
-    val_queries = bm.eval_queries("val") if args.split_mode == "temporal" else query_fn("val")
+    val_queries = (
+        bm.eval_queries("val") if args.split_mode in ("temporal", "permuted_audit") else query_fn("val")
+    )
 
     def score_fn(drug_idx_arr, disease_idx_arr, z_cur):
         drug_t = torch.tensor(drug_idx_arr, dtype=torch.long)
@@ -176,7 +183,7 @@ def main(args):
     if fixed_negatives:
         ckpt_path = os.path.join(args.ckpt_dir, f"lightgcn_{args.strategy}_seed{args.seed}.pt")
     else:
-        suffix = f"temporal_seed{args.seed}" if args.split_mode == "temporal" else f"random_matched_seed{args.seed}"
+        suffix = f"{args.split_mode}_seed{args.seed}"
         ckpt_path = os.path.join(args.ckpt_dir, f"lightgcn_official_N0_{suffix}.pt")
     torch.save(
         {
@@ -193,7 +200,7 @@ def main(args):
             "test_auc": test_auc,
             "val_raw": val_raw,
             "test_raw": test_raw,
-            "data_version": "benchmark_v1.1",
+            "data_version": DATA_VERSION,
             "negative_sampling": args.strategy if fixed_negatives else "N0_temporary",
             "negatives_path": args.negatives_path,
             "split_mode": args.split_mode,
@@ -219,7 +226,10 @@ def parse_args():
     p.add_argument("--log_every", type=int, default=20)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--ckpt_dir", type=str, default="/data/user_home/ysk6491/DS535/outputs/checkpoints")
-    p.add_argument("--split_mode", type=str, default="temporal", choices=["temporal", "random_matched"])
+    p.add_argument(
+        "--split_mode", type=str, default="temporal",
+        choices=["temporal", "random_matched", "permuted_audit"],
+    )
     p.add_argument("--split_seed", type=int, default=0)
     p.add_argument(
         "--negatives_path", type=str, default=None,
