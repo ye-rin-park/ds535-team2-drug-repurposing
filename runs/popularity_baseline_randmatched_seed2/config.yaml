@@ -1,0 +1,40 @@
+model: popularity
+condition: baseline
+seed: 2
+candidate_version: C2_benchmark_v1.2.1
+n_scores: 2174032
+uses_train_only: true
+deterministic: true
+created_at_utc: '2026-11-26T08:36:35.938984+00:00'
+source_sha256: b52a88ab638b0100477961bb6f9890d31f47f36319418019fc4517e5e425a073
+evaluator_source_sha256: c483a422a3e66ec52bbd85fd46f1149c8f95669d13d6005a4f5c963664f74324
+environment:
+  python: 3.11.7
+  pandas: 2.1.4
+  pyarrow: 14.0.2
+  pyyaml: 6.0.1
+inputs:
+  candidates:
+    path: /data/user_home/ysk6491/DS535/teamrepo/runs/random_matched_benchmark_v1.2.1/split_seed2/candidates.parquet
+    sha256: 64df74f81390d41b4e77bc205aa1764ecfcabf048ab520c20eb2b7b5285a7d8a
+  train_pairs:
+    path: /data/user_home/ysk6491/DS535/teamrepo/runs/tmp_train_only_seed2.parquet
+    sha256: 7052756b9934cb9c128474827da9fe5601d218c0518eea344b21a65f60847d39
+command:
+- baseline
+- --method
+- popularity
+- --train-pairs
+- runs/tmp_train_only_seed2.parquet
+- --candidates
+- runs/random_matched_benchmark_v1.2.1/split_seed2/candidates.parquet
+- --candidate-version
+- C2_benchmark_v1.2.1
+- --seed
+- '2'
+- --out-dir
+- runs/popularity_baseline_randmatched_seed2
+run_id: popularity_baseline_randmatched_seed2
+data_version: benchmark_v1.2.1
+code_hash: n/a
+split_mode: random_matched

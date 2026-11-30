@@ -1,0 +1,15 @@
+run_id: drdm_N2_seed0_v121
+encoder: drdm
+sampler: N2
+split_mode: temporal
+seed: 0
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: a9e9acc
+n_query_diseases: 824
+n_candidates: 2632
+n_rows: 2168768
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 25
+val_ndcg20_at_selection: 0.04499072725140699
+total_epochs: 100

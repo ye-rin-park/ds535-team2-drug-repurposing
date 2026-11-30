@@ -1,37 +1,47 @@
 """R4 전제조건 1: 조건 매칭 무작위 분할 (PAPER_RESULTS_NARRATIVE.md R4).
 
-같은 Open Targets 양성 라벨 전체(`pairs.parquet`, train+val+test 합쳐 전부)를
-cutoff 대신 무작위로, **공식 분할과 같은 train/val/test 크기**로 재배정한다.
-candidate pool(C2), N0 negative 정의(negative_sampling.py), 그래프 마스킹(결정7,
-`official_data.bm.graph("primary")`)은 전부 동일하게 유지한다 — 바뀌는 것은 오직
-"어떤 pair가 train/val/test인가"뿐이다. 이렇게 해야 "시간 분할 효과"를 다른 조건
-차이와 분리해서 주장할 수 있다 (narrative.md R4 전제조건 1).
+같은 Open Targets 양성 라벨 전체(`pairs.parquet`, train+val+test 합쳐 전부 —
+v1.2.1의 `unknown` 라벨 구간은 제외)를 cutoff 대신 무작위로, **공식 분할과
+같은 train/val/test 크기**로 재배정한다. candidate pool(C2), N0 negative
+정의(negative_sampling.py), 그래프 마스킹(결정7, `official_data.bm.graph
+("primary")`)은 전부 동일하게 유지한다 — 바뀌는 것은 오직 "어떤 pair가
+train/val/test인가"뿐이다. 이렇게 해야 "시간 분할 효과"를 다른 조건 차이와
+분리해서 주장할 수 있다 (narrative.md R4 전제조건 1).
 
 N0 negative 샘플링 자체는 여기서 다시 구현하지 않는다 — negative_sampling.py의
 `eval_pairs_with_n0_negatives(..., queries=...)`에 이 파일의 `eval_queries_random()`
 결과를 넘겨서 재사용한다.
+
+분할 자체는 이 모듈이 그 자리에서 생성하지 않는다 — 팀 합의("random_matched
+분할을 새로 만들어 팀 실험을 대체하지 않는다", `reports/status/2026-11-01_chanhyeok.md`)
+에 따라 `generate_random_matched_split.py`로 **미리 한 번 생성해 디스크에
+저장**하고, 이 모듈은 그 저장된 파일을 그대로 불러오기만 한다 — 모든 모델·
+seed·prepare-inputs 호출이 같은 분할 파일을 보게 하기 위함.
 """
 
-import numpy as np
+import os
 
-from official_data import bm
+import pandas as pd
+
+from official_data import DATA_VERSION
+
+TEAMREPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RANDOM_SPLIT_ROOT = os.path.join(TEAMREPO, "runs", f"random_matched_{DATA_VERSION}")
 
 
 def build_random_split(split_seed):
-    """공식 split과 같은 크기로 pairs를 무작위 재배정한 복사본(rsplit 컬럼 추가)을 반환."""
-    pairs = bm.load("pairs").copy()
-    n_train = int((pairs["split"] == "train").sum())
-    n_val = int((pairs["split"] == "val").sum())
-    n = len(pairs)
+    """미리 생성해 저장해둔 random_matched 분할(rsplit 컬럼 포함)을 로드한다.
 
-    rng = np.random.default_rng(split_seed)
-    perm = rng.permutation(n)
-    rsplit = np.empty(n, dtype=object)
-    rsplit[perm[:n_train]] = "train"
-    rsplit[perm[n_train : n_train + n_val]] = "val"
-    rsplit[perm[n_train + n_val :]] = "test"
-    pairs["rsplit"] = rsplit
-    return pairs
+    파일이 없으면 `generate_random_matched_split.py --split_seed <seed>`를
+    먼저 실행하라는 에러를 낸다 — 이 함수가 그 자리에서 새 분할을 만들지 않는다.
+    """
+    path = os.path.join(RANDOM_SPLIT_ROOT, f"split_seed{split_seed}", "pairs_random_split.parquet")
+    if not os.path.exists(path):
+        raise FileNotFoundError(
+            f"random_matched split for split_seed={split_seed} ({DATA_VERSION})이 없습니다: {path}\n"
+            f"먼저 실행: python3 generate_random_matched_split.py --split_seed {split_seed}"
+        )
+    return pd.read_parquet(path)
 
 
 def train_positives_random(pairs_r):

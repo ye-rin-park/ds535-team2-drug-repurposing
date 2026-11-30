@@ -1,0 +1,15 @@
+run_id: txgnn_N1_seed1_v121
+encoder: txgnn
+sampler: N1
+split_mode: temporal
+seed: 1
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: a9e9acc
+n_query_diseases: 824
+n_candidates: 2632
+n_rows: 2168768
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 15
+val_ndcg20_at_selection: 0.03957565653182259
+total_epochs: 100

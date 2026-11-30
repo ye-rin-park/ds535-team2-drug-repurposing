@@ -1,0 +1,21 @@
+{
+  "data_version": "benchmark_v1.2.1",
+  "split_seed": 2,
+  "created_at_utc": "2026-11-25T05:02:20.637072+00:00",
+  "algorithm": "bipartite degree-preserving double edge swap",
+  "swaps_per_edge_target": 20,
+  "n_edges": 25272,
+  "n_swap_attempts": 505440,
+  "n_swap_success": 380597,
+  "n_pairs_unchanged_from_original": 2946,
+  "degree_preserved": {
+    "disease": true,
+    "drug": true
+  },
+  "files": {
+    "pairs_permuted.parquet": {
+      "sha256": "70405122b04266985820162b5523b1f5ca55de18859465585016f14b71d38803",
+      "rows": 25272
+    }
+  }
+}

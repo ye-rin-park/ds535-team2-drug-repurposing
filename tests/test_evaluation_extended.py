@@ -60,16 +60,25 @@ def test_v12_filters_and_snapshot_known_are_not_training_labels(v12_tables):
         check_loader_parity(bm,provider)
 
 
-@pytest.mark.parametrize('problem',['future_known','unknown_snapshot','bad_unknown_id'])
+@pytest.mark.parametrize('problem',['future_known','bad_unknown_id'])
 def test_v12_rejects_inconsistent_new_labels(v12_tables,problem):
     if problem == 'future_known':
         v12_tables['primekg_treat_pairs'].loc[0,'drug_index'] = 30
-    elif problem == 'unknown_snapshot':
-        v12_tables['primekg_treat_pairs'].loc[0,'drug_index'] = 20
     else:
         v12_tables['pairs'].loc[2,'drug_id'] = 'wrong'
     with pytest.raises(ValueError):
         prepare_v12(**v12_tables, universe='C2', candidate_version='fixture')
+
+
+def test_v12_tolerates_known_unknown_snapshot_overlap(v12_tables):
+    """legacy known snapshot(primekg_treat_pairs)이 v1.2+ 자체 unknown 리뷰와 겹쳐도
+    에러가 아니다 — 실제 load_benchmark.py의 _known()과 동일하게 동작시키려는 의도적
+    완화(evaluation/benchmark.py, evaluation/filters.py 주석 참고). 겹치는 쌍은
+    known/unknown 양쪽에 다 나타나되, ranking 시 drop_duplicates로 걸러진다."""
+    v12_tables['primekg_treat_pairs'].loc[0,'drug_index'] = 20
+    bm = prepare_v12(**v12_tables, universe='C2', candidate_version='fixture')
+    assert ('100','20') in set(bm.known.itertuples(index=False,name=None))
+    assert ('100','20') in set(bm.unknown.itertuples(index=False,name=None))
 
 
 def test_explicit_filter_requirements_and_target_conflicts():

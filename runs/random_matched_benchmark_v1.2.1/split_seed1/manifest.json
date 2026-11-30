@@ -1,0 +1,39 @@
+{
+  "data_version": "benchmark_v1.2.1",
+  "split_seed": 1,
+  "created_at_utc": "2026-11-25T02:16:25.138134+00:00",
+  "source_pool": "pairs.parquet, split != 'unknown' (train+val+test only, matches R4 definition)",
+  "n_pool": 27989,
+  "n_excluded_unknown": 4053,
+  "split_pair_counts": {
+    "train": 25272,
+    "val": 880,
+    "test": 1837
+  },
+  "official_split_pair_counts": {
+    "train": 25272,
+    "val": 880,
+    "test": 1837
+  },
+  "n_known_pairs_random": 42475,
+  "n_known_snapshot_only": 17203,
+  "files": {
+    "pairs_random_split.parquet": {
+      "sha256": "7b0d27e3ca20cb133d1838dc69810d249e7d83c3879a70a30359fe32b4478038",
+      "rows": 27989
+    },
+    "splits.parquet": {
+      "sha256": "b8a5bc2dfe99b5dc0a79f5bb04789b4f584031872936716f2674be2c25cdd4e1",
+      "rows": 27989
+    },
+    "candidates.parquet": {
+      "sha256": "92e5381b6da5e2749549e748ebe5633248e48762bcc835fa1ac7723224d73900"
+    },
+    "known_pairs.parquet": {
+      "sha256": "577bd55fc1a0e7217a2534c6cd917566dda3a17f5630d112c5d68950f22648fc"
+    },
+    "unknown_pairs.parquet": {
+      "sha256": "bc7b8cf549fdb76ed21a672a7f2071e2c69806fbb8a2a0c68e8bdcbfeb8c7ae3"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+run_id: hgt_N3_seed1
+encoder: hgt
+sampler: N3
+split_mode: temporal
+seed: 1
+data_version: benchmark_v1.1_20261027
+candidate_version: C2_benchmark_v1.1
+code_hash: a9e9acc
+n_query_diseases: 1026
+n_candidates: 2852
+n_rows: 2926152
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 35
+val_ndcg20_at_selection: 0.007878710733524613
+total_epochs: 100

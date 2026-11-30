@@ -33,6 +33,7 @@ from negative_sampling import (
     sample_n0_negatives,
 )
 from official_data import (
+    DATA_VERSION,
     TARGET_RELATION,
     bm,
     build_relation_vocab,
@@ -45,6 +46,7 @@ from r4_matched_split import (
     recompute_degree_random,
     train_positives_random,
 )
+from r7_permuted_split import build_permuted_split, train_positives_permuted
 from val_selection import BestCheckpointTracker, macro_val_ndcg20
 
 
@@ -92,16 +94,36 @@ def main(args):
     if args.split_mode == "temporal":
         train_df = bm.train_positives()
         query_fn = lambda split: None  # noqa: E731
-    else:
+    elif args.split_mode == "random_matched":
         pairs_r = build_random_split(args.split_seed)
         train_df = train_positives_random(pairs_r)
         query_fn = lambda split: eval_queries_random(pairs_r, split)  # noqa: E731
+    else:  # permuted_audit
+        pairs_p = build_permuted_split(args.split_seed)
+        train_df = train_positives_permuted(pairs_p)
+        query_fn = lambda split: None  # noqa: E731
     known_by_disease = known_positive_sets(train_df)
     train_edge_index = pairs_to_edge_index(train_df).to(device)
     print(
         f"train positives: {len(train_df):,} | candidates (C2): {len(candidates):,} | "
         f"split_mode={args.split_mode}"
     )
+
+    pos_weight = None
+    if args.popularity_reweight_alpha > 0:
+        # R9: 역도수 재가중 — 약물 train degree^-alpha로 positive BCE 항을 가중해
+        # 인기 약물에 대한 loss 기여를 줄이고 꼬리 약물 비중을 높인다(표준 IPS류
+        # popularity debiasing). negative는 N0 정의상 이미 전체 후보에서 균등
+        # 추출이라 그대로 둔다.
+        drug_degree = train_df["drug_index"].value_counts()
+        deg = drug_degree.loc[train_df["drug_index"].to_numpy()].to_numpy().astype(np.float32)
+        w = deg ** (-args.popularity_reweight_alpha)
+        w = w / w.mean()
+        pos_weight = torch.tensor(w, dtype=torch.float32, device=device)
+        print(
+            f"popularity reweighting: alpha={args.popularity_reweight_alpha}, "
+            f"weight range=[{w.min():.3f}, {w.max():.3f}]"
+        )
 
     model = RGCNLinkPredictor(
         num_nodes=num_nodes,
@@ -126,7 +148,9 @@ def main(args):
         )
         print(f"fixed negatives: strategy={args.strategy} ({args.negatives_path})")
 
-    val_queries = bm.eval_queries("val") if args.split_mode == "temporal" else query_fn("val")
+    val_queries = (
+        bm.eval_queries("val") if args.split_mode in ("temporal", "permuted_audit") else query_fn("val")
+    )
 
     def score_fn(drug_idx_arr, disease_idx_arr, z_cur):
         rel_vec = model.decoder.rel_emb[target_rel_id]
@@ -162,7 +186,11 @@ def main(args):
 
         scores = torch.cat([pos_score, neg_score])
         labels = torch.cat([torch.ones_like(pos_score), torch.zeros_like(neg_score)])
-        loss = F.binary_cross_entropy_with_logits(scores, labels)
+        if pos_weight is not None:
+            weights = torch.cat([pos_weight, torch.ones_like(neg_score)])
+            loss = F.binary_cross_entropy_with_logits(scores, labels, weight=weights)
+        else:
+            loss = F.binary_cross_entropy_with_logits(scores, labels)
         loss.backward()
         optimizer.step()
         loss_log.append(loss.item())
@@ -224,11 +252,14 @@ def main(args):
     print(f"final: val AUROC={val_auc:.4f} (n={n_val}) | test AUROC={test_auc:.4f} (n={n_test})")
 
     os.makedirs(args.ckpt_dir, exist_ok=True)
+    reweight_tag = (
+        f"_popreweight{args.popularity_reweight_alpha:g}" if args.popularity_reweight_alpha > 0 else ""
+    )
     if fixed_negatives:
-        ckpt_path = os.path.join(args.ckpt_dir, f"rgcn_{args.strategy}_seed{args.seed}.pt")
+        ckpt_path = os.path.join(args.ckpt_dir, f"rgcn_{args.strategy}_seed{args.seed}{reweight_tag}.pt")
     else:
-        suffix = f"temporal_seed{args.seed}" if args.split_mode == "temporal" else f"random_matched_seed{args.seed}"
-        ckpt_path = os.path.join(args.ckpt_dir, f"rgcn_official_N0_{suffix}.pt")
+        suffix = f"{args.split_mode}_seed{args.seed}"
+        ckpt_path = os.path.join(args.ckpt_dir, f"rgcn_official_N0_{suffix}{reweight_tag}.pt")
     torch.save(
         {
             "model_state_dict": model.state_dict(),
@@ -248,10 +279,11 @@ def main(args):
             "test_auc": test_auc,
             "val_raw": val_raw,
             "test_raw": test_raw,
-            "data_version": "benchmark_v1.1",
+            "data_version": DATA_VERSION,
             "negative_sampling": args.strategy if fixed_negatives else "N0_temporary",
             "negatives_path": args.negatives_path,
             "split_mode": args.split_mode,
+            "popularity_reweight_alpha": args.popularity_reweight_alpha,
             "split_seed": args.split_seed,
             "status": "temporary",
             "selection_criterion": selection_criterion,
@@ -271,17 +303,24 @@ def parse_args():
     p.add_argument("--num_bases", type=int, default=30)
     p.add_argument("--num_layers", type=int, default=2)
     p.add_argument("--lr", type=float, default=1e-2)
-    p.add_argument("--epochs", type=int, default=30)
+    p.add_argument("--epochs", type=int, default=100)  # 11/11: LightGCN/BPR-MF와 동일 예산으로 통일(기존 30은 loss 미수렴 상태에서 컷)
     p.add_argument("--log_every", type=int, default=5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--ckpt_dir", type=str, default="/data/user_home/ysk6491/DS535/outputs/checkpoints")
-    p.add_argument("--split_mode", type=str, default="temporal", choices=["temporal", "random_matched"])
+    p.add_argument(
+        "--split_mode", type=str, default="temporal",
+        choices=["temporal", "random_matched", "permuted_audit"],
+    )
     p.add_argument("--split_seed", type=int, default=0)
     p.add_argument(
         "--negatives_path", type=str, default=None,
         help="동빈 님 고정 negative set parquet 경로 (R5). 주면 매 epoch 재샘플링 대신 이걸 고정해서 씀",
     )
     p.add_argument("--strategy", type=str, default="N0", choices=["N0", "N1", "N2", "N3"])
+    p.add_argument(
+        "--popularity_reweight_alpha", type=float, default=0.0,
+        help="R9: positive BCE를 약물 train degree^-alpha로 역가중(0=off, 기본값, R3와 동일)",
+    )
     p.add_argument("--loss_log_dir", type=str, default="/data/user_home/ysk6491/DS535/outputs/r5_logs")
     return p.parse_args()
 

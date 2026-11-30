@@ -26,8 +26,11 @@ def resolve_filter(splits, split, *, mode="historical", known_pairs=None, unknow
     unknown = pair_table(unknown_pairs, "unknown_pairs")
     if len(unknown.merge(splits[PAIR], on=PAIR)):
         raise ValueError("Unknown pairs overlap train/validation/test positives")
-    if len(unknown.merge(known, on=PAIR)):
-        raise ValueError("Known and Unknown pairs overlap")
+    # known/unknown overlap is tolerated, not an error: a pair can be in a static
+    # legacy "known" snapshot (e.g. an older OT snapshot) while the package's own,
+    # more careful per-pair review separately marks it unknown (benchmark_v1.2+:
+    # evaluation.benchmark.prepare_v12). Either way it is filtered from the ranking
+    # once below (drop_duplicates), so this never changes the resulting filter set.
     past = ["train"] if split == "validation" else ["train", "validation"]
     historical = splits.loc[splits.split.isin(past), PAIR]
     if mode == "historical":

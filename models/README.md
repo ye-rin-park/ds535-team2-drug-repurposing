@@ -45,10 +45,32 @@ N0/N1/N2 사이에서 encoder, train positive, 후보집합, negative 수, seed 
 | LightGCN | 이분 그래프 CF, propagation만 (대조군) | 임시 (N0 교체 대기) — R-GCN과 CI 겹침 | 0.8487 [0.8368, 0.8604] | 0.8984 [0.8883, 0.9085] |
 | TransE (KGE, PyKEEN) | 그래프 인코더 (전체 KG, 단일 relation) | 재튜닝 완료(30 epoch) — Popularity 미만 | 0.6848 [0.6751, 0.6943] | 0.7057 [0.6959, 0.7165] |
 | DistMult (KGE, PyKEEN) | 그래프 인코더 (전체 KG, 단일 relation) | 재튜닝 완료(30 epoch) — Popularity 미만 | 0.6251 [0.6156, 0.6341] | 0.6271 [0.6176, 0.6373] |
-| RotatE, ComplEx | KGE | 미착수 | — | — |
-| item-kNN disease-similarity voting | 규칙 기반 | 미착수 | — | — |
-| DWPC형 path 점수 (유전적 근거) | 경로 기반 | 미착수 | — | — |
-| HGT, TxGNN | 그래프 인코더 | 미착수 (11/8 이후) | — | — |
-| Popularity-aware debiasing 경쟁자 (Meng et al. 2025) | 처방적 전략 | 미착수 | — | — |
+| RotatE (KGE, PyKEEN) | 그래프 인코더 (전체 KG, 단일 relation) | **완료** (N0~N3×seed0-2, 30 epoch) | 0.7982 [0.7886, 0.8071] (N0) | — |
+| ComplEx (KGE, PyKEEN) | 그래프 인코더 (전체 KG, 단일 relation) | **완료** (N0~N3×seed0-2, 30 epoch) | 0.7410 [0.7307, 0.7512] (N0) | — |
+| item-kNN disease-similarity voting | 규칙 기반 | **완료** (N0 1-run, 유전자 Jaccard k=10) | test 0.5940 [0.5823, 0.6061] | — |
+| DWPC형 path 점수 (유전적 근거) | 경로 기반 | **완료** (N0 1-run, Drug-Gene-Disease 단일 metapath, w=0.4) | test 0.5487 [0.5394, 0.5582] | — |
+| TxGNN | 그래프 인코더 (전체 KG 사전학습 + disease-signature, 간이 재구현) | **완료** (N0~N3×seed0-2, pretrain 20+finetune 100 epoch) | 0.8473 [0.8369, 0.8569] (N0) | — |
+| HGT | 그래프 인코더 (타입별 heterogeneous attention, PyG `HGTConv`) | **완료** (N0~N3×seed0-2, 100 epoch) | 0.8504 [0.8411, 0.8596] (N0) | — |
+| DRDM-lite (Meng et al. 2025, J Biomed Inform 167:104843 간이 재구현) | 그래프 인코더 + popularity-inverse 가중 손실 + dual-view contrastive 보조 손실 | **완료** (N0~N3×seed0-2, 100 epoch) | 0.8217 [0.8100, 0.8336] (N0) | — |
+
+**⚠️ 2026-11-18 수정: 위 AUROC 표는 팀이 11/1~11/3에 Recall@K/NDCG@K로 전환하면서 더 이상 1급 지표가 아니다.** AUROC와 Recall@20(전체 C2 후보 기준 ranking) 결론이 일부 모델에서 뒤집힌다는 것이 `progress_report_draft_seokhwan_1_2.md`에서 이미 확인됨(BPR-MF↔DistMult, LightGCN↔R-GCN). 아래는 `evaluation` 패키지의 공식 `evaluate-run`/`analyze`로 전 모델(기존 7개 + 신규 6개)을 다시 평가한 **Recall@20/NDCG@20 pooled 결과(N0, test, 질병 단위 bootstrap 95% CI, `outputs/analyze_new_models_N0/`)**이며, 이게 현재 1급 지표다.
+
+| 모델 | Recall@20 [95% CI] | NDCG@20 |
+| --- | --- | --- |
+| LightGCN | **0.1942 [0.1742, 0.2139]** | 0.1089 |
+| **Popularity (baseline)** | **0.1618 [0.1421, 0.1827]** | 0.0876 |
+| TxGNN | 0.1543 [0.1367, 0.1735] | 0.0829 |
+| HGT | 0.1382 [0.1228, 0.1540] | 0.0707 |
+| RotatE | 0.1348 [0.1190, 0.1511] | 0.0711 |
+| R-GCN | 0.1289 [0.1149, 0.1446] | 0.0688 |
+| DRDM-lite | 0.1141 [0.1004, 0.1282] | 0.0585 |
+| item-kNN | 0.1123 [0.0945, 0.1301] | 0.0649 |
+| TransE | 0.0950 [0.0822, 0.1093] | 0.0502 |
+| BPR-MF | 0.0949 [0.0843, 0.1061] | 0.0493 |
+| DistMult | 0.0579 [0.0514, 0.0650] | 0.0261 |
+| DWPC-path | 0.0408 [0.0302, 0.0527] | 0.0205 |
+| ComplEx | 0.0124 [0.0089, 0.0161] | 0.0060 |
+
+**핵심 발견(갱신)**: 13개 모델 중 Popularity baseline(0.1618)을 Recall@20에서 유의하게 넘는 모델은 **LightGCN뿐**이다(CI가 완전히 분리). 신규 모델 5개(RotatE/ComplEx/TxGNN/HGT/DRDM-lite) 중 가장 근접한 TxGNN(0.1543)조차 point estimate가 Popularity 미만이고 CI가 겹친다 — AUROC 표에서 "R-GCN급" 또는 "R-GCN보다 나음"으로 보였던 결과가 실제 ranking 지표에서는 전부 재현되지 않는다. ComplEx는 DistMult처럼 수렴 실패로 추정되는 급락을 보인다. 이는 R3′(AUROC→ranking 지표 전환) 서사를 신규 모델까지 확장한 재확인이며, "그래프 구조를 학습한 정교한 인코더일수록 popularity shortcut을 이긴다"는 가정에 대한 추가 반증이다.
 
 **핵심 발견 (BPR-MF/LightGCN vs R-GCN)**: 배경 KG(27 relation)를 전혀 쓰지 않는 BPR-MF/LightGCN이 전체 KG를 쓰는 R-GCN과 CI가 겹칠 만큼 동등하거나(random_matched에서는 근소 우위) 비슷하다 — "모델 이득이 KG 구조 자체보다 단순 drug-disease 협업 필터링에서 온다"는 잠정 결론. 상세는 `PAPER_RESULTS_NARRATIVE.md` R3 및 분기 E, `PROGRESS_LOG.md` 2026-10-29 항목 참고.

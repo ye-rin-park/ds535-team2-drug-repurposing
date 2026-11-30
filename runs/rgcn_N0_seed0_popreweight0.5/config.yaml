@@ -1,0 +1,16 @@
+run_id: rgcn_N0_seed0_popreweight0.5
+encoder: rgcn
+sampler: N0
+split_mode: temporal
+seed: 0
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: a9e9acc
+n_query_diseases: 824
+n_candidates: 2632
+n_rows: 2168768
+popularity_reweight_alpha: 0.5
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 25
+val_ndcg20_at_selection: 0.03831413112424095
+total_epochs: 100

@@ -5,12 +5,27 @@
 (README 0번 규칙).
 """
 
+import json
+import os
 import sys
 
 import numpy as np
 import torch
 
-BENCH_DIR = "/data/user_home/ysk6491/DS535/data/processed/benchmark_v1.1_20261027/Benchmark_v1.1"
+# DS535_BENCH_DIR로 다른 benchmark 패키지(예: v1.2.1)를 가리킬 수 있다. 미설정 시
+# 기존 v1.1 경로 그대로 — 과거 실행/재현에 영향 없음.
+_DEFAULT_BENCH_DIR = "/data/user_home/ysk6491/DS535/data/processed/benchmark_v1.1_20261027/Benchmark_v1.1"
+BENCH_DIR = os.environ.get("DS535_BENCH_DIR", _DEFAULT_BENCH_DIR)
+
+if BENCH_DIR == _DEFAULT_BENCH_DIR:
+    # 기존 config.yaml/run_registry.csv 100여 건과 글자 그대로 맞춘다.
+    DATA_VERSION = "benchmark_v1.1_20261027"
+else:
+    # evaluation 패키지의 evaluate-run이 요구하는 값(stats.json의 "version")과
+    # 정확히 일치해야 한다 — 디렉터리 이름(날짜 포함)과는 다를 수 있다.
+    with open(os.path.join(BENCH_DIR, "stats.json")) as f:
+        DATA_VERSION = json.load(f)["version"]
+
 if BENCH_DIR not in sys.path:
     sys.path.insert(0, BENCH_DIR)
 

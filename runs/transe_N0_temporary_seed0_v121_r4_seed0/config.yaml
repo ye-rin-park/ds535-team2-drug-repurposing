@@ -1,0 +1,15 @@
+run_id: transe_N0_temporary_seed0_v121_r4_seed0
+encoder: transe
+sampler: N0_temporary
+split_mode: random_matched
+seed: 0
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: a9e9acc
+n_query_diseases: 808
+n_candidates: 2632
+n_rows: 2126656
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 9
+val_ndcg20_at_selection: 0.036245995333772346
+total_epochs: 30
