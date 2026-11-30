@@ -38,3 +38,6 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+
+# 11/30: small v1.2.1 diagnostic tables shared with the team (head/tail drug labels, R1 stats; < 1 MB total)
+!artifacts/benchmark_v1/v1.2.1_diagnostics/**/*.csv

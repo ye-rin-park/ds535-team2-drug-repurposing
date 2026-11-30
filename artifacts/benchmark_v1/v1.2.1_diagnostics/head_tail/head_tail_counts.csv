@@ -1,0 +1,13 @@
+split,cohort,drug_group,pairs,share_of_pairs,diseases_with_>=1
+val,all,head,484,0.55,304
+val,all,tail,396,0.45,250
+val,warm,head,444,0.543,274
+val,warm,tail,373,0.457,230
+val,cold,head,40,0.635,30
+val,cold,tail,23,0.365,20
+test,all,head,944,0.514,499
+test,all,tail,893,0.486,405
+test,warm,head,865,0.502,449
+test,warm,tail,858,0.498,378
+test,cold,head,79,0.693,50
+test,cold,tail,35,0.307,27
