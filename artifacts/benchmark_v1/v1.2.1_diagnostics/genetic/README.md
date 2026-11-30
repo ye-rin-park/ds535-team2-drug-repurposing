@@ -9,7 +9,7 @@
 ## 정의
 - 약의 단백질: `drug_targets.parquet` (PrimeKG drug_protein, 25,653행 = 약–단백질 25,468쌍 + 같은 쌍이 두 종류로 적힌 185행). 질병의 유전자: `disease_genes.parquet` (PrimeKG disease_protein, 80,411행. PrimeKG 논문에 따르면 DisGeNET curated v7.0에서 가져옴).
 - 두 정의를 나란히 제공한다. 하나를 고르지 않는다.
-  - **`genetic_target` (기본)**: PrimeKG `kind == "target"`인 단백질만. Santos et al. 2017 Box 1(2쪽)은 약이 결합하거나 대사되지만 약효를 내지 않는 단백질을 target으로 보지 않는데, enzyme 등을 빼는 이 정의는 그와 같은 방향이다.
+  - **`genetic_target` (기본)**: PrimeKG `kind == "target"`인 단백질만. Santos et al. 2017 Box 1(2쪽)은 약이 결합하거나 대사되지만 약효를 낸다고 알려지지 않은 단백질을 target으로 보지 않는데, enzyme 등을 빼는 이 정의는 그와 같은 방향이다.
   - **`genetic_any` (민감도)**: target, enzyme, transporter, carrier 모두.
 - 태그 값. **정보가 없는 경우를 "겹침 없음"과 따로 둔다.**
 
@@ -22,19 +22,19 @@
 | `no_info_both` | 둘 다 0개 |
 
 - 쌍 목록, `disease_cohort`(warm/cold), `drug_group`(head/tail)은 head/tail 파일의 `eval_pairs_head_tail.csv`를 그대로 쓴다.
-- `overlap_score_*` = |겹침| / √(|약 단백질| × |질병 유전자|) (동빈님 N2 proxy와 같은 식). `disease_grouped_node`: PrimeKG가 여러 MONDO 질병을 한 노드로 묶은 경우(`disease_id`에 `_`).
+- `overlap_score_*` = |겹침| / √(|약 단백질| × |질병 유전자|) (동빈님이 10/29 카톡에서 제안한 N2 proxy 식과 같다. 실제 sampler 코드는 레포에 없어 대조하지 못함). `disease_grouped_node`: PrimeKG가 여러 MONDO 질병을 한 노드로 묶은 경우(`disease_id`에 `_`).
 
 ## 검증 [확인]
 1. v1.2.1 zip의 `SHA256SUMS`로 데이터 파일 11개 모두 일치.
 2. 예린님 `make_head_tail.py`를 다시 실행해 `drug_head_tail.csv`, `eval_pairs_head_tail.csv`, `head_tail_counts.csv`가 저장소본과 같음(줄바꿈 문자만 다름). Popularity test Recall@20이 head/tail README 값과 같음: 전체 0.1385, head 0.2286, tail 0.0, cold 0.3116, cold head 0.4607, warm 0.1180.
 3. v1.2 중복 노드 병합 후에도 두 파일 모두 대표 번호만 씀(병합된 63개 노드를 가리키는 행 0). 모든 유전자 노드는 `gene/protein`.
-4. 예시를 PrimeKG 원본 `kg.csv`로 따로 대조: Gemcitabine–adrenal cortex carcinoma (겹침 RRM1, target), Atorvastatin–chronic obstructive pulmonary disease (HDAC2, target), Niacin–substance abuse/dependence (`any`에서만 yes, 겹침이 CYP2D6·CYP2E1 enzyme뿐), Rifaximin–acute leukemia (질병 유전자 0개).
+4. 예시를 PrimeKG 원본 `kg.csv`로 따로 대조: Gemcitabine–adrenal cortex carcinoma (target 겹침 RRM1. `any`에서는 ABCB1 transporter도 겹침), Atorvastatin–chronic obstructive pulmonary disease (HDAC2, target), Niacin–substance abuse/dependence (`any`에서만 yes, 겹침이 CYP2D6·CYP2E1 enzyme뿐), Rifaximin–acute leukemia (disease) (질병 유전자 0개).
 5. 태그를 붙인 뒤에도 그룹 전체(`(all)`) Popularity 값이 위 2번과 같음.
 6. 독립 재계산: PrimeKG 원본 `kg.csv`(병합 전 번호)를 `nodes.canonical_index`로 바꾼 뒤 표 병합 방식으로 2,717쌍 전체를 다시 계산함. 두 정의 모두 태그·겹침 수·단백질 수·유전자 수 불일치 0.
 7. Popularity 순위를 스크립트와 다른 방식으로 직접 다시 매김(C2, 점수 = train_degree, 동점은 drug_index 오름차순, known+unknown filter). 2,717개 순위 모두 일치. test 정답 중 C2 밖 25쌍은 순위가 없어 맞히지 못한 것으로 셈.
 8. 쌍 목록이 `pairs.parquet`의 val·test와 같음(중복 0), warm/cold가 "train 정답 있는 질병" 정의와 같음, `disease_grouped_node`가 `nodes.node_source == "MONDO_grouped"`와 같음.
 
-4·6·7·8번에 쓴 대조용 코드는 이 폴더에 넣지 않았다. 이 폴더의 두 스크립트를 다시 실행하면 같은 csv 3개가 나온다(확인함).
+2번(`make_head_tail.py`)과 5번(`popularity_by_genetic.py`)을 뺀 나머지 대조용 코드는 이 폴더에 넣지 않았다. 이 폴더의 두 스크립트를 다시 실행하면 같은 csv 3개가 나온다(확인함).
 
 ## 결과
 
@@ -81,7 +81,7 @@ K = 10/50, warm/cold, `genetic_any` 값은 `popularity_recall_by_genetic.csv`.
   - yes 쌍은 덜 인기 있는 약이 많다(head 비율 40.7% vs 55.1%, 62.3%). 약 인기도와 섞여 있다.
 - **그래서 비교는 같은 태그 안에서만 한다.** 같은 태그 안에서는 모델과 Popularity가 같은 질병, 같은 정답 쌍으로 평가되므로 공정하다.
 - **KG를 쓰지 않는 모델을 대조군으로 쓰면 해석이 깔끔해진다.** LightGCN·BPR-MF는 drug_protein·disease_protein 관계를 보지 않는다(석환님 결과 서사 v1.2.1, 카톡 공유본, R3 모델 표: LightGCN "배경 KG 미사용", BPR-MF "drug-disease 쌍만 쓰는 순수 잠재 인수분해"). 그래서 이 모델들이 yes와 no에서 보이는 차이는 2단계 경로 때문이 아니다(인기도·질병 구성 등 다른 요인). "KG 모델 − LightGCN"의 차이가 yes에서 no보다 크면, 그 초과분은 KG 정보를 쓴 몫으로 볼 수 있다. 다만 KG 모델은 단백질–단백질 등 다른 관계도 쓰므로, 초과분이 2단계 경로 자체 때문인지는 이 비교만으로 알 수 없다. 그건 질병–유전자 관계를 섞는 실험(아래)으로 확인한다.
-- **N2·N3 run에는 주의가 필요하다.** N2·N3는 학습 negative를 고를 때 같은 두 파일의 겹침 점수를 썼다(`sampling/README.md` "Primary ambiguity proxy"). 그래서 N2·N3 결과를 이 태그로 나누면, 학습 과정이 이미 이 정보를 쓴 상태다. enzyme 등을 빼고 계산했는지는 sampling README에 적혀 있지 않다(확인 안 됨).
+- **N2·N3 run에는 주의가 필요하다.** N2·N3는 학습 negative를 고를 때 같은 두 파일의 겹침 점수를 썼다(`sampling/README.md` "Primary ambiguity proxy"). 그래서 N2·N3 결과를 이 태그로 나누면, 학습 과정이 이미 이 정보를 쓴 상태다. enzyme 등을 빼고 계산했는지는 sampling README에 적혀 있지 않다. `runs/negatives_v121/seed0/sampling_audit.json`에는 `"protein_kinds": null`로만 적혀 있어 뜻을 확인하지 못했다(확인 안 됨).
 - 약 단백질 정보가 없는 쌍(no_target_info)은 Popularity가 0.008로, no_info_both(0.000) 다음으로 낮다. 이 쌍들은 head 약 비율이 31.8%로 다섯 그룹 중 가장 낮다.
 - **cold에서는 이 축으로 판단할 수 없다.** cold의 yes 정답은 2쌍뿐이다.
 - **질병–유전자 관계를 섞는 실험과의 관계:** 연결 수를 보존하고 상대만 바꾸는 방식이면, 질병 유전자가 0개인 질병(test cold 70개 중 42개)은 섞은 뒤에도 질병–유전자 직접 연결이 0개 그대로다. 다만 메시지 패싱 모델에서는 이웃 질병(disease_disease)의 유전자 연결이 바뀌면 이 질병들의 표현도 간접적으로 바뀔 수 있다. 그래서 "이 질병들은 영향이 없다"고 단정할 수는 없고, "직접 연결은 바뀌지 않는다"까지만 말할 수 있다. 이 42개 질병의 `graph_train` 직접 연결은 disease_phenotype_positive 546개, disease_disease 322개, exposure_disease 14개다.
@@ -89,7 +89,7 @@ K = 10/50, warm/cold, `genetic_any` 값은 `popularity_recall_by_genetic.csv`.
 - `no_gene_info`는 "유전적 근거 없음"이 아니라 "PrimeKG에 정보 없음"이다. `no`와 합치지 않는다.
 
 ## 한계
-- PrimeKG 질병–유전자는 DisGeNET curated v7.0 기반이고(Chandak et al. 2023, PrimeKG 논문), PrimeKG는 2022-05 배포본(Dataverse v2)이다. 그래서 엄밀하게 cutoff(2021-06-30) 이전 정보라고 할 수 없다.
+- 시점: PrimeKG 논문 Methods(Chandak et al. 2023)에 따르면 질병–유전자는 DisGeNET curated(version 7.0), 약–단백질은 DrugBank 5.1.8의 target·enzyme·carrier·transporter 목록이고, 둘 다 2021-05-31에 받은 자료다. cutoff(2021-06-30) 이전이다. PrimeKG 파일은 2022-05 공개본(Dataverse v2, `docs/protocol_v1.md`)이지만 공개가 늦었을 뿐이고, 이 두 자료의 수집일은 cutoff 전이다.
 - 질병–유전자는 "연관"이라 원인 유전자보다 넓다(Plenge et al. 2013의 causal vs reactive). 겹침은 효능이 아니라 생물학적 관련성의 표시다.
 - 묶음 노드는 여러 질병의 유전자를 합쳐서 겹침이 부풀 수 있다. `disease_grouped_node` 열로 빼고 볼 수 있다.
 - 직접 겹침만 본다. 약 표적과 질병 유전자가 단백질 상호작용(PPI)으로 가까운 경우(Guney et al. 2016의 proximity)는 `no`로 들어간다.
