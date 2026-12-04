@@ -1,0 +1,15 @@
+run_id: rgcn_N0_seed2_kgcontrast0.5
+encoder: rgcn
+sampler: N0
+split_mode: temporal
+seed: 2
+data_version: benchmark_v1.2.1
+candidate_version: C2_benchmark_v1.2.1
+code_hash: dfc5bbb
+n_query_diseases: 824
+n_candidates: 2632
+n_rows: 2168768
+selection_criterion: val_macro_ndcg@20
+selected_epoch: 25
+val_ndcg20_at_selection: 0.07281621324762867
+total_epochs: 100
