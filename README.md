@@ -226,8 +226,6 @@ documents the labelling rules that distinguish v1.2.1 from v1.2.
 
 ## 5. What this repository does not reproduce
 
-- **KG contrastive learning (Sections 4.4 and 5.7).** The `--kg_contrast_weight` option lives
-  on the `seokhwan/r5-rgcn-n0n3` branch and is not yet merged into `main`.
 - **Stored model scores.** `runs/*/config.yaml` records every run, but the score exports are
   about 10 MB per run and are not committed; rerun `models/export_scores.py` to regenerate them.
 - **Label audit pipeline (Appendix E).** The pair lists, review tables and the rescoring are in
