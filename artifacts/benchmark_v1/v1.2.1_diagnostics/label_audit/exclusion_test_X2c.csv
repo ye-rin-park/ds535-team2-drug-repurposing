@@ -1,0 +1,587 @@
+drug_index,disease_index,drug_id,disease_id,drug_name,disease_name,codes_any,ev_ncts
+14407,27248,DB08895,12945_11691_12077_8780_11196_27694_11951_10459_11223_11632_14223_12790_12753_13715_7103_13264_13891_14181_4976_5145_11952,Tofacitinib,amyotrophic lateral sclerosis,H_planned,NCT06689982
+16753,27277,DB00480,13081_14054_16537,Lenalidomide,lymphoproliferative syndrome,H_planned,NCT07133763
+20866,27277,DB06334,13081_14054_16537,Tucidinostat,lymphoproliferative syndrome,H_planned,NCT07133763
+14944,27540,DB00381,11266_8056_16107,Amlodipine,myotonic dystrophy,H_planned,NCT07075965
+14132,27933,DB00165,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Pyridoxine,anxiety disorder,C_mixed,NCT05837104
+14241,27933,DB00813,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Fentanyl,anxiety disorder,C_mixed;E_periop,NCT06907277
+14940,27933,DB00281,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Lidocaine,anxiety disorder,C_mixed;E_periop,NCT07299630;NCT06907277
+15666,27933,DB11817,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Baricitinib,anxiety disorder,C_mixed,NCT05849038
+15826,27933,DB06637,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Dalfampridine,anxiety disorder,C_mixed,NCT06751784
+15906,27933,DB00114,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Pyridoxal phosphate,anxiety disorder,C_mixed,NCT07469462
+16192,27933,DB00123,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,L-Lysine,anxiety disorder,C_mixed;F_comp,NCT06580145
+17034,27933,DB03929,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,D-Serine,anxiety disorder,C_mixed,NCT06876129
+17273,27933,DB06288,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Amisulpride,anxiety disorder,A_trial;C_mixed;F_comp,NCT06581302
+19247,27933,DB04847,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Roxadustat,anxiety disorder,C_mixed,NCT06917950
+21902,27933,DB09153,8187_2050_5618_5451_5371_100081_5383_1942_1098_3265_11924_12384,Sodium chloride,anxiety disorder,C_mixed;H_planned,NCT07262008
+15822,28158,DB01586,9960_12845_33643_11471_12831_12875_12941_13153_8617_54849_5265_12832_12610_12840_11087_11521_11661_11699_11700_11701_12040_12829_12837_12838_12841_12852_12886_12887_12940_12973_13012,Ursodeoxycholic acid,inflammatory bowel disease,H_planned,NCT07477782
+20199,28158,DB08834,9960_12845_33643_11471_12831_12875_12941_13153_8617_54849_5265_12832_12610_12840_11087_11521_11661_11699_11700_11701_12040_12829_12837_12838_12841_12852_12886_12887_12940_12973_13012,Tauroursodeoxycholic acid,inflammatory bowel disease,G_drug;H_planned,NCT07477782
+20583,28158,DB11195,9960_12845_33643_11471_12831_12875_12941_13153_8617_54849_5265_12832_12610_12840_11087_11521_11661_11699_11700_11701_12040_12829_12837_12838_12841_12852_12886_12887_12940_12973_13012,Xylitol,inflammatory bowel disease,H_planned,NCT05852587;NCT06799039
+15847,28198,DB09038,13015_11001_13146_12743_13145_13148_14621_12742_12728_15263,Empagliflozin,Brugada syndrome,H_planned,NCT07146880
+14336,28208,DB01364,5148,Ephedrine,type 2 diabetes mellitus,E_periop,NCT06285396
+14464,28208,DB12404,5148,Remimazolam,type 2 diabetes mellitus,E_periop,NCT06009055
+14881,28208,DB00388,5148,Phenylephrine,type 2 diabetes mellitus,E_periop,NCT06285396
+16352,28208,DB00368,5148,Norepinephrine,type 2 diabetes mellitus,E_periop,NCT06285396
+14297,28262,DB01076,33281_8263_33004_13131_9889_4691_20642,Atorvastatin,polycystic kidney disease,H_planned,NCT05870007
+14690,28262,DB11936,33281_8263_33004_13131_9889_4691_20642,Bempedoic acid,polycystic kidney disease,H_planned,NCT07282821
+20288,28262,DB01390,33281_8263_33004_13131_9889_4691_20642,Sodium bicarbonate,polycystic kidney disease,H_planned,NCT05870007
+14349,28313,DB01621,5090_13498_8414_10897_33312_10943_11552_14092_12054_11960_11280_11294_11295_11298_11307_11498_12879_13089_13506,Pipotiazine,schizophrenia,H_planned,NCT07152184
+14384,28313,DB06480,5090_13498_8414_10897_33312_10943_11552_14092_12054_11960_11280_11294_11295_11298_11307_11498_12879_13089_13506,Prucalopride,schizophrenia,H_planned,NCT06474286
+15086,28313,DB00283,5090_13498_8414_10897_33312_10943_11552_14092_12054_11960_11280_11294_11295_11298_11307_11498_12879_13089_13506,Clemastine,schizophrenia,H_planned,NCT06315972
+15503,28374,DB01319,7186,Fosamprenavir,gastroesophageal reflux disease,H_planned,NCT06704100
+14213,28407,DB00675,9417_18555,Tamoxifen,hypogonadotropic hypogonadism,H_planned,NCT07535905
+14792,28429,DB01229,32767_32771_8192_7273_11544_11121_13602_448,Paclitaxel,paraganglioma,A_ot;H_planned,NCT06330337
+15012,28429,DB06287,32767_32771_8192_7273_11544_11121_13602_448,Temsirolimus,paraganglioma,A_ot,NCT05773326
+15502,28465,DB01263,10643,Posaconazole,acute leukemia (disease),F_role,NCT07155226
+16588,28465,DB00331,10643,Metformin,acute leukemia (disease),H_planned,NCT07188740
+14560,28547,DB00153,11764_11658_13625_8199_14604_11613_14233_11562_8200_14796_17279_5180_6966_828_10796_10360_11737_13167,Ergocalciferol,Parkinson disease,,NCT06539260
+15093,28547,DB00363,11764_11658_13625_8199_14604_11613_14233_11562_8200_14796_17279_5180_6966_828_10796_10360_11737_13167,Clozapine,Parkinson disease,H_planned,NCT07085195
+17903,28547,DB04876,11764_11658_13625_8199_14604_11613_14233_11562_8200_14796_17279_5180_6966_828_10796_10360_11737_13167,Vildagliptin,Parkinson disease,H_planned,NCT06951334
+14733,28552,DB11256,11123_12919_7454_5147_10861_10862_10863_10864_10950_11016_11033_11068_11167_11168_11302_11572_12422_12920_12921_12961_13078,Levomefolic acid,type 1 diabetes mellitus,H_planned,NCT06930144
+14945,28552,DB00398,11123_12919_7454_5147_10861_10862_10863_10864_10950_11016_11033_11068_11167_11168_11302_11572_12422_12920_12921_12961_13078,Sorafenib,type 1 diabetes mellitus,H_planned,NCT06227221
+14994,28552,DB01184,11123_12919_7454_5147_10861_10862_10863_10864_10950_11016_11033_11068_11167_11168_11302_11572_12422_12920_12921_12961_13078,Domperidone,type 1 diabetes mellitus,H_planned,NCT06695962
+14971,28780,DB00820,11913_7088_11743_12153_7089_11194_12321_15140_4975_11561_11647_11777_12344_12609_12630_12631_14265_10422_14036_14316_100088,Tadalafil,Alzheimer disease,H_planned,NCT07172815
+15551,28780,DB05541,11913_7088_11743_12153_7089_11194_12321_15140_4975_11561_11647_11777_12344_12609_12630_12631_14265_10422_14036_14316_100088,Brivaracetam,Alzheimer disease,H_planned,NCT05899764
+21231,28780,DB06690,11913_7088_11743_12153_7089_11194_12321_15140_4975_11561_11647_11777_12344_12609_12630_12631_14265_10422_14036_14316_100088,Nitrous oxide,Alzheimer disease,H_planned,NCT06382389
+14207,28813,DB00619,18881,Imatinib,myelodysplastic syndrome,A_trial,NCT06090669
+15201,28813,DB06292,18881,Dapagliflozin,myelodysplastic syndrome,H_planned,NCT07516847
+14656,28831,DB09061,20730_30883_7275,Cannabidiol,carpal tunnel syndrome,H_planned,NCT06108349
+15826,28831,DB06637,20730_30883_7275,Dalfampridine,carpal tunnel syndrome,H_planned,NCT06294821
+15666,28848,DB11817,7818,Baricitinib,Hyper-IgE recurrent infection syndrome 1,H_planned,NCT07262983
+14599,28849,DB00471,5575,Montelukast,colorectal cancer,D_multi;H_planned,NCT06887673
+15226,28849,DB09039,5575,Eliglustat,colorectal cancer,H_planned,NCT06558773
+15687,28849,DB12457,5575,Rimegepant,colorectal cancer,H_planned,NCT06999252
+15774,28849,DB00465,5575,Ketorolac,colorectal cancer,E_periop,NCT05782608
+15840,28849,DB00390,5575,Digoxin,colorectal cancer,H_planned,NCT07025850
+16706,28849,DB00135,5575,Tyrosine,colorectal cancer,G_drug;H_planned,NCT07467590
+15050,28899,DB11915,8114_1158,Valbenazine,obsessive-compulsive disorder,H_planned,NCT07111988
+15459,28921,DB00708,11382,Sufentanil,sickle cell anemia,H_planned,NCT06181695
+15587,28921,DB08439,11382,Parecoxib,sickle cell anemia,H_planned,NCT06315920
+15597,28921,DB08877,11382,Ruxolitinib,sickle cell anemia,F_role;H_planned,NCT07252050
+18102,28969,DB06809,30015_20856_14887_32573_159,Plerixafor,bone marrow failure syndrome,H_planned,NCT07585136
+14413,29061,DB09079,10888,Nintedanib,endometriosis of uterus,H_planned,NCT07162961
+14072,29078,DB02709,8383,Resveratrol,rheumatoid arthritis,H_planned,NCT07089381
+14506,29078,DB00627,8383,Niacin,rheumatoid arthritis,H_planned,NCT07004725
+14972,29078,DB00822,8383,Disulfiram,rheumatoid arthritis,H_planned,NCT07534332
+15087,29078,DB00285,8383,Venlafaxine,rheumatoid arthritis,H_planned,NCT07497282
+15377,29173,DB09330,8433,Osimertinib,small cell lung carcinoma,H_planned,NCT07153055
+15435,29173,DB00351,8433,Megestrol acetate,small cell lung carcinoma,H_planned,NCT06961201;NCT06793228
+15721,29173,DB13791,8433,Penfluridol,small cell lung carcinoma,H_planned,NCT07206563
+15781,29173,DB00945,8433,Acetylsalicylic acid,small cell lung carcinoma,H_planned,NCT06554535
+14218,29182,DB00709,7915,Lamivudine,systemic lupus erythematosus (disease),H_planned,NCT06356740
+15363,29182,DB06769,7915,Bendamustine,systemic lupus erythematosus (disease),F_cond,NCT06308978
+15853,29182,DB01048,7915,Abacavir,systemic lupus erythematosus (disease),H_planned,NCT06356740
+16753,29182,DB00480,7915,Lenalidomide,systemic lupus erythematosus (disease),H_planned,NCT06965244
+20263,29182,DB01004,7915,Ganciclovir,systemic lupus erythematosus (disease),A_comorbid;H_planned,NCT06971913
+15242,29345,DB11638,7184_5339_10410_12899,Artenimol,androgenetic alopecia,H_planned,NCT07012486
+17435,29345,DB00654,7184_5339_10410_12899,Latanoprost,androgenetic alopecia,H_planned,NCT07435012
+14150,29375,DB00295,10150_4958_5096_6082_500_514,Morphine,squamous cell carcinoma,H_planned,NCT06875791
+14604,29375,DB00773,10150_4958_5096_6082_500_514,Etoposide,squamous cell carcinoma,H_planned,NCT07361133
+14787,29375,DB00499,10150_4958_5096_6082_500_514,Flutamide,squamous cell carcinoma,H_planned,NCT06694350
+15435,29375,DB00351,10150_4958_5096_6082_500_514,Megestrol acetate,squamous cell carcinoma,H_planned,NCT06772428
+15473,29402,DB00911,7576,Tinidazole,esophageal cancer,H_planned,NCT06418945
+16593,29402,DB00302,7576,Tranexamic acid,esophageal cancer,A_weak;E_periop;H_planned,NCT07540026
+20866,29402,DB06334,7576,Tucidinostat,esophageal cancer,H_planned,NCT06745193
+14308,29646,DB01136,7256_18902_16216_3243,Carvedilol,hepatocellular carcinoma,H_planned,NCT07350070
+14428,29646,DB09299,7256_18902_16216_3243,Tenofovir alafenamide,hepatocellular carcinoma,H_planned,NCT07253220
+14584,29646,DB00130,7256_18902_16216_3243,L-Glutamine,hepatocellular carcinoma,G_drug,NCT06027086
+14751,29646,DB09322,7256_18902_16216_3243,Zinc sulfate,hepatocellular carcinoma,A_trial;H_planned,NCT07145268
+14817,29646,DB00990,7256_18902_16216_3243,Exemestane,hepatocellular carcinoma,,NCT07369505
+15666,29646,DB11817,7256_18902_16216_3243,Baricitinib,hepatocellular carcinoma,C_mixed,NCT06490757
+21481,29646,DB11596,7256_18902_16216_3243,Levoleucovorin,hepatocellular carcinoma,F_bg,NCT06041477
+21779,29646,DB09278,7256_18902_16216_3243,Activated charcoal,hepatocellular carcinoma,G_drug,NCT05957640
+14347,29715,DB01611,10917_7319_1314,Hydroxychloroquine,chondrocalcinosis,H_planned,NCT06768294
+15666,29715,DB11817,10917_7319_1314,Baricitinib,chondrocalcinosis,H_planned,NCT06768294
+14194,29749,DB00563,12817,Methotrexate,Ewing sarcoma,D_cross,NCT07321912
+14248,29857,DB00847,9723,Cysteamine,Leigh syndrome,G_drug;H_planned,NCT06990984
+16719,29887,DB09401,7972,Isosorbide,Meniere disease,H_planned,NCT06765993
+14238,29894,DB00788,7699,Naproxen,Hashimoto thyroiditis,G_drug,NCT07571681
+14287,29894,DB01050,7699,Ibuprofen,Hashimoto thyroiditis,G_drug,NCT07571681
+14464,29945,DB12404,1056,Remimazolam,gastric cancer,E_periop,NCT07351474
+16593,29945,DB00302,1056,Tranexamic acid,gastric cancer,A_weak;E_periop;H_planned,NCT07540026
+14606,30147,DB01041,8525_20509_20508_17987_18257_20510,Thalidomide,syringomyelia,H_planned,NCT06268093
+14258,30353,DB00908,8222,Quinidine,Andersen-Tawil syndrome,H_planned,NCT06205550
+14316,30353,DB01195,8222,Flecainide,Andersen-Tawil syndrome,H_planned,NCT06205550
+14013,30486,DB09140,8661,Oxygen,vitiligo,H_planned,NCT07557693
+15855,30486,DB00350,8661,Minoxidil,vitiligo,H_planned,NCT07548918
+14154,30491,DB00316,7147,Acetaminophen,obstructive sleep apnea syndrome,E_periop;H_planned,NCT07435493
+14238,30491,DB00788,7147,Naproxen,obstructive sleep apnea syndrome,G_drug;H_planned,NCT07435493
+14464,30491,DB12404,7147,Remimazolam,obstructive sleep apnea syndrome,E_periop;H_planned,NCT07459322
+14940,30491,DB00281,7147,Lidocaine,obstructive sleep apnea syndrome,E_periop,NCT07299630
+16322,30522,DB00583,11184,Levocarnitine,childhood apraxia of speech,F_bg;H_planned,NCT07216001
+15179,30612,DB02701,10788,Nicotinamide,Leber hereditary optic neuropathy,H_planned,NCT07258667
+17977,30654,DB07101,4948_872_4963_20511_4947_814,PD-0325901,acute lymphoblastic/lymphocytic leukemia,C_mixed,NCT07061951
+14359,30756,DB04216,8487,Quercetin,polycystic ovary syndrome,H_planned,NCT07182526
+14599,30827,DB00471,11962,Montelukast,endometrial cancer,D_multi;H_planned,NCT06887673
+15459,30827,DB00708,11962,Sufentanil,endometrial cancer,E_periop;F_comp,NCT07372209
+21763,30827,DB14765,11962,Rivoceranib,endometrial cancer,H_planned,NCT06771154
+14937,31067,DB00203,7959_2797_2794_517,Sildenafil,medulloblastoma,H_planned,NCT07039760
+15020,31067,DB06626,7959_2797_2794_517,Axitinib,medulloblastoma,H_planned,NCT06485908
+15435,31107,DB00351,2974,Megestrol acetate,cervical cancer,H_planned,NCT07338487
+15111,31116,DB00633,8903,Dexmedetomidine,lung cancer,E_periop,NCT06207344
+15769,31116,DB00177,8903,Valsartan,lung cancer,H_planned,NCT07261098
+15781,31116,DB00945,8903,Acetylsalicylic acid,lung cancer,H_planned,NCT06554535
+16786,31116,DB09292,8903,Sacubitril,lung cancer,H_planned,NCT07261098
+15879,31144,DB06230,7193_5388_13079_13080_13636_13637,Nalmefene,primary biliary cholangitis,H_planned,NCT06733519
+15321,31395,DB01002,10811,Levobupivacaine,benign prostatic hyperplasia (disease),E_periop,NCT06014957
+14215,31477,DB00678,8170,Losartan,ovarian cancer,H_planned,NCT07265739
+14406,31477,DB08893,8170,Mirabegron,ovarian cancer,H_planned,NCT06791460;NCT07261683
+14599,31477,DB00471,8170,Montelukast,ovarian cancer,D_multi;H_planned,NCT06887673
+15377,31477,DB09330,8170,Osimertinib,ovarian cancer,D_zero,NCT06630325
+15269,31511,DB15091,8558_19098,Upadacitinib,autoimmune thrombocytopenic,H_planned,NCT07064889
+15498,31596,DB01253,7886,Ergometrine,uterine corpus leiomyoma,F_comp,NCT07390864
+17318,32033,DB14754,13600,Solriamfetol,insomnia (disease),D_cross,NCT06404086;NCT06404099
+15818,32076,DB01043,8608,Memantine,Down syndrome,H_planned,NCT07531940
+17150,32182,DB00844,16044_16064,Nalbuphine,cleft lip/palate,E_periop,NCT06100315
+17318,32201,DB14754,18044_16451_16452,Solriamfetol,idiopathic hypersomnia,H_planned,NCT06590662
+14168,32214,DB00421,18177,Spironolactone,glioblastoma (disease),H_planned,NCT07431216
+14952,32214,DB00502,18177,Haloperidol,glioblastoma (disease),H_planned,NCT06218524
+17977,32214,DB07101,18177,PD-0325901,glioblastoma (disease),H_planned,NCT07521657
+39894,32214,DB11104,18177,Sulfur hexafluoride,glioblastoma (disease),H_planned,NCT07274787
+21680,32282,DB11617,17844,Aclarubicin,Sezary syndrome,H_planned,NCT07535710
+14656,32316,DB09061,19369_11441_20572,Cannabidiol,complex regional pain syndrome,H_planned,NCT06393101
+15666,32349,DB11817,5502,Baricitinib,dengue disease,H_planned,NCT07543458
+16036,32349,DB06151,5502,Acetylcysteine,dengue disease,H_planned,NCT07543458
+14462,32433,DB12001,6639,Abemaciclib,adrenal cortex carcinoma,A_ot;D_multi,NCT05774899
+16036,32469,DB06151,16239,Acetylcysteine,cystinosis,G_drug,NCT05994534
+15666,32483,DB11817,15796,Baricitinib,acute lung injury,A_trial,NCT06737705
+14028,32505,DB00741,18076,Hydrocortisone,tuberculosis,H_planned,NCT07332325
+16588,32505,DB00331,18076,Metformin,tuberculosis,H_planned,NCT07136987
+18773,32505,DB00551,18076,Acetohydroxamic acid,tuberculosis,H_planned,NCT07393438
+14030,32520,DB00860,20547_13730,Prednisolone,graft versus host disease,F_bg,NCT06143891
+14128,32520,DB00126,20547_13730,Ascorbic acid,graft versus host disease,H_planned,NCT07197749
+15654,32520,DB11581,20547_13730,Venetoclax,graft versus host disease,H_planned,NCT06954987
+18959,32520,DB02546,20547_13730,Vorinostat,graft versus host disease,H_planned,NCT06995521
+14229,32541,DB00755,5580,Tretinoin,esophageal squamous cell carcinoma,H_planned,NCT06703047
+21481,32541,DB11596,5580,Levoleucovorin,esophageal squamous cell carcinoma,F_bg,NCT06780111
+16588,32545,DB00331,5028_3186_3550,Metformin,esophageal adenosquamous carcinoma,C_mixed,NCT06687876
+17806,32545,DB03256,5028_3186_3550,(6R)-Folinic acid,esophageal adenosquamous carcinoma,C_mixed;D_multi;H_planned,NCT07507968;NCT06324357
+21481,32545,DB11596,5028_3186_3550,Levoleucovorin,esophageal adenosquamous carcinoma,C_mixed;F_bg,NCT06469944
+14194,32619,DB00563,18056_6572_16767_43923_16769_16770,Methotrexate,lichen planus,H_planned,NCT06739551
+15413,32622,DB00441,6468,Gemcitabine,thyroid gland undifferentiated (anaplastic) carcinoma,H_planned,NCT06713057
+15429,32622,DB00309,6468,Vindesine,thyroid gland undifferentiated (anaplastic) carcinoma,H_planned,NCT06713057
+14376,32623,DB05812,15686,Abiraterone,primary peritoneal carcinoma (disease),D_cross,NCT06769425
+14483,32829,DB13956,19499,Estradiol valerate,Turner syndrome,H_planned,NCT07041814
+14320,32916,DB01234,19084,Dexamethasone,radiation proctitis,H_planned,NCT07548736
+14606,33134,DB01041,18540,Thalidomide,PFAPA syndrome,H_planned,NCT07476625
+15226,33188,DB09039,5072,Eliglustat,neuroblastoma,H_planned,NCT07090538
+15363,33225,DB06769,5100,Bendamustine,systemic sclerosis,F_cond,NCT06308978
+15367,33294,DB08910,18906,Pomalidomide,follicular lymphoma,H_planned,NCT07441954
+15429,33294,DB00309,18906,Vindesine,follicular lymphoma,H_planned,NCT06918015
+14726,33304,DB01065,18920,Melatonin,peripartum cardiomyopathy,H_planned,NCT07334197
+15180,33316,DB02703,11989_5446,Fusidic acid,leishmaniasis,H_planned,NCT06695143
+14606,33434,DB01041,16487,Thalidomide,beta-thalassemia intermedia,A_trial,NCT07292259
+15020,33502,DB06626,16698,Axitinib,ependymoma,H_planned,NCT06485908
+15111,33558,DB00633,5345,Dexmedetomidine,hypospadias (disease),E_periop,NCT05727969
+14792,33575,DB01229,5015,Paclitaxel,diabetes mellitus (disease),H_planned,NCT07272109
+15413,33575,DB00441,5015,Gemcitabine,diabetes mellitus (disease),H_planned,NCT07272109
+16593,33575,DB00302,5015,Tranexamic acid,diabetes mellitus (disease),E_periop;H_planned,NCT07192640
+20472,33575,DB00581,5015,Lactulose,diabetes mellitus (disease),F_bg,NCT07065942
+14641,33577,DB00988,5044,Dopamine,hypertensive disorder,H_planned,NCT07111442
+14065,33593,DB01645,11122,Genistein,obesity disorder,H_planned,NCT07033767
+14148,33593,DB00289,11122,Atomoxetine,obesity disorder,H_planned,NCT06899178
+14254,33593,DB00879,11122,Emtricitabine,obesity disorder,F_comp,NCT07075146
+14315,33593,DB01189,11122,Desflurane,obesity disorder,E_periop,NCT07568938
+14963,33593,DB00683,11122,Midazolam,obesity disorder,E_periop,NCT06377605
+15088,33593,DB00297,11122,Bupivacaine,obesity disorder,E_periop,NCT06377605
+15664,33593,DB11799,11122,Bictegravir,obesity disorder,F_comp,NCT07075146
+16593,33593,DB00302,11122,Tranexamic acid,obesity disorder,E_periop;H_planned,NCT07192640
+21388,33593,DB14737,11122,Cannabinol,obesity disorder,G_drug,NCT06137365
+21922,33593,DB12290,11122,Puerarin,obesity disorder,H_planned,NCT06968208
+14030,33594,DB00860,1673,Prednisolone,diarrheal disease,F_bg,NCT05947669
+14013,33597,DB09140,2076,Oxygen,pneumothorax (disease),A_ot;E_periop,NCT05946707
+14154,33597,DB00316,2076,Acetaminophen,pneumothorax (disease),E_periop,NCT06467318
+14238,33597,DB00788,2076,Naproxen,pneumothorax (disease),G_drug,NCT06467318
+14287,33597,DB01050,2076,Ibuprofen,pneumothorax (disease),E_periop;G_drug,NCT06467318
+15477,33598,DB00973,5098,Ezetimibe,stroke disorder,A_trial;H_planned,NCT07432516
+17276,33598,DB12163,5098,Sarpogrelate,stroke disorder,H_planned,NCT06424548
+14320,33605,DB01234,5468,Dexamethasone,hypotensive disorder,E_periop,NCT07363941
+14558,33605,DB00292,5468,Etomidate,hypotensive disorder,E_periop,NCT07019246
+15667,33605,DB11823,5468,Esketamine,hypotensive disorder,E_periop;H_planned,NCT07584902
+16570,33605,DB00750,5468,Prilocaine,hypotensive disorder,E_periop,NCT06290583
+17152,33606,DB00899,5392,Remifentanil,scoliosis,E_periop,NCT06096181
+14464,33618,DB12404,4981,Remimazolam,atrial fibrillation (disease),E_periop,NCT05864404
+15818,33618,DB01043,4981,Memantine,atrial fibrillation (disease),A_trial,NCT06501638
+16679,33618,DB01373,4981,Calcium,atrial fibrillation (disease),F_comp;G_drug,NCT06322017
+14407,33621,DB08895,4967,Tofacitinib,acute lymphoblastic leukemia (disease),H_planned,NCT07522801
+14790,33632,DB01087,2280,Primaquine,anemia (disease),A_trial,NCT07389057
+15242,33632,DB11638,2280,Artenimol,anemia (disease),A_trial,NCT07389057
+15670,33632,DB11942,2280,Selinexor,anemia (disease),H_planned,NCT07447817
+15726,33632,DB13941,2280,Piperaquine,anemia (disease),A_trial,NCT07389057
+21500,33632,DB11697,2280,Pacritinib,anemia (disease),H_planned,NCT07447817
+20866,33634,DB06334,5402,Tucidinostat,lymphoid leukemia (disease),H_planned,NCT06220487
+16363,33642,DB00890,4986,Dienestrol,urinary bladder carcinoma,G_drug,NCT06074484
+20905,33642,DB11841,4986,Entinostat,urinary bladder carcinoma,H_planned,NCT07261592
+16706,33643,DB00135,5086,Tyrosine,renal cell carcinoma (disease),G_drug,NCT07175480
+14726,33646,DB01065,5466,Melatonin,hypersomnia (disease),D_cross,NCT06404086;NCT06404112
+14623,33675,DB01708,4979,Prasterone,asthma,H_planned,NCT07179952
+14402,33688,DB08860,5233,Pitavastatin,non-small cell lung carcinoma (disease),H_planned,NCT07351565
+15435,33688,DB00351,5233,Megestrol acetate,non-small cell lung carcinoma (disease),H_planned,NCT06828757;NCT06961188;NCT07477808
+15496,33688,DB01220,5233,Rifaximin,non-small cell lung carcinoma (disease),H_planned,NCT07247786
+16363,33688,DB00890,5233,Dienestrol,non-small cell lung carcinoma (disease),G_drug;H_planned,NCT05745740
+19245,33688,DB04854,5233,Febuxostat,non-small cell lung carcinoma (disease),H_planned,NCT07485452
+14163,33698,DB00343,5310,Diltiazem,atrial flutter (disease),H_planned,NCT06276127
+15451,33698,DB00612,5310,Bisoprolol,atrial flutter (disease),H_planned,NCT06276127
+14305,33703,DB01126,11438,Dutasteride,acne (disease),H_planned,NCT07421804
+15242,33703,DB11638,11438,Artenimol,acne (disease),H_planned,NCT07007078
+16082,33703,DB00119,11438,Pyruvic acid,acne (disease),H_planned,NCT06775314
+14306,33706,DB01132,5463,Pioglitazone,aortic valve calcification (disease),H_planned,NCT05875675
+14678,33706,DB00158,5463,Folic acid,aortic valve calcification (disease),H_planned,NCT05861648
+15237,33706,DB09238,5463,Manidipine,aortic valve calcification (disease),H_planned,NCT07091136
+14229,33715,DB00755,5212,Tretinoin,rhabdomyosarcoma (disease),H_planned,NCT07355855
+15205,33715,DB06589,5212,Pazopanib,rhabdomyosarcoma (disease),H_planned,NCT06816771
+14610,35453,DB01221,5453,Ketamine,congenital heart disease,E_periop,NCT06525584
+14864,35453,DB03568,5453,Butyric Acid,congenital heart disease,H_planned,NCT06882772
+14511,35507,DB01219,5336,Dantrolene,myopathy,H_planned,NCT06966843
+14602,35535,DB00582,1461,Voriconazole,tinea corporis,H_planned,NCT06680544
+14726,35552,DB01065,5249,Melatonin,pneumonia,H_planned,NCT06949904
+14283,35584,DB01032,5113_5550_5108,Probenecid,infectious disease,H_planned,NCT07092813
+20866,35612,DB06334,4992,Tucidinostat,cancer,A_ot,NCT05807659
+15344,35630,DB05015,2120,Belinostat,neuroendocrine carcinoma,H_planned,NCT06406465
+14196,35641,DB00571,5027,Propranolol,epilepsy,H_planned,NCT06719804
+16706,35650,DB00135,15760_18908_15759,Tyrosine,non-Hodgkin lymphoma,G_drug,NCT05871684
+20942,35650,DB14219,15760_18908_15759,Monomethyl fumarate,non-Hodgkin lymphoma,G_drug,NCT06662227
+14721,35686,DB01083,5061,Orlistat,lung adenocarcinoma,H_planned,NCT06818955
+14194,35696,DB00563,2129,Methotrexate,bone cancer,H_planned,NCT06302465
+14275,35696,DB00997,2129,Doxorubicin,bone cancer,H_planned,NCT06302465
+14608,35696,DB01181,2129,Ifosfamide,bone cancer,H_planned,NCT06302465
+17030,35696,DB11363,2129,Alectinib,bone cancer,H_planned,NCT07560410
+14944,35738,DB00381,2447,Amlodipine,endometrial carcinoma (disease),H_planned,NCT06942377
+14610,35754,DB01221,2025,Ketamine,psychiatric disorder,E_periop,NCT07273851
+14013,35761,DB09140,4995,Oxygen,cardiovascular disease,E_periop;G_weak,NCT06691165
+14464,35786,DB12404,21042,Remimazolam,glioma,E_periop,NCT07109362
+14599,35790,DB00471,21211,Montelukast,brain neoplasm,D_multi;H_planned,NCT06887673
+14881,35790,DB00388,21211,Phenylephrine,brain neoplasm,E_periop;F_comp,NCT06083948
+16352,35790,DB00368,21211,Norepinephrine,brain neoplasm,E_periop,NCT06083948
+14188,35874,DB00537,44881,Ciprofloxacin,hematopoietic and lymphoid cell neoplasm,F_comp;H_planned,NCT07483736
+14291,35874,DB01060,44881,Amoxicillin,hematopoietic and lymphoid cell neoplasm,H_planned,NCT07483736
+18277,35874,DB01202,44881,Levetiracetam,hematopoietic and lymphoid cell neoplasm,F_role,NCT05735717
+14185,35878,DB00512,6670,Vancomycin,bacterial meningitis,H_planned,NCT07495150
+20344,35878,DB00560,6670,Tigecycline,bacterial meningitis,H_planned,NCT07495150
+14213,35884,DB00675,18905_17601_6117_6268_6428,Tamoxifen,diffuse large B-cell lymphoma,H_planned,NCT06355401
+19307,35884,DB04974,18905_17601_6117_6268_6428,Rimiducid,diffuse large B-cell lymphoma,H_planned,NCT07164469
+19886,35884,DB04865,18905_17601_6117_6268_6428,Omacetaxine mepesuccinate,diffuse large B-cell lymphoma,H_planned,NCT07159906
+14537,35958,DB00243,19050_4781_44348_44349,Ranolazine,hemoglobinopathy,C_mixed;H_planned,NCT07380919
+14868,35958,DB04572,19050_4781_44348_44349,Thiotepa,hemoglobinopathy,F_cond,NCT06872333
+15111,35961,DB00633,5281_12365_12366,Dexmedetomidine,gallbladder disease,E_periop;H_planned,NCT06838650
+14277,35966,DB01006,8315,Letrozole,prostate cancer,D_zero,NCT06630325
+14359,35966,DB04216,8315,Quercetin,prostate cancer,H_planned,NCT06615752
+15299,35966,DB00440,8315,Trimethoprim,prostate cancer,H_planned,NCT06536374
+15377,35966,DB09330,8315,Osimertinib,prostate cancer,D_zero,NCT06630325
+15226,35970,DB09039,5062,Eliglustat,lymphoma,H_planned,NCT07138547
+19886,35970,DB04865,5062,Omacetaxine mepesuccinate,lymphoma,H_planned,NCT06742463
+14495,35974,DB14879,21108,Cefiderocol,meningitis (disease),H_planned,NCT07431307
+15289,35974,DB00218,21108,Moxifloxacin,meningitis (disease),H_planned,NCT05917340
+15452,35974,DB00615,21108,Rifabutin,meningitis (disease),H_planned,NCT07431307
+20203,35974,DB00438,21108,Ceftazidime,meningitis (disease),H_planned,NCT07431307
+20272,35974,DB09060,21108,Avibactam,meningitis (disease),H_planned,NCT07431307
+21562,35985,DB02513,5076_5593,Thymol,periodontitis,A_trial;G_weak,NCT07119840
+15413,36000,DB00441,21085,Gemcitabine,gastric neoplasm,D_cross,NCT05867121
+16363,36000,DB00890,21085,Dienestrol,gastric neoplasm,G_drug,NCT05980481
+15046,36004,DB11737,5036,Icotinib,gastric adenocarcinoma,H_planned,NCT07053332
+15435,36004,DB00351,5036,Megestrol acetate,gastric adenocarcinoma,H_planned,NCT07391826
+21481,36004,DB11596,5036,Levoleucovorin,gastric adenocarcinoma,A_narrow;F_bg,NCT06793917;NCT06469944
+14423,36035,DB09237,1200_1134_15512_5080_100078,Levamlodipine,hypertension,H_planned,NCT06771245
+16588,36035,DB00331,1200_1134_15512_5080_100078,Metformin,hypertension,C_mixed,NCT06687265;NCT07108075
+14198,36040,DB00575,5300,Clonidine,chronic kidney disease,H_planned,NCT06780865
+14418,36040,DB09204,5300,Arotinolol,chronic kidney disease,H_planned,NCT06780865
+14651,36040,DB00161,5300,Valine,chronic kidney disease,H_planned,NCT07437053
+14877,36040,DB00143,5300,Glutathione,chronic kidney disease,D_multi;H_planned,NCT07572890
+14940,36040,DB00281,5300,Lidocaine,chronic kidney disease,E_periop,NCT06570096
+15088,36040,DB00297,5300,Bupivacaine,chronic kidney disease,E_periop,NCT06570096
+16786,36040,DB09292,5300,Sacubitril,chronic kidney disease,A_trial,NCT06643819
+15439,36044,DB00378,1889,Dydrogesterone,ovarian dysfunction,A_trial,NCT06546397
+14936,36045,DB00199,6031,Erythromycin,chronic rhinosinusitis,H_planned,NCT07063082
+14604,36050,DB00773,5627,Etoposide,head and neck cancer,H_planned,NCT07361133
+17558,36050,DB00230,5627,Pregabalin,head and neck cancer,F_comp,NCT06766916
+14604,36055,DB00773,6329,Etoposide,olfactory neuroblastoma,H_planned,NCT06255210
+15413,36055,DB00441,6329,Gemcitabine,olfactory neuroblastoma,H_planned,NCT06255210
+21672,36078,DB05974,18078,Transcrocetinate,soft tissue sarcoma,H_planned,NCT06476704
+14154,36079,DB00316,1208,Acetaminophen,acute respiratory failure,D_multi;E_periop,NCT06994442
+14959,36079,DB00622,1208,Nicardipine,acute respiratory failure,H_planned,NCT07603037
+15774,36079,DB00465,1208,Ketorolac,acute respiratory failure,D_multi;E_periop,NCT06994442
+14157,36080,DB00327,21113,Hydromorphone,respiratory failure,E_periop,NCT07224620
+14241,36080,DB00813,21113,Fentanyl,respiratory failure,E_periop,NCT07224620;NCT06203405
+15667,36080,DB11823,21113,Esketamine,respiratory failure,E_periop;H_planned,NCT06468436
+17646,36080,DB00565,21113,Cisatracurium,respiratory failure,E_periop,NCT06203405
+14338,36147,DB01394,5578,Colchicine,arthritic joint disease,H_planned,NCT06768294
+15666,36147,DB11817,5578,Baricitinib,arthritic joint disease,H_planned,NCT06768294
+14241,36187,DB00813,5010,Fentanyl,coronary artery disease,E_periop,NCT07248202
+14610,36187,DB01221,5010,Ketamine,coronary artery disease,E_periop,NCT07248202
+14940,36187,DB00281,5010,Lidocaine,coronary artery disease,E_periop,NCT07248202
+15019,36187,DB06605,5010,Apixaban,coronary artery disease,H_planned,NCT06866665
+20274,36232,DB00650,3059,Leucovorin,bile duct cancer,F_bg;H_planned,NCT07437287
+16972,36240,DB01073,4993,Fludarabine,carcinoma,H_planned,NCT06505551
+14060,36242,DB00451,43693_13209_4790_21104,Levothyroxine,fatty liver disease,F_bg,NCT06373523
+16723,36242,DB11994,43693_13209_4790_21104,Diacerein,fatty liver disease,H_planned,NCT07199933
+14320,36267,DB01234,19737,Dexamethasone,thrombotic microangiopathy,H_planned,NCT06771180
+15077,36267,DB00188,19737,Bortezomib,thrombotic microangiopathy,H_planned,NCT06771180
+14013,36286,DB09140,5016,Oxygen,diabetic nephropathy,H_planned,NCT06959485
+19247,36286,DB04847,5016,Roxadustat,diabetic nephropathy,H_planned,NCT05810311
+19250,36344,DB00552,15909,Pentostatin,aplastic anemia,,NCT05757310
+14881,36432,DB00388,5009,Phenylephrine,congestive heart failure,E_periop,NCT06711432
+15201,36432,DB06292,5009,Dapagliflozin,congestive heart failure,H_planned,NCT07392788
+16352,36432,DB00368,5009,Norepinephrine,congestive heart failure,E_periop,NCT06711432
+14207,36512,DB00619,9831,Imatinib,malignant pancreatic neoplasm,D_multi;H_planned,NCT06962254
+14213,36512,DB00675,9831,Tamoxifen,malignant pancreatic neoplasm,D_zero,NCT06630325
+14277,36512,DB01006,9831,Letrozole,malignant pancreatic neoplasm,D_zero,NCT06630325
+14817,36512,DB00990,9831,Exemestane,malignant pancreatic neoplasm,D_zero,NCT06630325
+15377,36512,DB09330,9831,Osimertinib,malignant pancreatic neoplasm,D_zero,NCT06630325
+15687,36512,DB12457,9831,Rimegepant,malignant pancreatic neoplasm,H_planned,NCT07475234
+20288,36512,DB01390,9831,Sodium bicarbonate,malignant pancreatic neoplasm,H_planned,NCT07504471
+15344,36514,DB05015,19496,Belinostat,neuroendocrine neoplasm,H_planned,NCT06406465
+15618,36514,DB09099,19496,Somatostatin,neuroendocrine neoplasm,D_multi;G_drug,NCT06855095
+14792,36525,DB01229,21054,Paclitaxel,bone sarcoma,H_planned,NCT07359053
+14376,36534,DB05812,2158,Abiraterone,fallopian tube cancer,D_cross,NCT06769425
+14277,36540,DB01006,5089,Letrozole,sarcoma,D_zero,NCT06630325
+14599,36540,DB00471,5089,Montelukast,sarcoma,D_multi;H_planned,NCT06887673
+14817,36540,DB00990,5089,Exemestane,sarcoma,D_zero,NCT06630325
+15377,36540,DB09330,5089,Osimertinib,sarcoma,D_zero,NCT06630325
+14275,36541,DB00997,5008,Doxorubicin,colorectal adenocarcinoma,H_planned,NCT06753721
+15597,36541,DB08877,5008,Ruxolitinib,colorectal adenocarcinoma,H_planned;H_withdrawn,NCT07566897
+19965,36541,DB15569,5008,AMG-510,colorectal adenocarcinoma,H_planned,NCT07124884
+14024,36544,DB00635,5359,Prednisone,drug-induced liver injury,H_planned,NCT06251232
+14940,36578,DB00281,2032,Lidocaine,colon carcinoma,E_weak,NCT06923787
+14961,36596,DB00641,2407,Simvastatin,capillary hemangioma,H_planned,NCT06273111
+16667,36604,DB09075,5377,Edoxaban,nephrotic syndrome,H_planned,NCT07116239
+14369,36691,DB04861,7254,Nebivolol,breast cancer,,NCT07233499
+14691,36691,DB00594,7254,Amiloride,breast cancer,A_comorbid,NCT06224673
+15377,36691,DB09330,7254,Osimertinib,breast cancer,D_zero,NCT06630325
+15822,36691,DB01586,7254,Ursodeoxycholic acid,breast cancer,H_planned,NCT06842472
+16593,36691,DB00302,7254,Tranexamic acid,breast cancer,E_periop,NCT07434453
+20199,36691,DB08834,7254,Tauroursodeoxycholic acid,breast cancer,G_drug;H_planned,NCT06842472
+20499,36691,DB09152,7254,Nitrogen,breast cancer,H_planned,NCT05806385
+17977,36712,DB07101,100342,PD-0325901,malignant glioma,H_planned,NCT07521657
+14511,36751,DB01219,21167,Dantrolene,myositis,H_planned,NCT06966843
+14293,36766,DB01067,5184,Glipizide,pancreatic ductal adenocarcinoma,A_comorbid,NCT06168812
+15687,36766,DB12457,5184,Rimegepant,pancreatic ductal adenocarcinoma,H_planned,NCT07475234
+17806,36766,DB03256,5184,(6R)-Folinic acid,pancreatic ductal adenocarcinoma,D_cross;F_bg,NCT07490301;NCT05786924
+20856,36766,DB00556,5184,Perflutren,pancreatic ductal adenocarcinoma,H_planned,NCT07314385
+15670,36809,DB11942,5170,Selinexor,myeloid neoplasm,H_planned,NCT06900088
+14024,36836,DB00635,15925_17031_17030_17034,Prednisone,interstitial lung disease,H_planned,NCT07443436
+14792,36836,DB01229,15925_17031_17030_17034,Paclitaxel,interstitial lung disease,H_planned,NCT07420439
+14802,36836,DB00642,15925_17031_17030_17034,Pemetrexed,interstitial lung disease,F_comp;H_planned,NCT07420439
+14934,36836,DB00091,15925_17031_17030_17034,Cyclosporine,interstitial lung disease,G_weak;H_planned,NCT07406932
+15092,36836,DB00361,15925_17031_17030_17034,Vinorelbine,interstitial lung disease,F_comp;H_planned,NCT07420439
+15269,36836,DB15091,15925_17031_17030_17034,Upadacitinib,interstitial lung disease,H_planned,NCT07406932
+15413,36836,DB00441,15925_17031_17030_17034,Gemcitabine,interstitial lung disease,F_comp;H_planned,NCT07420439
+15666,36836,DB11817,15925_17031_17030_17034,Baricitinib,interstitial lung disease,H_planned,NCT07406932
+14516,36867,DB09256,40679,Tegafur,urothelial carcinoma,D_cross,NCT05867121
+18195,36867,DB09257,40679,Gimeracil,urothelial carcinoma,D_cross,NCT05867121
+20552,36867,DB03209,40679,Oteracil,urothelial carcinoma,D_cross,NCT05867121
+15176,36908,DB01590,24296,Everolimus,vascular neoplasm,H_planned,NCT07477548
+15230,36909,DB09078,18352,Lenvatinib,squamous cell carcinoma of penis,H_planned,NCT07384416
+15315,36925,DB00851,544,Dacarbazine,mucosal melanoma,F_bg,NCT07400302
+15597,36937,DB08877,5005,Ruxolitinib,clear cell renal carcinoma,H_planned;H_withdrawn,NCT07566897
+21779,36944,DB09278,2108,Activated charcoal,thyroid cancer,G_drug,NCT06791005
+14207,36959,DB00619,3060,Imatinib,biliary tract cancer,D_multi;H_planned,NCT06962254
+14961,36959,DB00641,3060,Simvastatin,biliary tract cancer,H_planned,NCT07003815
+16363,36993,DB00890,521,Dienestrol,salivary gland carcinoma,G_drug,NCT06145308
+14516,37053,DB09256,3210,Tegafur,intrahepatic cholangiocarcinoma,A_narrow;H_planned,NCT06662877
+17806,37053,DB03256,3210,(6R)-Folinic acid,intrahepatic cholangiocarcinoma,H_planned,NCT06946849
+15750,37134,DB15233,5157,Avapritinib,lymphoid neoplasm,A_narrow;A_trial,NCT06327685
+20288,37171,DB01390,8171,Sodium bicarbonate,nephrolithiasis,H_planned,NCT07408076
+14975,37197,DB00877,3143,Sirolimus,angiokeratoma,H_planned,NCT07552077
+21763,37339,DB14765,5454,Rivoceranib,lung neuroendocrine neoplasm,H_planned,NCT06764368
+14560,37564,DB00153,1126,Ergocalciferol,gastric ulcer (disease),A_trial;D_multi,NCT07293910
+14320,37565,DB01234,45057,Dexamethasone,delirium,E_periop,NCT05895838
+14881,37565,DB00388,45057,Phenylephrine,delirium,E_periop,NCT06711432
+15667,37565,DB11823,45057,Esketamine,delirium,E_periop;H_planned,NCT06468436
+16352,37565,DB00368,45057,Norepinephrine,delirium,E_periop,NCT06711432
+16192,37573,DB00123,1627,L-Lysine,dementia (disease),A_trial;F_comp,NCT06580145
+16582,37573,DB00149,1627,Leucine,dementia (disease),A_trial,NCT06580145
+21500,37576,DB11697,6311,Pacritinib,myelodysplastic/myeloproliferative Neoplasm,H_planned,NCT06303193
+14635,37617,DB00727,5002,Nitroglycerin,chronic obstructive pulmonary disease,H_planned,NCT06785337
+14024,37622,DB00635,2815,Prednisone,acute myocarditis,H_planned,NCT06522100
+17598,37651,DB05992,56806,Plinabulin,non-small cell squamous lung carcinoma,A_ot;H_planned,NCT07361484
+21680,37653,DB11617,430,Aclarubicin,mature T-cell and NK-cell non-Hodgkin lymphoma,H_planned,NCT07535762
+14371,37655,DB04951,5494,Pirfenidone,triple-negative breast carcinoma,H_planned,NCT07161791
+14376,37655,DB05812,5494,Abiraterone,triple-negative breast carcinoma,D_cross,NCT06769425
+14381,37655,DB06282,5494,Levocetirizine,triple-negative breast carcinoma,H_planned,NCT06632405
+16061,37655,DB00572,5494,Atropine,triple-negative breast carcinoma,H_planned,NCT07367178
+18755,37655,DB01003,5494,Cromoglicic acid,triple-negative breast carcinoma,H_planned,NCT07419880
+20499,37655,DB09152,5494,Nitrogen,triple-negative breast carcinoma,H_planned,NCT05806385
+14146,37659,DB00278,5252,Argatroban,heart failure,H_planned,NCT07499037
+14185,37659,DB00512,5252,Vancomycin,heart failure,,NCT07490054
+14881,37659,DB00388,5252,Phenylephrine,heart failure,E_periop,NCT06711432
+15912,37659,DB00125,5252,Arginine,heart failure,H_planned,NCT07394270
+15092,37694,DB00361,3308,Vinorelbine,pleural mesothelioma,H_planned,NCT06416930;NCT06875076
+15413,37694,DB00441,3308,Gemcitabine,pleural mesothelioma,H_planned,NCT06416930;NCT06875076
+15826,37710,DB06637,21178,Dalfampridine,injury,H_planned,NCT06333171
+14229,37717,DB00755,5258,Tretinoin,autism spectrum disorder,H_planned,NCT07079696
+14244,37717,DB00818,5258,Propofol,autism spectrum disorder,E_periop;F_bg,NCT05951465;NCT05960942
+14877,37717,DB00143,5258,Glutathione,autism spectrum disorder,F_bg,NCT07304440
+14934,37717,DB00091,5258,Cyclosporine,autism spectrum disorder,H_planned,NCT06995274
+15459,37717,DB00708,5258,Sufentanil,autism spectrum disorder,E_periop;F_comp,NCT05960942
+15667,37717,DB11823,5258,Esketamine,autism spectrum disorder,E_periop,NCT05951465;NCT05960942;NCT07324057
+16525,37717,DB09059,5258,Atosiban,autism spectrum disorder,A_trial,NCT07093060
+21417,37717,DB13453,5258,Xenon,autism spectrum disorder,H_planned,NCT07435103
+14238,37749,DB00788,5623,Naproxen,autoimmune thyroid disease,G_drug,NCT07571681
+14287,37749,DB01050,5623,Ibuprofen,autoimmune thyroid disease,G_drug,NCT07571681
+14326,37752,DB01264,5344,Darunavir,hepatitis B virus infection,H_planned,NCT06338826
+14751,37752,DB09322,5344,Zinc sulfate,hepatitis B virus infection,H_planned,NCT07145268
+15352,37752,DB05990,5344,Obeticholic acid,hepatitis B virus infection,H_planned,NCT06691412
+15846,37752,DB08930,5344,Dolutegravir,hepatitis B virus infection,H_planned,NCT06338826
+14751,37765,DB09322,5155,Zinc sulfate,cirrhosis of liver,H_planned,NCT07145268
+15052,37765,DB11951,5155,Lemborexant,cirrhosis of liver,A_comorbid,NCT07480096
+16723,37765,DB11994,5155,Diacerein,cirrhosis of liver,A_narrow;H_planned,NCT07199933
+14406,37769,DB08893,5477,Mirabegron,ventricular tachycardia,H_planned,NCT07566208
+15805,37784,DB00631,5011_5535,Clofarabine,Crohn disease,H_planned,NCT06986382
+19245,37785,DB04854,5101,Febuxostat,ulcerative colitis (disease),H_planned,NCT06525974
+14144,37805,DB00273,5109,Topiramate,HIV infectious disease,H_planned,NCT07384624
+14451,37805,DB11753,5109,Rifamycin,HIV infectious disease,H_planned,NCT07585461
+14320,37845,DB01234,5609,Dexamethasone,herpes zoster,H_planned,NCT07344246
+20866,37856,DB06334,5111_286,Tucidinostat,Epstein-Barr virus infection,H_planned,NCT07133776
+14207,37858,DB00619,21040,Imatinib,pancreatic neoplasm,D_multi;H_planned,NCT06962254
+14213,37858,DB00675,21040,Tamoxifen,pancreatic neoplasm,D_zero,NCT06630325
+14277,37858,DB01006,21040,Letrozole,pancreatic neoplasm,D_zero,NCT06630325
+14817,37858,DB00990,21040,Exemestane,pancreatic neoplasm,D_zero,NCT06630325
+15377,37858,DB09330,21040,Osimertinib,pancreatic neoplasm,D_zero,NCT06630325
+15687,37858,DB12457,21040,Rimegepant,pancreatic neoplasm,H_planned,NCT07475234
+20288,37858,DB01390,21040,Sodium bicarbonate,pancreatic neoplasm,H_planned,NCT07504471
+21902,37886,DB09153,5242,Sodium chloride,empyema,A_trial,NCT06314620
+16593,37938,DB00302,21335,Tranexamic acid,carcinoma of duodenum,A_weak;E_periop;H_planned,NCT07540026
+14275,37994,DB00997,18079,Doxorubicin,thymic epithelial neoplasm,H_planned,NCT07463313
+14792,37994,DB01229,18079,Paclitaxel,thymic epithelial neoplasm,H_planned,NCT07463313
+21763,37994,DB14765,18079,Rivoceranib,thymic epithelial neoplasm,H_planned,NCT06200233
+14678,38035,DB00158,2492,Folic acid,acute kidney failure,H_planned,NCT07013136;NCT07377071
+17152,38035,DB00899,2492,Remifentanil,acute kidney failure,A_trial,NCT07094165
+14690,38044,DB11936,21661,Bempedoic acid,coronary atherosclerosis,H_planned,NCT07474649
+15201,38044,DB06292,21661,Dapagliflozin,coronary atherosclerosis,H_planned,NCT07392151
+15477,38044,DB00973,21661,Ezetimibe,coronary atherosclerosis,H_planned,NCT07474649
+14370,38047,DB04911,565,Oritavancin,infective endocarditis,H_planned,NCT07550595
+14072,38078,DB02709,2508,Resveratrol,gingivitis,A_weak;H_planned,NCT07393802
+14656,38121,DB09061,5391,Cannabidiol,restless legs syndrome,H_planned,NCT07224932
+15847,38242,DB09038,4985_693_24613_1866,Empagliflozin,bipolar disorder,H_planned,NCT07472920
+15367,38290,DB08910,17604,Pomalidomide,marginal zone lymphoma,H_planned,NCT07441954
+14194,38342,DB00563,4670_5282_19561,Methotrexate,lupus erythematosus,F_comp;H_planned,NCT06965244
+15363,38383,DB06769,18010_20122,Bendamustine,idiopathic inflammatory myopathy,F_cond,NCT06308978
+16972,38383,DB01073,18010_20122,Fludarabine,idiopathic inflammatory myopathy,F_cond,NCT06308978
+14194,38386,DB00563,15459,Methotrexate,nasopharyngeal carcinoma,H_planned,NCT06719479
+20866,38386,DB06334,15459,Tucidinostat,nasopharyngeal carcinoma,H_planned,NCT07320963
+14269,38403,DB00959,20249,Methylprednisolone,hereditary optic neuropathy,A_narrow;F_comp;H_planned,NCT07594912
+21685,38550,DB11678,15131,Treosulfan,congenital combined immunodeficiency,H_planned,NCT07316595
+21680,38708,DB11617,607,Aclarubicin,primary cutaneous T-cell non-Hodgkin lymphoma,H_planned,NCT07535710
+15363,38961,DB06769,15492_5435,Bendamustine,anti-neutrophil antibody associated vasculitis,F_cond,NCT06308978
+16972,38961,DB01073,15492_5435,Fludarabine,anti-neutrophil antibody associated vasculitis,F_cond,NCT06308978
+16972,39053,DB01073,42982,Fludarabine,GATA2 deficiency with susceptibility to MDS/AML,F_cond,NCT05907746
+14030,39127,DB00860,17287,Prednisolone,IgG4-related disease,F_bg,NCT05781516
+14975,39127,DB00877,17287,Sirolimus,IgG4-related disease,H_planned,NCT05746689
+14251,39140,DB00864,1705,Tacrolimus,pure red-cell aplasia,F_role,NCT06412497
+15176,39166,DB01590,21121,Everolimus,hemangioendothelioma,H_planned,NCT07477548
+15292,39269,DB00296,5291,Ropivacaine,brain aneurysm,E_periop,NCT06035692
+15289,39493,DB00218,4822,Moxifloxacin,bronchiectasis,H_planned,NCT07274020
+14991,39532,DB01166,5099,Cilostazol,subarachnoid hemorrhage (disease),H_planned,NCT07144956
+19886,39580,DB04865,20743,Omacetaxine mepesuccinate,mixed phenotype acute leukemia,H_planned,NCT07517510
+15474,39647,DB00947,4990,Fulvestrant,breast tumor luminal A or B,F_bg,NCT05949541
+14347,39696,DB01611,6052,Hydroxychloroquine,pulmonary tuberculosis,H_planned,NCT07467252
+20288,39701,DB01390,6862,Sodium bicarbonate,myofascial pain syndrome,H_planned,NCT07572994
+14775,39707,DB02300,4844,Calcipotriol,oral mucosa leukoplakia,F_comp;H_planned,NCT07453472
+17558,39709,DB00230,6687,Pregabalin,burning mouth syndrome,F_bg,NCT06025474
+14407,39739,DB08895,6559,Tofacitinib,hidradenitis suppurativa,H_planned,NCT06707246
+14975,39798,DB00877,5386,Sirolimus,peripheral arterial disease,H_planned,NCT07359807
+14024,39805,DB00635,4471,Prednisone,bacterial arthritis,H_planned,NCT07440238
+14560,39821,DB00153,5348,Ergocalciferol,keloid,H_planned,NCT06729840
+14320,39825,DB01234,5327,Dexamethasone,hip fracture,E_periop,NCT07073209
+15111,39825,DB00633,5327,Dexmedetomidine,hip fracture,E_periop;H_planned,NCT06865469
+21819,39825,DB14521,5327,Silver cation,hip fracture,G_drug,NCT05971173
+20344,39835,DB00560,11385,Tigecycline,intervertebral disc degenerative disorder,G_drug;H_planned,NCT06144970
+15413,39858,DB00441,5023,Gemcitabine,ductal breast carcinoma in situ,A_ot;F_bg,NCT06115499
+21902,83754,DB09153,1209,Sodium chloride,common wart,H_planned,NCT07534865
+16842,83760,DB00413,1442,Pramipexole,dysthymic disorder,A_trial,NCT05825235
+21287,83760,DB11664,1442,Psilocybin,dysthymic disorder,A_trial,NCT06072898
+14349,83779,DB01621,5487,Pipotiazine,schizoaffective disorder,H_planned,NCT07152184
+15165,83779,DB01403,5487,Methotrimeprazine,schizoaffective disorder,H_planned,NCT07152184
+15177,83779,DB01624,5487,Zuclopenthixol,schizoaffective disorder,H_planned,NCT07152184
+17273,83779,DB06288,5487,Amisulpride,schizoaffective disorder,H_planned,NCT07152184
+14721,83790,DB01083,5393,Orlistat,gout,H_planned,NCT07326839
+15876,83790,DB00244,5393,Mesalazine,gout,A_trial;F_comp;H_planned,NCT06525974
+14690,83812,DB11936,5542,Bempedoic acid,acute coronary syndrome,H_planned,NCT07440381
+17742,83812,DB04540,5542,Cholesterol,acute coronary syndrome,F_comp;G_drug,NCT06096909
+14726,83842,DB01065,5351_33926,Melatonin,anorexia nervosa,H_planned,NCT07576764
+15126,83842,DB00843,5351_33926,Donepezil,anorexia nervosa,H_planned,NCT06518941;NCT06687993
+21779,83848,DB09278,328,Activated charcoal,hyperphosphatemia (disease),H_planned,NCT06906874
+14241,83886,DB00813,5649,Fentanyl,appendicitis,E_periop,NCT06386783
+15111,83886,DB00633,5649,Dexmedetomidine,appendicitis,E_periop,NCT06386783
+14726,83903,DB01065,5146,Melatonin,post-traumatic stress disorder,H_planned,NCT07418554
+15209,83903,DB06684,5146,Vilazodone,post-traumatic stress disorder,H_planned,NCT05948579
+16359,83903,DB08839,5146,Serotonin,post-traumatic stress disorder,F_comp;G_drug,NCT06955845;NCT06957210
+14968,83916,DB00745,5139,Modafinil,morbid obesity,E_periop,NCT07128719
+15168,83918,DB01454,5546,Midomafetamine,fibromyalgia,H_planned,NCT06066853
+15306,83918,DB00697,5546,Tizanidine,fibromyalgia,H_planned,NCT07382921
+16359,83918,DB08839,5546,Serotonin,fibromyalgia,G_drug,NCT06457581
+15769,83942,DB00177,13792,Valsartan,intracerebral hemorrhage,,NCT07458880
+14061,83955,DB00586,6763,Diclofenac,frozen shoulder,G_drug,NCT07493226
+14227,83955,DB00749,6763,Etodolac,frozen shoulder,G_drug,NCT07493226
+14242,83955,DB00814,6763,Meloxicam,frozen shoulder,G_drug,NCT07493226
+14560,83961,DB00153,5412,Ergocalciferol,duodenal ulcer (disease),A_trial;D_multi,NCT07293910
+14245,83964,DB00829,2443,Diazepam,bruxism (disease),H_planned,NCT06894472
+14294,83964,DB01068,2443,Clonazepam,bruxism (disease),H_planned,NCT06894472
+15483,83975,DB01085,5555,Pilocarpine,cycloplegia,H_planned,NCT07012512
+16844,83975,DB00692,5555,Phentolamine,cycloplegia,H_planned,NCT07012512
+21933,83976,DB13026,5052,Ornidazole,irritable bowel syndrome,H_planned,NCT06437041
+14464,84019,DB12404,11918,Remimazolam,anxiety,E_periop,NCT06108830
+15088,84019,DB00297,11918,Bupivacaine,anxiety,E_periop,NCT07192198
+15667,84019,DB11823,11918,Esketamine,anxiety,E_periop,NCT06920576;NCT06108830;NCT06451627;NCT06608030
+15242,84030,DB11638,19558_4706,Artenimol,discoid lupus erythematosus,H_planned,NCT07557927
+14318,84071,DB01212,5316,Ceftriaxone,bacterial vaginosis,H_planned,NCT06349122
+15084,84071,DB00257,5316,Clotrimazole,bacterial vaginosis,H_planned,NCT06349122
+14719,84130,DB00445,6244,Epirubicin,HER2 positive breast carcinoma,A_trial;D_multi,NCT05978648
+14244,84131,DB00818,7027,Propofol,non-alcoholic steatohepatitis,E_periop,NCT06423846
+14322,84131,DB01236,7027,Sevoflurane,non-alcoholic steatohepatitis,E_periop,NCT06423846
+21631,84136,DB11446,4668,Oxfendazole,fascioliasis,H_planned,NCT06367361
+14868,84157,DB04572,17596,Thiotepa,diffuse large B-cell lymphoma of the central nervous system,H_planned,NCT06646211
+14336,84167,DB01364,5406,Ephedrine,gestational diabetes,E_periop,NCT06285396
+14726,84167,DB01065,5406,Melatonin,gestational diabetes,H_planned,NCT07369284
+14881,84167,DB00388,5406,Phenylephrine,gestational diabetes,E_periop,NCT06285396
+16352,84167,DB00368,5406,Norepinephrine,gestational diabetes,E_periop,NCT06285396
+14237,84192,DB00787,41052,Acyclovir,postherpetic neuralgia,A_trial,NCT07515885
+14320,84192,DB01234,41052,Dexamethasone,postherpetic neuralgia,H_planned,NCT07344246
+15292,84192,DB00296,41052,Ropivacaine,postherpetic neuralgia,E_weak;H_planned,NCT06798662
+15848,84192,DB00426,41052,Famciclovir,postherpetic neuralgia,H_planned,NCT06798662
+15312,84223,DB00806,6663,Pentoxifylline,asphyxia neonatorum,H_planned,NCT07088328
+14028,84325,DB00741,44917,Hydrocortisone,T-lymphoblastic lymphoma,F_bg;H_planned,NCT07072585
+14030,84325,DB00860,44917,Prednisolone,T-lymphoblastic lymphoma,F_bg;H_planned,NCT07072585
+15201,94687,DB06292,5376_13860,Dapagliflozin,membranous glomerulonephritis,H_planned,NCT07096986
+14207,94709,DB00619,15597,Imatinib,pustulosis palmaris et plantaris,H_planned,NCT07530367
+14407,94709,DB08895,15597,Tofacitinib,pustulosis palmaris et plantaris,H_planned,NCT07530367
+21763,94807,DB14765,20563,Rivoceranib,Dedifferentiated liposarcoma,H_planned,NCT06694324
+14868,94959,DB04572,19472,Thiotepa,extranodal nasal NK/T cell lymphoma,H_planned,NCT07276737
+14792,95056,DB01229,3865,Paclitaxel,acral lentiginous melanoma (disease),H_planned,NCT07347444
+15230,95056,DB09078,3865,Lenvatinib,acral lentiginous melanoma (disease),H_planned,NCT07501104
+14598,95264,DB00470,675,Dronabinol,pain agnosia,A_ot;D_multi,NCT05865470
+15111,95264,DB00633,675,Dexmedetomidine,pain agnosia,A_ot;E_periop,NCT06907277
+15666,95657,DB11817,1707,Baricitinib,cardiac sarcoidosis,H_planned,NCT06868381
+15046,96152,DB11737,3219,Icotinib,gastroesophageal junction adenocarcinoma,H_planned,NCT07053332
+21481,96152,DB11596,3219,Levoleucovorin,gastroesophageal junction adenocarcinoma,F_bg,NCT06793917;NCT06469944
+14604,96564,DB00773,4116,Etoposide,esophageal small cell neuroendocrine carcinoma,H_planned,NCT06478264;NCT07155122
+15182,96598,DB04829,4169,Lysergic acid diethylamide,premenstrual tension,H_planned,NCT07189299
+14013,97088,DB09140,5537,Oxygen,perianal Crohn disease,H_planned,NCT06109961
+14451,97180,DB11753,5866,Rifamycin,mycobacterium avium complex disease,H_planned,NCT07585461
+15289,97180,DB00218,5866,Moxifloxacin,mycobacterium avium complex disease,H_planned,NCT07585461
+14338,97202,DB01394,5928,Colchicine,post-thrombotic syndrome,H_planned,NCT07432529
+15721,97270,DB13791,6142,Penfluridol,cervical small cell carcinoma,H_planned,NCT07206563
+14230,97312,DB00759,6226,Tetracycline,gastric mucosa-associated lymphoid tissue lymphoma,H_planned,NCT07144657
+15462,97312,DB00736,6226,Esomeprazole,gastric mucosa-associated lymphoid tissue lymphoma,H_planned,NCT07144657
+14190,97371,DB00544,6382,Fluorouracil,poorly differentiated thyroid gland carcinoma,H_planned,NCT06713057
+14275,97371,DB00997,6382,Doxorubicin,poorly differentiated thyroid gland carcinoma,H_planned,NCT06713057
+14802,97371,DB00642,6382,Pemetrexed,poorly differentiated thyroid gland carcinoma,H_planned,NCT06713057
+15413,97371,DB00441,6382,Gemcitabine,poorly differentiated thyroid gland carcinoma,H_planned,NCT06713057
+15429,97371,DB00309,6382,Vindesine,poorly differentiated thyroid gland carcinoma,H_planned,NCT06713057
+14024,97499,DB00635,6778,Prednisone,halo nevus,H_planned,NCT07307534
+14320,97531,DB01234,6881,Dexamethasone,orbital cellulitis,H_planned,NCT07345819
+14238,97563,DB00788,6982,Naproxen,subacute thyroiditis,G_drug,NCT07571681
+14287,97563,DB01050,6982,Ibuprofen,subacute thyroiditis,G_drug,NCT07571681
+14235,97579,DB00783,7028,Estradiol,rotator cuff syndrome,H_planned,NCT06318403
+14560,97579,DB00153,7028,Ergocalciferol,rotator cuff syndrome,H_planned,NCT06984068
+15306,97579,DB00697,7028,Tizanidine,rotator cuff syndrome,H_planned,NCT05852093
+15321,97579,DB01002,7028,Levobupivacaine,rotator cuff syndrome,E_periop,NCT05848375
+14678,99831,DB00158,43373,Folic acid,sudden sensorineural hearing loss,H_planned,NCT07113158
+15781,99831,DB00945,43373,Acetylsalicylic acid,sudden sensorineural hearing loss,H_planned,NCT07113158
+14024,100015,DB00635,100233,Prednisone,long COVID-19,H_planned,NCT06597682
+14034,100015,DB01222,100233,Budesonide,long COVID-19,H_planned,NCT06597682
+14108,100015,DB09270,100233,Ubidecarenone,long COVID-19,H_planned,NCT06597682
+14128,100015,DB00126,100233,Ascorbic acid,long COVID-19,H_planned,NCT06597682
+14272,100015,DB00983,100233,Formoterol,long COVID-19,H_planned,NCT06597682
+14297,100015,DB01076,100233,Atorvastatin,long COVID-19,H_planned,NCT06974084
+14599,100015,DB00471,100233,Montelukast,long COVID-19,H_planned,NCT06597682

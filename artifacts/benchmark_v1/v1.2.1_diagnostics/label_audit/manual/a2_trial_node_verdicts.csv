@@ -1,0 +1,194 @@
+nct,node,verdict,code,note
+NCT05971758,ACTH-dependent Cushing syndrome,ok,,Cushing disease is ACTH-dependent Cushing syndrome
+NCT06512441,Crohn disease,narrower,A_narrow,trial condition is IBD in general; label is Crohn
+NCT06512441,ulcerative colitis (disease),narrower,A_narrow,trial condition is IBD in general; label is UC
+NCT05978648,HER2 positive breast carcinoma,wrong,A_trial,trial is HR-negative early breast cancer (trilaciclib); HER2+ not stated in conditions/title/inclusion
+NCT07541755,T-cell adult acute lymphocytic leukemia,ok,,R/R T-ALL (adult not restricted: check age)
+NCT06737705,acute lung injury,wrong,A_trial,trial is intracerebral hemorrhage (baricitinib); acute lung injury not the target
+NCT05774899,adrenal cortex carcinoma,wrong,A_ot,adenoid cystic carcinoma mapped to adrenal cortex carcinoma
+NCT07046650,adrenal cortex carcinoma,check,D_basket,multi-cohort cisplatin+gemcitabine in rare solid tumours; cohort-level check needed
+NCT07046650,bladder urachal carcinoma,check,D_basket,multi-cohort rare solid tumours
+NCT07046650,phaeochromocytoma,check,D_basket,multi-cohort rare solid tumours
+NCT06786689,alopecia universalis,narrower,A_narrow,trial is alopecia areata (AU/AT as subgroup at most)
+NCT07389057,anemia (disease),wrong,A_trial,malaria mass drug administration; anaemia not the treated disease
+NCT06581302,anxiety disorder,wrong,A_trial,trial is psychotic disorders (magnetic seizure therapy); depression text -> anxiety node
+NCT05861648,aortic valve calcification (disease),ok,,calcific aortic valve disease
+NCT06386783,appendicitis,wrong,E_periop,spinal anaesthesia adjuvant trial (surgery for appendicitis)
+NCT07433621,arthritic joint disease,weak,A_trial,trial is XIAP deficiency; arthritis only as manifestation
+NCT07433621,hemophagocytic syndrome,weak,A_trial,trial is XIAP deficiency (HLH is a manifestation)
+NCT07433621,inflammatory bowel disease,weak,A_trial,trial is XIAP deficiency (IBD manifestation)
+NCT07433621,uveitis,weak,A_trial,trial is XIAP deficiency
+NCT06501638,atrial fibrillation (disease),wrong,A_trial,trial is atrial premature beats
+NCT07093060,autism spectrum disorder,wrong,A_trial,healthy volunteers social attention study
+NCT06176911,autoimmune thrombocytopenic,ok,,ITP
+NCT07292259,beta-thalassemia intermedia,wrong,A_trial,trial is transfusion-dependent thalassemia (R10 #80)
+NCT06653777,bile duct cancer,check,D_basket,FGFR-altered solid tumour basket (pemigatinib)
+NCT06653777,brain cancer,check,D_basket,FGFR basket
+NCT06653777,lung cancer,check,D_basket,FGFR basket
+NCT06653777,ovarian cancer,check,D_basket,FGFR basket
+NCT06653777,urinary bladder carcinoma,check,D_basket,FGFR basket
+NCT06653777,uterine cancer,check,D_basket,FGFR basket
+NCT06962254,biliary tract cancer,check,D_basket,KRAS-mutated solid tumour basket
+NCT06962254,malignant pancreatic neoplasm,check,D_basket,KRAS basket
+NCT06962254,pancreatic neoplasm,check,D_basket,KRAS basket
+NCT07119996,bladder transitional cell carcinoma,ok,,bladder urothelial cancer
+NCT06091332,cerebral malformation,ok,,cerebral cavernous malformation
+NCT06263582,cervical intraepithelial neoplasia grade 2/3,ok,,CIN 2/3 listed
+NCT07206563,cervical small cell carcinoma,ok,,small cell cervical carcinoma listed
+NCT07172919,cancer,ok,,KRAS G12C solid tumours (very broad node)
+NCT05807659,cancer,wrong,A_ot,myeloid malignancies -> 'cancer' and drug role is conditioning (check)
+NCT06273111,capillary hemangioma,ok,,infantile hemangioma
+NCT07540026,carcinoma of duodenum,weak,A_trial,trial treats tumour bleeding after endoscopy (TXA haemostasis) not the cancer
+NCT07540026,esophageal cancer,weak,A_trial,tumour bleeding haemostasis
+NCT07540026,gastric cancer,weak,A_trial,tumour bleeding haemostasis
+NCT05857046,cerebral infarction,ok,,acute ischaemic stroke
+NCT06643819,chronic kidney disease,wrong,A_trial,essential hypertension trial (CKD-202A is a product code)
+NCT06570096,chronic kidney disease,wrong,E_periop,brachial plexus block for AV fistula surgery
+NCT05738135,chronic obstructive pulmonary disease,wrong,E_periop,sinus surgery anaesthesia trial
+NCT07199933,cirrhosis of liver,narrower,A_narrow,MASLD fibrosis trial -> cirrhosis label
+NCT05694715,colon carcinoma,check,D_basket,DNA-repair-mutation solid tumour basket
+NCT05694715,malignant colon neoplasm,check,D_basket,DNA-repair basket
+NCT06580145,dementia (disease),wrong,A_trial,midlife depression probe study
+NCT06871709,dental caries,weak,A_trial,pulpotomy material trial (pulp disease)
+NCT07594145,diabetic nephropathy,ok,,T1D platform incl. diabetic CKD (platform: check arm)
+NCT05810311,diabetic nephropathy,ok,,diabetes nephropathy
+NCT07371923,diffuse large B-cell lymphoma of the central nervous system,narrower,A_narrow,trial is DLBCL in general (CNS not stated)
+NCT07165886,"digestive system neuroendocrine tumor, grade 1/2",narrower,A_narrow,GEP-NET (grade not restricted)
+NCT06251232,drug-induced liver injury,ok,,idiosyncratic hepatotoxicity
+NCT06115499,ductal breast carcinoma in situ,wrong,A_ot,PDAC mapped to breast DCIS
+NCT07293910,duodenal ulcer (disease),wrong,A_trial,H. pylori eradication trial
+NCT07293910,gastric ulcer (disease),wrong,A_trial,H. pylori eradication trial
+NCT05957432,dyspepsia,wrong,A_trial,H. pylori eradication trial (R10 #75)
+NCT05825235,dysthymic disorder,wrong,A_trial,anhedonic depression trial
+NCT06072898,dysthymic disorder,wrong,A_trial,depressive disorder / MDD trial
+NCT06314620,empyema,wrong,A_trial,catheter flushing in pleural effusion
+NCT06769425,fallopian tube cancer,check,D_basket,phase 1 multi-tumour combination
+NCT06769425,primary peritoneal carcinoma (disease),check,D_basket,phase 1 multi-tumour combination
+NCT06510010,gastric adenocarcinoma,ok,,locally advanced gastric cancer (adenocarcinoma in criteria likely)
+NCT06793917,gastric adenocarcinoma,narrower,A_narrow,condition gastric cancer
+NCT07053332,gastroesophageal junction adenocarcinoma,ok,,EGJ/gastric adenocarcinoma
+NCT06826079,gastroesophageal junction adenocarcinoma,ok,,gastric junction adenocarcinoma
+NCT06525974,gout,wrong,A_trial,ulcerative colitis trial (febuxostat)
+NCT06784336,graft versus host disease,weak,A_trial,allo-SCT outcome trial (GVHD may be an endpoint)
+NCT07145268,hepatocellular carcinoma,wrong,A_trial,zinc for liver fibrosis in HBV
+NCT06090669,hereditary thrombocytopenia and hematologic cancer predisposition syndrome,ok,,RUNX1 FPD
+NCT06090669,hereditary thrombocytopenia and hematological cancer predisposition syndrome associated with RUNX1,ok,,RUNX1 FPD
+NCT06090669,myelodysplastic syndrome,wrong,A_trial,RUNX1 FPD (pre-leukaemic) not MDS (R10 #30)
+NCT06519994,human papilloma virus infection,ok,,HPV
+NCT06648096,hypopharynx squamous cell carcinoma,narrower,A_narrow,HNSCC in Fanconi anaemia
+NCT06648096,laryngeal squamous cell carcinoma,narrower,A_narrow,HNSCC in Fanconi anaemia
+NCT07019246,hypotensive disorder,wrong,E_periop,TIVA anaesthesia trial
+NCT06772168,inherited lipid metabolism disorder,narrower,A_narrow,dyslipidemia
+NCT06662877,intrahepatic cholangiocarcinoma,narrower,A_narrow,biliary tract cancer
+NCT06706401,laryngeal squamous cell carcinoma,ok,,larynx cancer listed
+NCT06706401,oropharynx squamous cell carcinoma,ok,,oropharynx cancer listed
+NCT06974084,long COVID-19,ok,,long COVID
+NCT06327685,lymphoid neoplasm,wrong,A_trial,systemic mastocytosis with associated haematologic neoplasm
+NCT07309952,metastatic malignant neoplasm in the lymph nodes,ok,,N3-positive NSCLC
+NCT07128719,morbid obesity,wrong,E_periop,pre-operative modafinil for recovery after bariatric surgery
+NCT06905522,multidrug-resistant tuberculosis,ok,,drug-susceptible and drug-resistant pulmonary TB
+NCT06445959,myeloid neoplasm,ok,,IDH1 myeloid
+NCT06892431,nasopharyngeal carcinoma,ok,,
+NCT05786599,neuralgia,ok,,painful CIPN
+NCT07437391,newborn respiratory distress syndrome,ok,,preterm neonates RDS
+NCT07338331,non-alcoholic steatohepatitis,narrower,A_narrow,NAFLD in T2D trial
+NCT07361484,non-small cell squamous lung carcinoma,wrong,A_ot,non-squamous NSCLC mapped to squamous
+NCT06617923,ovarian clear cell cancer,ok,,inclusion names clear cell or endometrioid ovarian cancer (R10 #67)
+NCT06180356,ovarian endometrioid adenocarcinoma,narrower,A_narrow,ovarian cancer / serous (R10 #68)
+NCT06546397,ovarian dysfunction,wrong,A_trial,endometrial repair after induced abortion
+NCT06095141,pancreatic ductal adenocarcinoma,ok,,pancreatic adenocarcinoma
+NCT05714202,papillary carcinoma,weak,A_trial,NMIBC trial mapped to generic 'papillary carcinoma' node
+NCT06330337,paraganglioma,wrong,A_ot,glioma mapped to paraganglioma
+NCT07475663,patellar tendinitis,ok,,runner's knee among conditions
+NCT06358963,periodontitis,ok,,periodontal diseases
+NCT07119840,periodontitis,wrong,A_trial,gingivitis/plaque in orthodontic patients
+NCT07090720,persistent fetal circulation syndrome,ok,,PPHN
+NCT05840471,placental abruption (disease),ok,,abruptio placenta
+NCT06654882,polyarticular arthritis,ok,,polyarticular JIA (node groups pJIA)
+NCT07515885,postherpetic neuralgia,wrong,A_trial,acute herpes zoster pain (acupuncture trial; acyclovir background)
+NCT06126731,prostate adenocarcinoma,ok,,mCRPC
+NCT07210450,pulmonary arterial hypertension,weak,A_trial,pulmonary artery pressure in thalassaemia (not PAH group 1)
+NCT07301320,pulmonary non-tuberculous mycobacterial infection,ok,,M. abscessus lung disease
+NCT07548736,radiation proctitis,ok,,radiation rectal injury
+NCT06468436,respiratory failure,wrong,E_periop,ICU sedation trial
+NCT05848375,rotator cuff syndrome,wrong,E_periop,anaesthesia for rotator cuff repair
+NCT06534762,small cell lung carcinoma,check,G_drug,'Milaberon' mapped to mirabegron? multi-tumour; check
+NCT07432516,stroke disorder,wrong,A_trial,ACS with DES trial
+NCT05807139,substance abuse/dependence,ok,,alcohol use disorder
+NCT07341958,transient ischemic attack (disease),ok,,high-risk TIA
+NCT06319820,urinary bladder cancer,ok,,NMIBC
+NCT05903833,vulvar squamous cell carcinoma,ok,,vulvar cancer
+NCT05681260,T-lymphoblastic lymphoma,ok,,T-LBL
+NCT05057572,acute kidney failure,wrong,A_trial,cirrhosis ascites trial (carvedilol); AKI not the target
+NCT05498714,adenoma,wrong,A_trial,bowel preparation before colonoscopy
+NCT05400889,antisynthetase syndrome,ok,,IIM incl. antisynthetase (check inclusion)
+NCT05334004,anus neoplasm,ok,,HSIL (AIN) upward
+NCT05815056,anxiety,wrong,E_periop,procedural sedation for venous access device
+NCT06125184,atrial fibrillation (disease),wrong,A_trial,septic shock vasopressin trial
+NCT05214391,autoimmune thrombocytopenic,ok,,ITP
+NCT05564377,biliary tract cancer,check,D_basket,genetic-testing-directed basket
+NCT05564377,malignant pancreatic neoplasm,check,D_basket,genetic-testing-directed basket
+NCT05564377,pancreatic neoplasm,check,D_basket,genetic-testing-directed basket
+NCT05617859,bone sarcoma,ok,,bone and soft tissue sarcoma
+NCT05722886,childhood malignant neoplasm,check,D_basket,DETERMINE basket
+NCT05023655,cholangiocarcinoma,check,D_basket,ARID1A solid tumour basket
+NCT05023655,colorectal carcinoma,check,D_basket,ARID1A basket
+NCT05023655,esophageal adenosquamous carcinoma,check,D_basket,ARID1A basket
+NCT05023655,gastric carcinoma,check,D_basket,ARID1A basket
+NCT05023655,hepatocellular carcinoma,check,D_basket,ARID1A basket
+NCT05023655,invasive ductal breast carcinoma,check,D_basket,ARID1A basket
+NCT05023655,non-small cell lung carcinoma (disease),check,D_basket,ARID1A basket
+NCT05023655,ovarian carcinoma,check,D_basket,ARID1A basket
+NCT07585201,common cold,wrong,E_periop,sinus surgery field quality (rhinosinusitis -> common cold too)
+NCT06301880,coronary artery disease,wrong,E_periop,topical vasodilator on internal mammary artery graft during CABG
+NCT05722795,estrogen-receptor positive breast cancer,wrong,A_trial,TNBC trial (convert to ER+); ER+ is not the enrolled disease
+NCT05064618,exocrine pancreatic carcinoma,ok,,pancreatic cancer
+NCT05064618,pancreatic ductal adenocarcinoma,narrower,A_narrow,pancreatic cancer
+NCT05156788,gallbladder cancer,ok,,biliary tract cancer incl. gallbladder (check)
+NCT05326035,gastric adenoma,wrong,A_trial,advanced malignant solid tumours; adenoma (benign) not target
+NCT05144698,gastric cancer,wrong,G_drug,RAPA-201 cell therapy mapped to sirolimus
+NCT05163483,gastroesophageal junction adenocarcinoma,ok,,AEG listed
+NCT05221320,gastroesophageal junction adenocarcinoma,check,D_basket,GI malignancies
+NCT05342818,gastroparesis (disease),ok,,delayed gastric emptying (ICU)
+NCT05139095,gestational trophoblastic neoplasm,ok,,
+NCT05974462,heart failure,wrong,A_trial,acute myocarditis trial
+NCT07036133,hematopoietic and lymphoid cell neoplasm,ok,,haematologic malignancies
+NCT05748561,optic nerve disease,ok,,toxic optic neuropathy
+NCT05131828,hereditary optic neuropathy,wrong,A_trial,multiple sclerosis remyelination trial
+NCT05413811,human papilloma virus infection,ok,,HPV cervical precancer
+NCT06093971,hypertensive disorder,wrong,E_periop,anaesthesia induction in RAS-blocker patients
+NCT05044117,hypopharynx squamous cell carcinoma,narrower,A_narrow,HNSCC
+NCT05044117,laryngeal squamous cell carcinoma,narrower,A_narrow,HNSCC
+NCT06129188,hypotensive disorder,wrong,E_periop,procedural sedation TEE
+NCT05367245,inflammatory bowel disease,wrong,A_trial,Gulf War illness trial
+NCT05931276,kidney failure,ok,,ESKD on dialysis
+NCT05581485,laryngeal disease,wrong,E_periop,anaesthesia for laryngeal surgery
+NCT04997395,long COVID-19,ok,,
+NCT05767684,lung cancer,check,D_basket,refractory solid tumours (DC vaccine)
+NCT05632627,major depressive disorder,wrong,A_trial,TBI cannabinoid trial
+NCT06899594,metamphetamine dependence,ok,,
+NCT05322954,metamphetamine dependence,ok,,
+NCT05267106,mixed neuronal-glial tumor,narrower,A_narrow,glioblastoma/diffuse glioma trial
+NCT05312255,myelodysplastic syndrome,wrong,A_trial,plasma cell myeloma QoL trial
+NCT05062278,myeloid leukemia,ok,,AML
+NCT05511246,myocardial ischemia,wrong,A_trial,ventricular tachycardia ablation (ethanol)
+NCT05069974,neurosyphilis,wrong,A_trial,early syphilis trial (neurosyphilis not enrolled)
+NCT05113004,non-Hodgkin lymphoma,wrong,A_trial,primary Sjogren syndrome trial
+NCT05651880,non-infectious uveitis,ok,,non-anterior non-infectious uveitis fits 'non-infectious uveitis'
+NCT07224334,obesity disorder,wrong,A_trial,physiology study of insulin secretion (dexamethasone as challenge)
+NCT05511909,opiate dependence,ok,,opioid withdrawal
+NCT05317000,oropharynx squamous cell carcinoma,ok,,HPV-associated HNSCC (oropharynx)
+NCT05345002,paraganglioma,wrong,A_ot,glioma mapped to paraganglioma
+NCT05323396,parasitic intestinal disease,ok,,parasitic infection in HIV (check)
+NCT05466201,paroxysmal nocturnal hemoglobinuria,weak,A_weak,post-HSCT BMFD; PNH as a subgroup at most
+NCT05590325,pneumonia,wrong,A_trial,neonatal HIV dolutegravir PK
+NCT05262985,pulmonary large cell neuroendocrine carcinoma,ok,,LCNEC
+NCT05526989,squamous cell carcinoma of penis,ok,,penile carcinoma
+NCT05458609,substance abuse/dependence,ok,,alcohol use disorder
+NCT06591299,transient ischemic attack (disease),ok,,minor stroke or TIA
+NCT05742789,tricuspid valve insufficiency,wrong,E_periop,anaesthetics effect on troponin in cardiac surgery
+NCT05742789,aortic valve insufficiency,wrong,E_periop,anaesthetics effect on troponin in cardiac surgery
+NCT05083689,type 2 diabetes mellitus,wrong,A_comorbid,diabetic macular oedema eye-drop trial (T2D is the background condition)
+NCT05327647,urinary bladder cancer,ok,,NMIBC
+NCT05014828,urinary bladder carcinoma,check,D_basket,select solid tumours
+NCT05154279,uterine corpus leiomyoma,wrong,E_periop,blood loss at myomectomy

@@ -1,0 +1,28 @@
+drug_index,disease_index,drug_id,disease_id,drug_name,disease_name,codes_any,ev_ncts
+14030,29894,DB00860,7699,Prednisolone,Hashimoto thyroiditis,F_comp,NCT07571681
+14032,30486,DB01013,8661,Clobetasol propionate,vitiligo,F_comp,NCT07398807
+15205,32529,DB06589,2142,Pazopanib,undifferentiated pleomorphic sarcoma,F_comp,NCT06263231
+14712,33306,DB09462,5313,Glycerin,necrotizing enterocolitis,F_comp,NCT06048614
+14428,33593,DB09299,11122,Tenofovir alafenamide,obesity disorder,F_comp,NCT07075146
+15289,33593,DB00218,11122,Moxifloxacin,obesity disorder,F_comp,NCT06200467
+14188,35874,DB00537,44881,Ciprofloxacin,hematopoietic and lymphoid cell neoplasm,F_comp;H_planned,NCT07483736
+14262,35997,DB00936,262,Salicylic acid,otomycosis,F_comp,NCT07535424
+14802,36836,DB00642,15925_17031_17030_17034,Pemetrexed,interstitial lung disease,F_comp;H_planned,NCT07420439
+15092,36836,DB00361,15925_17031_17030_17034,Vinorelbine,interstitial lung disease,F_comp;H_planned,NCT07420439
+15413,36836,DB00441,15925_17031_17030_17034,Gemcitabine,interstitial lung disease,F_comp;H_planned,NCT07420439
+15002,36928,DB01268,386,Sunitinib,"digestive system neuroendocrine tumor, grade 1/2",A_narrow;F_comp,NCT05773274
+14030,37749,DB00860,5623,Prednisolone,autoimmune thyroid disease,F_comp,NCT07571681
+14584,37932,DB00130,21392,L-Glutamine,polyp of large intestine,F_comp,NCT07442084
+20454,38022,DB00410,5230,Mupirocin,cellulitis (disease),A_narrow;F_comp,NCT06046937
+14194,38342,DB00563,4670_5282_19561,Methotrexate,lupus erythematosus,F_comp;H_planned,NCT06965244
+14269,38403,DB00959,20249,Methylprednisolone,hereditary optic neuropathy,A_narrow;F_comp;H_planned,NCT07594912
+16192,38957,DB00123,2009_12050_12100,L-Lysine,major depressive disorder,F_comp,NCT06580145
+15466,39365,DB00819,21146,Acetazolamide,headache disorder,F_comp,NCT06919744
+14775,39707,DB02300,4844,Calcipotriol,oral mucosa leukoplakia,F_comp;H_planned,NCT07453472
+14177,39709,DB00476,6687,Duloxetine,burning mouth syndrome,F_comp,NCT06025474
+14299,39709,DB01104,6687,Sertraline,burning mouth syndrome,F_comp,NCT06025474
+15082,39709,DB00215,6687,Citalopram,burning mouth syndrome,F_comp,NCT06025474
+15116,39709,DB00715,6687,Paroxetine,burning mouth syndrome,F_comp,NCT06025474
+15148,39709,DB01175,6687,Escitalopram,burning mouth syndrome,F_comp,NCT06025474
+15173,83903,DB01576,5146,Dextroamphetamine,post-traumatic stress disorder,F_comp,NCT05790239
+14286,84022,DB01045,41806_5861,Rifampicin,multidrug-resistant tuberculosis,F_comp,NCT06905522

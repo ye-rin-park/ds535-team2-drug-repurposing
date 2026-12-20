@@ -1,0 +1,20 @@
+node,member_name,verdict,note
+anxiety disorder,depressive disorder,wrong,PrimeKG node groups depression with anxiety; depression trial counted as anxiety
+anxiety disorder,sleep disorder,wrong,sleep disorder trial counted as anxiety
+anxiety disorder,mood disorder,wrong,mood disorder grouped into anxiety node
+anxiety disorder,eating disorder,wrong,eating disorder grouped into anxiety node
+anxiety disorder,adjustment disorder,weak,adjustment disorder grouped into anxiety node
+acute lymphoblastic/lymphocytic leukemia,B-cell chronic lymphocytic leukemia,wrong,CLL/SLL (chronic) grouped with ALL (acute)
+hypertension,portal hypertension,wrong,portal hypertension is not systemic hypertension
+hemoglobinopathy,acute myocardial infarction,wrong,AMI grouped into hemoglobinopathy node
+hepatocellular carcinoma,hepatocellular adenoma,wrong,benign adenoma grouped with HCC
+esophageal adenosquamous carcinoma,esophageal adenocarcinoma,wrong,adenocarcinoma trial counted as adenosquamous node
+esophageal adenosquamous carcinoma,esophageal adenoid cystic carcinoma,wrong,different histology grouped
+alopecia universalis,alopecia totalis,weak,sibling form (totalis vs universalis)
+fatty liver disease,alcoholic liver disease,weak,alcoholic liver disease grouped with fatty liver
+Langerhans cell histiocytosis,non-Langerhans cell histiocytosis,wrong,non-LCH grouped with LCH
+epidermolysis bullosa simplex,acquired epidermolysis bullosa,wrong,acquired EBA grouped with inherited EBS
+autoimmune encephalitis,experimental autoimmune encephalomyelitis,wrong,animal model term grouped
+hypogonadotropic hypogonadism,hypergonadotropic hypogonadism-cataract syndrome,wrong,opposite mechanism grouped
+thyroid gland carcinoma,parathyroid gland carcinoma,wrong,parathyroid cancer grouped with thyroid cancer
+Parkinson disease,secondary Parkinson disease,weak,secondary parkinsonism grouped with PD

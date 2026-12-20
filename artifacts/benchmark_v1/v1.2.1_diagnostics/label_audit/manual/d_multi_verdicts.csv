@@ -1,0 +1,133 @@
+nct,drug,node,verdict,code,note
+NCT05694715,*,*,weak,D_multi,DNA-repair-mutation solid tumour basket; node tumour type not named in record
+NCT05742438,*,*,weak,E_weak,anaesthetic effect on metastasis biomarkers after colorectal surgery
+NCT05774899,Abemaciclib,adenoid cystic carcinoma,ok,,ACC cohorts
+NCT05786924,(6R)-Folinic acid,pancreatic ductal adenocarcinoma,wrong,D_cross,folinic acid only in CRC FOLFOX/FOLFIRI arms; PDAC/GI arms get S241656 monotherapy
+NCT05796973,Atorvastatin,kidney cancer,ok,,atorvastatin arm enrols each of 4 cancers
+NCT05824975,Eribulin,melanoma,weak,D_multi,eribulin combination cohort tumour type not stated (melanoma likely other cohorts)
+NCT05826912,*,*,ok,,TBI platform; all arms are TBI
+NCT05867121,Gimeracil,urothelial carcinoma,wrong,D_cross,S-1 only in gastric cancer cohort; UC substudy gets RO7496353+atezolizumab
+NCT05867121,Oteracil,urothelial carcinoma,wrong,D_cross,S-1 only in gastric cancer cohort
+NCT05867121,Tegafur,urothelial carcinoma,wrong,D_cross,S-1 only in gastric cancer cohort
+NCT05867121,Gemcitabine,gastric neoplasm,wrong,D_cross,gemcitabine only in PDAC cohort
+NCT05900284,*,*,ok,,single disease
+NCT05946551,*,dysautonomia,weak,A_weak,long COVID trial (TLC); dysautonomia not the stated target
+NCT05948579,*,*,ok,,single disease platform appendix
+NCT06091332,Sirolimus,cerebral malformation,ok,,
+NCT06091332,Sirolimus,intracerebral hemorrhage,weak,A_weak,haemorrhagic cavernous malformation; ICH as manifestation
+NCT06168812,Glipizide,pancreatic ductal adenocarcinoma,wrong,A_comorbid,glipizide treats hyperglycaemia in pancreatic cancer patients (not the cancer)
+NCT06224673,Amiloride,breast cancer,wrong,A_comorbid,amiloride eye drops to prevent ARX788 ocular toxicity (supportive)
+NCT06229340,*,*,ok,,leflunomide arm across RAS-mutant cancers incl. CRC
+NCT06255210,*,*,ok,,single disease
+NCT06256432,*,*,ok,,single disease
+NCT06305780,*,*,weak,A_weak,RECOVER-AUTONOMIC long COVID POTS; node neurocirculatory asthenia
+NCT06305806,*,*,weak,A_weak,RECOVER-AUTONOMIC long COVID POTS; node neurocirculatory asthenia
+NCT06308978,Fludarabine,*,wrong,F_cond,lymphodepletion before CAR-T (FT819); R6 says excluded regardless of disease
+NCT06308978,Bendamustine,*,wrong,F_cond,lymphodepletion before CAR-T (FT819)
+NCT06324357,*,*,weak,D_multi,folinic acid only in mFOLFOX6 dose-escalation cohort; tumour type of that cohort not stated
+NCT06333951,*,*,ok,,MTAP-deleted NSCLC (thoracic node upward)
+NCT06366724,Pyridostigmine,myalgic encephalomeyelitis/chronic fatigue syndrome,ok,,
+NCT06366724,*,neurocirculatory asthenia,weak,A_weak,ME/CFS and long COVID; node neurocirculatory asthenia
+NCT06390319,*,*,ok,,
+NCT06404086,Solriamfetol,insomnia (disease),wrong,D_cross,solriamfetol in hypersomnia arm only
+NCT06404086,Melatonin,hypersomnia (disease),wrong,D_cross,melatonin in CPSD arm only (R10 #40)
+NCT06404086,*,*,ok,,
+NCT06404099,Solriamfetol,insomnia (disease),wrong,D_cross,hypersomnia appendix
+NCT06404099,*,*,ok,,
+NCT06404112,Melatonin,hypersomnia (disease),wrong,D_cross,CPSD appendix (sleep disturbance) not hypersomnia
+NCT06429059,*,*,ok,,ALS
+NCT06446531,*,*,ok,,pioglitazone (Actos) arm; record arm label inconsistent
+NCT06469944,Levoleucovorin,*,wrong,F_bg,chemotherapy backbone in every arm (background)
+NCT06488300,*,*,ok,,
+NCT06498648,*,*,ok,,
+NCT06520384,*,*,ok,,ethanol neurolysis for knee OA pain
+NCT06551844,*,*,ok,,
+NCT06570473,*,*,ok,,
+NCT06588699,*,*,weak,A_narrow,NASH trial -> cirrhosis node
+NCT06597682,*,*,ok,,PASC symptom clusters (planned)
+NCT06636981,*,*,ok,,
+NCT06653777,*,*,weak,D_multi,FGFR-altered solid tumour basket; tumour types not listed
+NCT06684327,*,scrotum Paget disease,weak,A_narrow,extramammary Paget disease cohort; scrotal subtype narrower
+NCT06684327,*,*,ok,,
+NCT06706401,*,*,ok,,
+NCT06719479,*,*,ok,,
+NCT06763055,*,*,ok,,factorial ICH trial
+NCT06769425,Abiraterone,*,wrong,D_cross,abiraterone (NHA) only in prostate cancer cohort 1
+NCT06769425,Rivoceranib,primary peritoneal carcinoma (disease),weak,D_multi,apatinib cohort is breast/recurrent ovarian; PPC only named in cohort 7
+NCT06780111,Levoleucovorin,*,wrong,F_bg,chemotherapy backbone in comparator and experimental arms
+NCT06807619,*,*,ok,,
+NCT06850597,*,*,ok,,
+NCT06855810,*,*,ok,,
+NCT06872333,Thiotepa,hemoglobinopathy,wrong,F_cond,conditioning before allo-HSCT in non-malignant disease (R6)
+NCT06882564,*,*,ok,,
+NCT06887673,*,*,weak,D_multi,2-week pre-surgical biomarker window study in 5 cancers
+NCT06962254,*,*,weak,D_multi,KRAS-mutated solid tumour basket
+NCT07024784,*,*,ok,,
+NCT07032727,*,*,ok,,
+NCT07046650,Gemcitabine,phaeochromocytoma,weak,D_multi,cohorts listed: EMPD / adrenocortical / urachal; pheochromocytoma not named
+NCT07046650,Gemcitabine,adrenal cortex carcinoma,ok,,cohort 3 adrenocortical carcinoma
+NCT07046650,Gemcitabine,bladder urachal carcinoma,ok,,cohort 4 urachal cancer
+NCT07094165,*,*,wrong,A_trial,study in rats (not a human trial)
+NCT07155226,Posaconazole,*,wrong,F_role,posaconazole given as CYP3A inhibitor for drug-interaction module
+NCT07174167,*,*,ok,,
+NCT07207057,*,*,ok,,
+NCT07232069,*,*,ok,,
+NCT07293910,Ergocalciferol,Helicobacter pylori infectious disease,ok,,vitamin D adjunct to triple therapy
+NCT07321912,Methotrexate,Ewing sarcoma,wrong,D_cross,methotrexate only in osteosarcoma (MAP) cohorts
+NCT07321912,*,*,ok,,
+NCT07328009,*,*,ok,,TUDCA arm in HCC platform
+NCT07355855,*,*,ok,,
+NCT07393802,*,*,weak,A_weak,plaque regrowth model (periodontal health)
+NCT07431307,*,*,ok,,BV100 = IV rifabutin; meningitis among conditions
+NCT07447076,*,*,ok,,
+NCT07480096,Lemborexant,cirrhosis of liver,wrong,A_comorbid,lemborexant for sleep problems in cirrhosis (not cirrhosis)
+NCT07493226,*,*,ok,,(drug class issue handled by G_drug)
+NCT07543458,*,*,ok,,
+NCT07566897,*,*,wrong,H_withdrawn,trial WITHDRAWN on CT.gov 2026-12-04
+NCT07571681,*,*,ok,,
+NCT07594145,*,*,ok,,
+NCT05014828,*,*,ok,,UC cohort
+NCT05017571,*,*,ok,,
+NCT05019716,*,*,ok,,NUT carcinoma cohorts
+NCT05023655,*,*,weak,D_multi,ARID1A solid tumour basket; tumour types not listed
+NCT05025605,*,*,ok,,agitation in bipolar disorder
+NCT05041647,*,*,weak,A_weak,CBD/THC (cannabis extract) for insomnia in MDD
+NCT05062889,*,*,ok,,colon cancer arms
+NCT05081219,*,*,ok,,
+NCT05099666,*,*,ok,,
+NCT05189106,*,*,ok,,single arm baricitinib AD and ALS
+NCT05221320,*,*,weak,D_multi,GI baskets by primary site (site-level enrolment not confirmed)
+NCT05231980,*,*,ok,,
+NCT05288062,Pomalidomide,smoldering plasma cell myeloma,wrong,D_cross,pomalidomide only in RRMM cohorts C/D
+NCT05292664,Azacitidine,lymphoblastic lymphoma,wrong,D_cross,azacitidine only in MDS/AML cohorts
+NCT05292664,Dexrazoxane,lymphoblastic lymphoma,wrong,F_role,dexrazoxane as cardioprotection with doxorubicin
+NCT05316935,*,*,ok,,
+NCT05354258,*,schistosomiasis,wrong,F_bg,antimalarial SMC drugs in every arm; deworming drugs tested
+NCT05375903,*,*,ok,,UGN-201 (imiquimod) arm
+NCT05381038,*,*,weak,D_multi,personalised combination platform (gastric enrolment not confirmed)
+NCT05457556,Melphalan,mixed phenotype acute leukemia,ok,,malignant conditioning counted (K9)
+NCT05457556,Mycophenolate mofetil,*,wrong,F_role,GvHD prophylaxis
+NCT05457556,Methotrexate,*,wrong,F_role,GvHD prophylaxis
+NCT05489211,*,*,weak,D_multi,TROPION-PanTumor03 substudies; tumour type per substudy not stated in record
+NCT05511909,*,*,ok,,
+NCT05513560,*,*,ok,,
+NCT05559008,*,*,ok,,PTCL molecular subtypes
+NCT05563220,*,*,ok,,elacestrant in all arms is the tested drug
+NCT05564377,*,*,weak,D_multi,ComboMATCH basket
+NCT05582499,*,*,weak,D_multi,breast cancer platform; lemborexant arm not in listed arms
+NCT05603104,Esketamine,schizophrenia,wrong,D_cross,esketamine only in MDD arms
+NCT05605366,*,*,ok,,
+NCT05658510,*,*,ok,,
+NCT05665530,Zanubrutinib,myeloid neoplasm,wrong,D_cross,zanubrutinib only in lymphoid malignancy arm
+NCT05722886,*,*,weak,D_multi,DETERMINE molecular basket (paediatric node)
+NCT05767684,*,*,weak,D_multi,refractory solid tumours DC vaccine
+NCT05768932,Paclitaxel,myeloid leukemia,wrong,D_cross,paclitaxel only in TNBC/gastric cohorts
+NCT05789732,*,*,ok,,
+NCT05965726,Ritonavir,*,wrong,F_role,ritonavir as pharmacokinetic booster (also in placebo arm)
+NCT05993455,*,*,weak,D_multi,KRAS G12C basket
+NCT06106880,*,*,ok,,
+NCT06222268,Cannabidiol,major depressive disorder,wrong,A_trial,PTSD trial (smoked cannabis with CBD)
+NCT06909305,*,*,ok,,
+NCT07131059,*,*,ok,,
+NCT07207304,*,*,weak,E_weak,anaesthetic technique and HCC course
+NCT07280377,*,*,ok,,cohort-level drugs match (CRC 3L; PDAC)

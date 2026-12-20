@@ -1,0 +1,76 @@
+nct,drug,verdict,code,note
+NCT05781711,Metformin,ok,,arm types swapped in record: metformin is the tested add-on (title)
+NCT06776445,Gabapentin,ok,,gabapentin dose regimens are the tested intervention (title)
+NCT06143891,Prednisolone,wrong,F_bg,corticosteroid backbone in both arms; belumosudil tested
+NCT05947669,Prednisolone,wrong,F_bg,steroid backbone in both arms; infliximab tested
+NCT06025474,Pregabalin,wrong,F_bg,pregabalin augmentation in every arm
+NCT06041477,Levoleucovorin,wrong,F_bg,HAIC FOLFOX backbone in both arms (timing compared)
+NCT05957432,Vonoprazan,wrong,F_bg,vonoprazan triple therapy backbone; black seed oil tested
+NCT06793917,Levoleucovorin,wrong,F_bg,FOLFOX backbone in both arms
+NCT06469944,Levoleucovorin,wrong,F_bg,chemotherapy backbone
+NCT07475663,Piroxicam,weak,F_bg,piroxicam in both arms (counterirritant combination compared)
+NCT06115499,Gemcitabine,wrong,F_bg,gemcitabine backbone in both arms; cisplatin tested
+NCT07072585,Hydrocortisone,wrong,F_bg,chemotherapy backbone; daratumumab tested
+NCT07072585,Prednisolone,wrong,F_bg,chemotherapy backbone; daratumumab tested
+NCT07165886,Sirolimus,ok,,sirolimus (albumin-bound) is tested
+NCT07437287,Leucovorin,wrong,F_bg,mFOLFOX backbone; mitazalimab tested
+NCT07490301,(6R)-Folinic acid,wrong,F_bg,FOLFOX backbone; telisotuzumab adizutecan tested
+NCT05907746,Fludarabine,wrong,F_cond,conditioning for HSCT in GATA2 deficiency (non-malignant)
+NCT05735717,Levetiracetam,wrong,F_role,seizure prophylaxis during busulfan conditioning
+NCT05949541,Fulvestrant,wrong,F_bg,endocrine therapy backbone; everolimus tested
+NCT06126276,Neratinib,ok,,neratinib single-agent arm
+NCT06206512,Torasemide,ok,,torsemide formulations compared
+NCT06228066,Lurbinectedin,ok,,lurbinectedin single-agent arm
+NCT06412497,Tacrolimus,wrong,F_role,GvHD prophylaxis in transplant for PRCA (R10 #65)
+NCT07209163,Tazemetostat,ok,,
+NCT06971913,Ganciclovir,wrong,A_comorbid,ganciclovir for CMV viraemia in SLE patients
+NCT07172919,AMG-510,ok,,
+NCT06753747,Palbociclib,ok,,
+NCT07209449,Elacestrant,ok,,
+NCT07216001,Levocarnitine,weak,F_bg,L-carnitine part of supplement in every arm
+NCT07263438,Trimipramine,ok,,
+NCT07282262,Ivosidenib,ok,,
+NCT07400302,Dacarbazine,wrong,F_bg,chemotherapy backbone; sintilimab tested
+NCT07493538,Treosulfan,weak,F_cond,conditioning regimen; node generic 'hematologic disease'
+NCT06024174,MRTX849,ok,,
+NCT06465199,Eflornithine,ok,,
+NCT07252050,Ruxolitinib,wrong,F_role,ruxolitinib as transplant adjunct in haplo-HCT for sickle cell disease
+NCT07287917,Eflornithine,ok,,
+NCT07304440,Glutathione,wrong,F_bg,glutathione in both arms; cord blood product tested
+NCT07346157,Liothyronine,ok,,
+NCT05985954,Ulixertinib,ok,,
+NCT06373523,Levothyroxine,wrong,F_bg,levothyroxine replacement in both arms; dapagliflozin tested
+NCT07197749,Ascorbic acid,ok,,
+NCT05781516,Prednisolone,wrong,F_bg,glucocorticoid backbone; baricitinib tested
+NCT07065942,Lactulose,wrong,F_bg,lactulose in both arms; probiotic tested
+NCT05110001,Natamycin,wrong,F_bg,standard antimicrobials in both arms; rose bengal PDT tested
+NCT05110001,Moxifloxacin,wrong,F_bg,standard antimicrobials in both arms; rose bengal PDT tested
+NCT05326464,Tofacitinib,ok,,tofacitinib tested with TMZ or lomustine
+NCT05457556,Tacrolimus,wrong,F_role,GvHD prophylaxis
+NCT05457556,Thiotepa,ok,,malignant conditioning counted (K9)
+NCT05761171,Methotrexate,wrong,F_bg,chemotherapy backbone; revumenib tested
+NCT05458609,Naltrexone,wrong,F_bg,naltrexone in both arms; lemborexant tested
+NCT05383742,Isoniazid,ok,,high-dose isoniazid is part of the tested intensified regimen
+NCT05383742,Pyrazinamide,wrong,F_bg,pyrazinamide in both arms
+NCT06989957,Psilocybin,weak,F_bg,psilocybin and MDMA in both arms (order/sequence compared)
+NCT06483737,Lactulose,wrong,F_bg,standard hepatic encephalopathy therapy in both arms; albumin tested
+NCT05961202,Prednisolone,wrong,F_bg,prednisolone in both arms; hydroxychloroquine tested
+NCT04976634,Lenvatinib,wrong,F_bg,pembrolizumab+lenvatinib in both arms; belzutifan tested
+NCT05027945,Mycophenolate mofetil,wrong,F_role,GvHD prophylaxis in HSCT for VEXAS
+NCT06778330,Dapagliflozin,wrong,F_bg,dapagliflozin in both arms; sildenafil tested
+NCT05398809,Ruxolitinib,ok,,single-arm ruxolitinib
+NCT05451043,Propranolol,ok,,propranolol part of the investigational regimen in every cohort
+NCT05481645,Paclitaxel,wrong,F_bg,chemotherapy backbone; TQB2450 tested
+NCT05576662,Ritonavir,wrong,F_role,ritonavir as pharmacokinetic booster (also in placebo arm)
+NCT05668091,Ritonavir,wrong,F_role,ritonavir as pharmacokinetic booster (also in placebo arm)
+NCT05577754,Alpelisib,ok,,alpelisib tested (placebo-controlled period)
+NCT05638880,Levocetirizine,ok,,arm types swapped; levocetirizine is the tested add-on
+NCT06221683,Avapritinib,ok,,
+NCT05192889,Navitoclax,ok,,
+NCT05001243,Bromfenac,weak,F_comp,bromfenac within compared compound eye drop; role unclear
+NCT05106296,Ibrutinib,ok,,
+NCT05166577,Nanatinostat,ok,,
+NCT05443425,Leflunomide,ok,,
+NCT05521984,Dapagliflozin,ok,,
+NCT05627232,Tazemetostat,ok,,
+NCT05165082,Nitrogen,wrong,G_drug,liquid-nitrogen cryotherapy mapped to nitrogen; also in both arms

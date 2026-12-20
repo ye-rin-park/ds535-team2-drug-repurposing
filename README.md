@@ -124,6 +124,27 @@ Each training run also prints the selected checkpoint. These match the stored ru
 `runs/lightgcn_N0_seed{0,1,2}_v121/config.yaml`: epoch 100 at validation macro NDCG@20
 0.0925, 0.0896 and 0.0878.
 
+### 2.3 Label sensitivity and cold-start lists — Tables 11 and 12 (no training, under a minute)
+
+Both tables are computed from the stored top-50 lists in
+`artifacts/benchmark_v1/v1.2.1_diagnostics/topk_test/`.
+
+```bash
+python artifacts/benchmark_v1/v1.2.1_diagnostics/label_audit/table11_label_sensitivity.py
+python artifacts/benchmark_v1/v1.2.1_diagnostics/cold_top20/table12_cold_top20_variation.py
+```
+
+| Quantity | Reproduced | Final report |
+| --- | --- | --- |
+| LightGCN − Popularity, 262 pairs removed, all | +0.0306 [+0.009, +0.053] | same (Table 11) |
+| LightGCN − Popularity, 606 pairs removed, all | +0.0287 [+0.005, +0.053] | same (Table 11) |
+| LightGCN − Popularity, 606 pairs removed, cold | −0.1950 [−0.298, −0.098] | same (Table 11) |
+| Pairwise overlap of cold top-20 lists, Popularity / LightGCN | 0.97 / 0.06 | same (Table 12) |
+| Distinct drugs in cold top-20 lists, R-GCN + KG contrast | 30–59 | same (Table 12) |
+
+The audited pair lists and the review tables behind them are in
+`artifacts/benchmark_v1/v1.2.1_diagnostics/label_audit/`.
+
 ---
 
 ## 3. Training the other models
@@ -209,8 +230,10 @@ documents the labelling rules that distinguish v1.2.1 from v1.2.
   on the `seokhwan/r5-rgcn-n0n3` branch and is not yet merged into `main`.
 - **Stored model scores.** `runs/*/config.yaml` records every run, but the score exports are
   about 10 MB per run and are not committed; rerun `models/export_scores.py` to regenerate them.
-- **Label audit source records.** The manual review spreadsheets behind Appendix E stay with
-  the team; `artifacts/benchmark_v1/v1.2.1_diagnostics/` holds the resulting tables.
+- **Label audit pipeline (Appendix E).** The pair lists, review tables and the rescoring are in
+  `artifacts/benchmark_v1/v1.2.1_diagnostics/label_audit/` (section 2.3). The scripts that built
+  the lists (`audit_pipeline/`) need ClinicalTrials.gov, Open Targets and Drugs@FDA pulls that are
+  not committed.
 
 ---
 

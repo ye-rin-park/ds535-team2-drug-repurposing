@@ -1,0 +1,14 @@
+model,seed,pairwise_overlap,distinct_drugs,overlap_with_popularity,cold_recall20
+Popularity,0,0.9728,25,1.0,0.3116
+R-GCN + KG contrast,0,0.813,59,0.6529,0.3104
+R-GCN + KG contrast,1,0.6796,56,0.4779,0.302
+R-GCN + KG contrast,2,0.9182,30,0.6786,0.3114
+TxGNN-lite,0,0.9372,24,0.6321,0.276
+TxGNN-lite,1,0.7409,73,0.5721,0.3092
+TxGNN-lite,2,0.8915,35,0.67,0.3019
+DRDM-lite,0,0.3147,180,0.3293,0.2544
+DRDM-lite,1,0.4166,113,0.3357,0.2391
+DRDM-lite,2,0.3166,121,0.3,0.2524
+LightGCN,0,0.0607,508,0.1193,0.0869
+LightGCN,1,0.057,539,0.1171,0.0512
+LightGCN,2,0.0555,521,0.0943,0.0702
