@@ -1,0 +1,82 @@
+{
+  "base_v12_manifest": {
+    "status": "pass",
+    "mismatch": []
+  },
+  "one_split_per_pair": {
+    "status": "pass",
+    "duplicated": 0
+  },
+  "train_known_at_t_train": {
+    "status": "pass",
+    "by_reason": {
+      "known_trial_pre_cutoff": 11648,
+      "known_ot2106": 10907,
+      "known_primekg_2021": 2629,
+      "known_pmda_year": 41,
+      "manual_R0_fda_label_pre_cutoff": 12,
+      "manual_JH_sample_verdict_1112": 5,
+      "manual_R9_subtype_in_eligibility_pre_cutoff": 5,
+      "manual_K9_R6_malignant_exception": 4,
+      "manual_C_trial_pre_cutoff_not_linked": 4,
+      "manual_R3_published_trial_pre_cutoff": 3,
+      "manual_B3_pediatric_trial_pre_cutoff": 3,
+      "manual_C_guideline_pre_cutoff": 2,
+      "manual_R9_subtype_enrolled_pre_cutoff": 2,
+      "manual_C_label_guideline_pre_cutoff_K2": 2,
+      "manual_K5_R4_loss_real_pair": 2,
+      "manual_K3_defined_combination_component": 1,
+      "manual_C_label_pre_cutoff_K2": 1,
+      "manual_K2_child_node_evidence": 1
+    }
+  },
+  "val_test_not_public_before_cutoff": {
+    "status": "pass",
+    "val_test_with_public_trial_le_t_train": 0
+  },
+  "val_test_first_evidence_in_window": {
+    "status": "pass",
+    "date": "min(CT.gov registration, actual start)"
+  },
+  "unknown_not_used_as_label": {
+    "status": "pass",
+    "unknown_pairs": 4053,
+    "by_kind": {
+      "hold": 2833,
+      "exclude": 1220
+    }
+  },
+  "features_train_only": {
+    "status": "pass"
+  },
+  "graph_unchanged_from_v12": {
+    "status": "pass",
+    "files": [
+      "nodes",
+      "graph_train",
+      "graph_masked_edges",
+      "drug_targets",
+      "disease_genes",
+      "primekg_treat_pairs",
+      "ot2106_pairs"
+    ]
+  },
+  "ctgov_coverage": {
+    "status": "pass",
+    "trials": 65961,
+    "missing_records": 0,
+    "fetched_min": "2026-11-11T07:25:18+00:00",
+    "fetched_max": "2026-11-11T07:53:57+00:00"
+  },
+  "r4_text_coverage": {
+    "status": "pass",
+    "future_pairs_without_text": 0
+  },
+  "negative_sampling_no_future_positives": {
+    "status": "skipped",
+    "reason": "sampler outside package; loader pool excludes known+unknown+snapshot"
+  },
+  "reproducible_rebuild": {
+    "status": "pass"
+  }
+}

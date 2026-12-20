@@ -1,0 +1,32 @@
+text,decision,note
+folfiri,components_ok,regimen (fluorouracil + leucovorin + irinotecan)
+mfolfox,components_ok,regimen (fluorouracil + leucovorin + oxaliplatin)
+mfolfox6,components_ok,regimen (fluorouracil + leucovorin + oxaliplatin)
+gp,components_ok,regimen (gemcitabine + cisplatin)
+s-1,components_ok,defined combination (tegafur + gimeracil + oteracil)
+s 1,components_ok,defined combination (tegafur + gimeracil + oteracil)
+tegafur-gimeracil-oteracil potassium,components_ok,defined combination (S-1)
+tegafur/gimeracil/oteracil,components_ok,defined combination (S-1)
+tegafur/gimeracil/oteracil (s-1),components_ok,defined combination (S-1)
+"utp, tegafur and uracil combination",components_ok,defined combination (UFT)
+artemether-lumefantrine,components_ok,defined combination
+rifater,components_ok,defined combination (rifampicin + isoniazid + pyrazinamide)
+zegerid,components_ok,defined combination (omeprazole + sodium bicarbonate)
+eutectic mixture of local anesthetics,components_ok,defined combination (EMLA: lidocaine + prilocaine)
+polycap,components_ok,defined fixed-dose combination
+mmf,components_ok,single drug (mycophenolate mofetil)
+benzathine penicillin g,components_ok,single drug
+cannabis,excluded,plant mixture (K3)
+plenvu,excluded,multi-salt bowel preparation (K3)
+moviprep,excluded,multi-salt bowel preparation (K3)
+omega-3 polyunsaturated fatty acids,excluded,mixture / supplement (K3)
+omega-3 poly-unsaturated fatty acids,excluded,mixture / supplement (K3)
+omega 3 polyunsaturated fatty acids,excluded,mixture / supplement (K3)
+cytoflavin,excluded,multi-ingredient metabolic product (K3)
+succinate + methionine + inosine + nicotinamide,excluded,multi-ingredient metabolic product (K3)
+carbon nanoparticle-loaded iron,excluded,unclear product
+carbon nanoparticle iron suspension,excluded,unclear product
+sglt2i,excluded,drug class
+ala,excluded,ambiguous abbreviation
+ala-cpn10,excluded,ambiguous product
+nap,excluded,ambiguous abbreviation

@@ -41,3 +41,13 @@ __pycache__/
 
 # 11/30: small v1.2.1 diagnostic tables shared with the team (head/tail drug labels, R1 stats; < 1 MB total)
 !artifacts/benchmark_v1/v1.2.1_diagnostics/**/*.csv
+
+# 12/20: Benchmark v1.2.1 ships with the repository so that the published results
+# can be reproduced from a clone (22 MB; the 59 MB work/ intermediates are not included).
+!artifacts/benchmark_v1/v1.2.1/
+!artifacts/benchmark_v1/v1.2.1/data/
+!artifacts/benchmark_v1/v1.2.1/scripts/
+!artifacts/benchmark_v1/v1.2.1/**
+# The fixed N0-N3 negative sets are shipped as parquet because the training
+# scripts load them with pandas.read_parquet (3 x 0.3 MB).
+!runs/negatives_v121/*/sampled_negatives_n0_n3.parquet
