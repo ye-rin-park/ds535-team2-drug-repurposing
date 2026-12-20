@@ -1,0 +1,51 @@
+{
+  "data_version": "benchmark_v1.2.1",
+  "split_seed": 101,
+  "created_at_utc": "2026-12-02T02:41:41.886230+00:00",
+  "scope": "disease-adjacent relations only (R7b, \ub3d9\ube48 \ub2d8 \uc81c\uc548 2026-11-30)",
+  "relations": {
+    "disease_protein": {
+      "type": "bipartite",
+      "n_edges": 80411,
+      "n_swap_success": 1352022,
+      "n_swap_attempts": 1608220,
+      "n_unchanged": 5840
+    },
+    "disease_phenotype_positive": {
+      "type": "bipartite",
+      "n_edges": 150317,
+      "n_swap_success": 2590200,
+      "n_swap_attempts": 3006340,
+      "n_unchanged": 10008
+    },
+    "disease_phenotype_negative": {
+      "type": "bipartite",
+      "n_edges": 1193,
+      "n_swap_success": 22843,
+      "n_swap_attempts": 23860,
+      "n_unchanged": 25
+    },
+    "exposure_disease": {
+      "type": "bipartite",
+      "n_edges": 2304,
+      "n_swap_success": 32306,
+      "n_swap_attempts": 46080,
+      "n_unchanged": 372
+    },
+    "disease_disease": {
+      "type": "same_type",
+      "n_edges": 32194,
+      "n_swap_success": 615736,
+      "n_swap_attempts": 643880,
+      "n_unchanged": 349
+    }
+  },
+  "swaps_per_edge_target": 20,
+  "n_total_graph_edges": 8015236,
+  "files": {
+    "graph_permuted.parquet": {
+      "sha256": "5ec3b94e58427ab3de7c182f3f9eda1dc6c6c75d4f929b232b559437f8f9a9e3",
+      "rows": 8015236
+    }
+  }
+}

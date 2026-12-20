@@ -71,7 +71,8 @@ def build_hetero_graph(nodes_df, graph_df):
 
 
 class HGTEncoder(nn.Module):
-    def __init__(self, type_sizes, metadata, hidden_channels=64, num_layers=2, heads=4):
+    def __init__(self, type_sizes, metadata, hidden_channels=64, num_layers=2, heads=4,
+                 ablate_graph=False):
         super().__init__()
         self.node_types = metadata[0]
         self.emb = nn.ModuleDict(
@@ -79,12 +80,17 @@ class HGTEncoder(nn.Module):
         )
         for e in self.emb.values():
             nn.init.xavier_uniform_(e.weight)
+        # R8: "배경 KG 유무" ablation — RGCNEncoder와 동일하게, True면 HGTConv를
+        # 전혀 돌리지 않고 타입별 학습 임베딩을 그대로 쓴다.
+        self.ablate_graph = ablate_graph
         self.convs = nn.ModuleList(
             [HGTConv(hidden_channels, hidden_channels, metadata, heads=heads) for _ in range(num_layers)]
         )
 
     def forward(self, edge_index_dict):
         x_dict = {t: self.emb[t].weight for t in self.node_types}
+        if self.ablate_graph:
+            return x_dict
         for i, conv in enumerate(self.convs):
             x_dict = conv(x_dict, edge_index_dict)
             if i < len(self.convs) - 1:
@@ -97,9 +103,10 @@ class HGTLinkPredictor(nn.Module):
     체크포인트 포맷 호환을 위해 num_relations 전체 크기로 둠)."""
 
     def __init__(self, type_sizes, metadata, type_global_idx, num_nodes, num_relations,
-                 hidden_channels=64, num_layers=2, heads=4):
+                 hidden_channels=64, num_layers=2, heads=4, ablate_graph=False):
         super().__init__()
-        self.encoder = HGTEncoder(type_sizes, metadata, hidden_channels, num_layers, heads)
+        self.encoder = HGTEncoder(type_sizes, metadata, hidden_channels, num_layers, heads,
+                                   ablate_graph=ablate_graph)
         self.decoder = DistMultDecoder(num_relations, hidden_channels)
         self.num_nodes = num_nodes
         self.hidden_channels = hidden_channels
