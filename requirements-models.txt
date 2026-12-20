@@ -1,0 +1,15 @@
+# Dependencies for training models (README sections 2.2 and 3).
+# Install after requirements.txt:  pip install -r requirements-models.txt
+#
+# These cover the rule-based baselines and the two bipartite models
+# (BPR-MF, LightGCN), which is everything the reproduction recipe in
+# README section 2 needs.
+torch>=2.0
+scikit-learn>=1.3
+
+# The graph models (R-GCN, HGT, TxGNN-lite, DRDM-lite) additionally need
+# torch-geometric, and the KGE models (TransE, DistMult, ComplEx, RotatE)
+# additionally need pykeen. Both are installed separately because their
+# wheels depend on the local CUDA/PyTorch build:
+#   pip install torch-geometric
+#   pip install pykeen

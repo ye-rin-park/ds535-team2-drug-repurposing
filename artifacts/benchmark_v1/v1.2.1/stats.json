@@ -1,0 +1,137 @@
+{
+  "version": "benchmark_v1.2.1",
+  "built_at": "2026-11-13T22:39:52+09:00",
+  "base": "benchmark_v1.2 (2026-11-09)",
+  "cutoffs": {
+    "t_train": "2021-06-30",
+    "t_val": "2022-12-31",
+    "t_test": "2026-09-30"
+  },
+  "pairs_total": 32042,
+  "pairs_by_split": {
+    "train": 25272,
+    "unknown": 4053,
+    "test": 1837,
+    "val": 880
+  },
+  "transition_v12_to_v121": {
+    "test": {
+      "test": 1772,
+      "train": 69,
+      "unknown": 487,
+      "val": 211
+    },
+    "train": {
+      "test": 18,
+      "train": 24962,
+      "unknown": 1926,
+      "val": 13
+    },
+    "unknown": {
+      "test": 28,
+      "train": 1,
+      "unknown": 1296,
+      "val": 2
+    },
+    "val": {
+      "test": 19,
+      "train": 240,
+      "unknown": 344,
+      "val": 654
+    }
+  },
+  "reasons": {
+    "known_trial_pre_cutoff": 11648,
+    "known_ot2106": 10907,
+    "future": 2717,
+    "known_primekg_2021": 2629,
+    "undated_non_ctgov_only": 1228,
+    "R1_hypothesis_public_before_cutoff": 853,
+    "R1_observational_public_before_cutoff": 549,
+    "C1_class_expanded_only": 442,
+    "R1_withdrawn_or_stopped_only": 292,
+    "R4_supportive_care_only": 204,
+    "R5_observational_only": 184,
+    "R6_conditioning_only": 132,
+    "known_pmda_year": 41,
+    "C2_placebo_only": 37,
+    "no_trial_evidence": 29,
+    "manual_C_certain_mapping_error": 26,
+    "healthy_volunteer_only": 23,
+    "R1_snapshot_trials_not_started": 19,
+    "manual_JH_sample_verdict_1112": 16,
+    "manual_C_drug_not_in_trial": 13,
+    "manual_R0_fda_label_pre_cutoff": 12,
+    "manual_B_drug_not_targeting_disease": 5,
+    "manual_R9_subtype_in_eligibility_pre_cutoff": 5,
+    "manual_K9_R6_malignant_exception": 4,
+    "manual_C_trial_pre_cutoff_not_linked": 4,
+    "manual_R3_published_trial_pre_cutoff": 3,
+    "manual_B3_pediatric_trial_pre_cutoff": 3,
+    "manual_C_guideline_pre_cutoff": 2,
+    "manual_K5_R4_loss_real_pair": 2,
+    "manual_C_label_guideline_pre_cutoff_K2": 2,
+    "manual_R9_subtype_enrolled_pre_cutoff": 2,
+    "manual_K3_defined_combination_component": 1,
+    "manual_C_label_pre_cutoff_K2": 1,
+    "manual_K7_choice_drug_not_listed": 1,
+    "manual_K3_multi_ingredient_supplement": 1,
+    "manual_R1_trial_registered_pre_cutoff_not_started": 1,
+    "manual_K2_child_node_evidence": 1,
+    "manual_K2b_trial_population_broader": 1,
+    "manual_K7_vitamin_D_form_unknown": 1,
+    "manual_D2_healthy_volunteers_only": 1
+  },
+  "unknown_by_kind": {
+    "hold": 2833,
+    "exclude": 1220
+  },
+  "val_query_diseases": 423,
+  "test_query_diseases": 660,
+  "test_query_diseases_warm": 590,
+  "drugs_C2": 2632,
+  "drugs_C2_incl_unknown": 2863,
+  "val_pairs_drug_in_C2": 870,
+  "test_pairs_drug_in_C2": 1812,
+  "flags": {
+    "flag_planned_only": {
+      "val": 10,
+      "test": 388
+    },
+    "flag_comparator_only": {
+      "val": 96,
+      "test": 209
+    },
+    "flag_r4_candidate": {
+      "val": 20,
+      "test": 36
+    },
+    "flag_level3": {
+      "val": 113,
+      "test": 241
+    },
+    "label_evidence": {
+      "val": 12,
+      "test": 9
+    }
+  },
+  "trial_classes": {
+    "started": 115827,
+    "abandoned": 7722,
+    "planned": 3446,
+    "not_evidence": 364
+  },
+  "ctgov_fetched": [
+    "2026-11-11T07:25:18+00:00",
+    "2026-11-11T07:53:57+00:00"
+  ],
+  "not_applied": [
+    "R7 salt-parent mapping (pair universe unchanged)",
+    "R4 beyond supportive-care purpose (flag only)",
+    "R8 flag",
+    "background-therapy (R6) beyond conditioning",
+    "R2 beyond the 2026-11-11 pull",
+    "K2 B1 child-node rule (manual rows only)",
+    "K10 unlinked pre-cutoff trials / guidelines (manual rows only)"
+  ]
+}
