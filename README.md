@@ -161,10 +161,15 @@ Same pattern as 2.2, with a different script. The negative condition is chosen w
 | HGT | `models/r3_train_hgt.py` | PyTorch Geometric |
 | TxGNN-lite | `models/r3_train_txgnn.py` | PyTorch Geometric |
 | DRDM-lite | `models/r3_train_drdm.py` | PyTorch Geometric |
-| Popularity, item-kNN, DWPC-path | `models/r2_baselines.py`, `models/export_scores.py --model {item_knn,dwpc_path}` | — |
+| Popularity, DWPC-path | `models/r2_baselines.py`, `models/export_scores.py --model dwpc_path` | — |
+| item-kNN | `models/export_scores.py --model item_knn` | PyTorch Geometric\* |
 
-`requirements-models.txt` covers the rule-based baselines and the two bipartite models. The
-graph models additionally need `pip install torch-geometric`, and the KGE models need
+\* item-kNN is a gene-set similarity vote and needs no graph library of its own, but it reuses
+`build_disease_similarity_topk` from `models/encoders/txgnn.py`, which imports the R-GCN encoder
+and therefore `torch-geometric`.
+
+`requirements-models.txt` covers Popularity, DWPC-path and the two bipartite models. The
+graph models and item-kNN additionally need `pip install torch-geometric`, and the KGE models need
 `pip install pykeen`; both are left out of the requirements files because their wheels depend
 on the local CUDA/PyTorch build. Hyperparameters are the argparse defaults of each script; per-run
 records, including the selected epoch, are in `runs/*/config.yaml`.
