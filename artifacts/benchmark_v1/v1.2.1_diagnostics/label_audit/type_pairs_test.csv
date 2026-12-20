@@ -1,0 +1,268 @@
+code,drug,disease,ev_ncts
+A_ot,Paclitaxel,paraganglioma,NCT06330337
+A_ot,Temsirolimus,paraganglioma,NCT05773326
+A_ot,Abemaciclib,adrenal cortex carcinoma,NCT05774899
+A_ot,Oxygen,pneumothorax (disease),NCT05946707
+A_ot,Tucidinostat,cancer,NCT05807659
+A_ot,Plinabulin,non-small cell squamous lung carcinoma,NCT07361484
+A_ot,Gemcitabine,ductal breast carcinoma in situ,NCT06115499
+A_ot,Dronabinol,pain agnosia,NCT05865470
+A_ot,Dexmedetomidine,pain agnosia,NCT06907277
+A_trial,Amisulpride,anxiety disorder,NCT06581302
+A_trial,Imatinib,myelodysplastic syndrome,NCT06090669
+A_trial,Zinc sulfate,hepatocellular carcinoma,NCT07145268
+A_trial,Baricitinib,acute lung injury,NCT06737705
+A_trial,Thalidomide,beta-thalassemia intermedia,NCT07292259
+A_trial,Ezetimibe,stroke disorder,NCT07432516
+A_trial,Memantine,atrial fibrillation (disease),NCT06501638
+A_trial,Primaquine,anemia (disease),NCT07389057
+A_trial,Artenimol,anemia (disease),NCT07389057
+A_trial,Piperaquine,anemia (disease),NCT07389057
+A_trial,Thymol,periodontitis,NCT07119840
+A_trial,Sacubitril,chronic kidney disease,NCT06643819
+A_trial,Dydrogesterone,ovarian dysfunction,NCT06546397
+A_trial,Avapritinib,lymphoid neoplasm,NCT06327685
+A_trial,Ergocalciferol,gastric ulcer (disease),NCT07293910
+A_trial,L-Lysine,dementia (disease),NCT06580145
+A_trial,Leucine,dementia (disease),NCT06580145
+A_trial,Atosiban,autism spectrum disorder,NCT07093060
+A_trial,Sodium chloride,empyema,NCT06314620
+A_trial,Remifentanil,acute kidney failure,NCT07094165
+A_trial,Pramipexole,dysthymic disorder,NCT05825235
+A_trial,Psilocybin,dysthymic disorder,NCT06072898
+A_trial,Mesalazine,gout,NCT06525974
+A_trial,Ergocalciferol,duodenal ulcer (disease),NCT07293910
+A_trial,Epirubicin,HER2 positive breast carcinoma,NCT05978648
+A_trial,Acyclovir,postherpetic neuralgia,NCT07515885
+A_comorbid,Ganciclovir,systemic lupus erythematosus (disease),NCT06971913
+A_comorbid,Amiloride,breast cancer,NCT06224673
+A_comorbid,Glipizide,pancreatic ductal adenocarcinoma,NCT06168812
+A_comorbid,Lemborexant,cirrhosis of liver,NCT07480096
+C_mixed,Pyridoxine,anxiety disorder,NCT05837104
+C_mixed,Fentanyl,anxiety disorder,NCT06907277
+C_mixed,Lidocaine,anxiety disorder,NCT07299630;NCT06907277
+C_mixed,Baricitinib,anxiety disorder,NCT05849038
+C_mixed,Dalfampridine,anxiety disorder,NCT06751784
+C_mixed,Pyridoxal phosphate,anxiety disorder,NCT07469462
+C_mixed,L-Lysine,anxiety disorder,NCT06580145
+C_mixed,D-Serine,anxiety disorder,NCT06876129
+C_mixed,Amisulpride,anxiety disorder,NCT06581302
+C_mixed,Roxadustat,anxiety disorder,NCT06917950
+C_mixed,Sodium chloride,anxiety disorder,NCT07262008
+C_mixed,Baricitinib,hepatocellular carcinoma,NCT06490757
+C_mixed,PD-0325901,acute lymphoblastic/lymphocytic leukemia,NCT07061951
+C_mixed,Metformin,esophageal adenosquamous carcinoma,NCT06687876
+C_mixed,(6R)-Folinic acid,esophageal adenosquamous carcinoma,NCT07507968;NCT06324357
+C_mixed,Levoleucovorin,esophageal adenosquamous carcinoma,NCT06469944
+C_mixed,Ranolazine,hemoglobinopathy,NCT07380919
+C_mixed,Metformin,hypertension,NCT06687265;NCT07108075
+D_zero,Osimertinib,ovarian cancer,NCT06630325
+D_zero,Letrozole,prostate cancer,NCT06630325
+D_zero,Osimertinib,prostate cancer,NCT06630325
+D_zero,Tamoxifen,malignant pancreatic neoplasm,NCT06630325
+D_zero,Letrozole,malignant pancreatic neoplasm,NCT06630325
+D_zero,Exemestane,malignant pancreatic neoplasm,NCT06630325
+D_zero,Osimertinib,malignant pancreatic neoplasm,NCT06630325
+D_zero,Letrozole,sarcoma,NCT06630325
+D_zero,Exemestane,sarcoma,NCT06630325
+D_zero,Osimertinib,sarcoma,NCT06630325
+D_zero,Osimertinib,breast cancer,NCT06630325
+D_zero,Tamoxifen,pancreatic neoplasm,NCT06630325
+D_zero,Letrozole,pancreatic neoplasm,NCT06630325
+D_zero,Exemestane,pancreatic neoplasm,NCT06630325
+D_zero,Osimertinib,pancreatic neoplasm,NCT06630325
+D_cross,Methotrexate,Ewing sarcoma,NCT07321912
+D_cross,Solriamfetol,insomnia (disease),NCT06404086;NCT06404099
+D_cross,Abiraterone,primary peritoneal carcinoma (disease),NCT06769425
+D_cross,Melatonin,hypersomnia (disease),NCT06404086;NCT06404112
+D_cross,Gemcitabine,gastric neoplasm,NCT05867121
+D_cross,Abiraterone,fallopian tube cancer,NCT06769425
+D_cross,Tegafur,urothelial carcinoma,NCT05867121
+D_cross,Gimeracil,urothelial carcinoma,NCT05867121
+D_cross,Oteracil,urothelial carcinoma,NCT05867121
+D_cross,Abiraterone,triple-negative breast carcinoma,NCT06769425
+E_periop,Fentanyl,anxiety disorder,NCT06907277
+E_periop,Lidocaine,anxiety disorder,NCT07299630;NCT06907277
+E_periop,Ephedrine,type 2 diabetes mellitus,NCT06285396
+E_periop,Remimazolam,type 2 diabetes mellitus,NCT06009055
+E_periop,Phenylephrine,type 2 diabetes mellitus,NCT06285396
+E_periop,Norepinephrine,type 2 diabetes mellitus,NCT06285396
+E_periop,Ketorolac,colorectal cancer,NCT05782608
+E_periop,Tranexamic acid,esophageal cancer,NCT07540026
+E_periop,Remimazolam,gastric cancer,NCT07351474
+E_periop,Tranexamic acid,gastric cancer,NCT07540026
+E_periop,Acetaminophen,obstructive sleep apnea syndrome,NCT07435493
+E_periop,Remimazolam,obstructive sleep apnea syndrome,NCT07459322
+E_periop,Lidocaine,obstructive sleep apnea syndrome,NCT07299630
+E_periop,Sufentanil,endometrial cancer,NCT07372209
+E_periop,Dexmedetomidine,lung cancer,NCT06207344
+E_periop,Levobupivacaine,benign prostatic hyperplasia (disease),NCT06014957
+E_periop,Nalbuphine,cleft lip/palate,NCT06100315
+E_periop,Dexmedetomidine,hypospadias (disease),NCT05727969
+E_periop,Tranexamic acid,diabetes mellitus (disease),NCT07192640
+E_periop,Desflurane,obesity disorder,NCT07568938
+E_periop,Midazolam,obesity disorder,NCT06377605
+E_periop,Bupivacaine,obesity disorder,NCT06377605
+E_periop,Tranexamic acid,obesity disorder,NCT07192640
+E_periop,Oxygen,pneumothorax (disease),NCT05946707
+E_periop,Acetaminophen,pneumothorax (disease),NCT06467318
+E_periop,Ibuprofen,pneumothorax (disease),NCT06467318
+E_periop,Dexamethasone,hypotensive disorder,NCT07363941
+E_periop,Etomidate,hypotensive disorder,NCT07019246
+E_periop,Esketamine,hypotensive disorder,NCT07584902
+E_periop,Prilocaine,hypotensive disorder,NCT06290583
+E_periop,Remifentanil,scoliosis,NCT06096181
+E_periop,Remimazolam,atrial fibrillation (disease),NCT05864404
+E_periop,Ketamine,congenital heart disease,NCT06525584
+E_periop,Ketamine,psychiatric disorder,NCT07273851
+E_periop,Oxygen,cardiovascular disease,NCT06691165
+E_periop,Remimazolam,glioma,NCT07109362
+E_periop,Phenylephrine,brain neoplasm,NCT06083948
+E_periop,Norepinephrine,brain neoplasm,NCT06083948
+E_periop,Dexmedetomidine,gallbladder disease,NCT06838650
+E_periop,Lidocaine,chronic kidney disease,NCT06570096
+E_periop,Bupivacaine,chronic kidney disease,NCT06570096
+E_periop,Acetaminophen,acute respiratory failure,NCT06994442
+E_periop,Ketorolac,acute respiratory failure,NCT06994442
+E_periop,Hydromorphone,respiratory failure,NCT07224620
+E_periop,Fentanyl,respiratory failure,NCT07224620;NCT06203405
+E_periop,Esketamine,respiratory failure,NCT06468436
+E_periop,Cisatracurium,respiratory failure,NCT06203405
+E_periop,Fentanyl,coronary artery disease,NCT07248202
+E_periop,Ketamine,coronary artery disease,NCT07248202
+E_periop,Lidocaine,coronary artery disease,NCT07248202
+E_periop,Phenylephrine,congestive heart failure,NCT06711432
+E_periop,Norepinephrine,congestive heart failure,NCT06711432
+E_periop,Tranexamic acid,breast cancer,NCT07434453
+E_periop,Dexamethasone,delirium,NCT05895838
+E_periop,Phenylephrine,delirium,NCT06711432
+E_periop,Esketamine,delirium,NCT06468436
+E_periop,Norepinephrine,delirium,NCT06711432
+E_periop,Phenylephrine,heart failure,NCT06711432
+E_periop,Propofol,autism spectrum disorder,NCT05951465;NCT05960942
+E_periop,Sufentanil,autism spectrum disorder,NCT05960942
+E_periop,Esketamine,autism spectrum disorder,NCT05951465;NCT05960942;NCT07324057
+E_periop,Tranexamic acid,carcinoma of duodenum,NCT07540026
+E_periop,Ropivacaine,brain aneurysm,NCT06035692
+E_periop,Dexamethasone,hip fracture,NCT07073209
+E_periop,Dexmedetomidine,hip fracture,NCT06865469
+E_periop,Fentanyl,appendicitis,NCT06386783
+E_periop,Dexmedetomidine,appendicitis,NCT06386783
+E_periop,Modafinil,morbid obesity,NCT07128719
+E_periop,Remimazolam,anxiety,NCT06108830
+E_periop,Bupivacaine,anxiety,NCT07192198
+E_periop,Esketamine,anxiety,NCT06920576;NCT06108830;NCT06451627;NCT06608030
+E_periop,Propofol,non-alcoholic steatohepatitis,NCT06423846
+E_periop,Sevoflurane,non-alcoholic steatohepatitis,NCT06423846
+E_periop,Ephedrine,gestational diabetes,NCT06285396
+E_periop,Phenylephrine,gestational diabetes,NCT06285396
+E_periop,Norepinephrine,gestational diabetes,NCT06285396
+E_periop,Dexmedetomidine,pain agnosia,NCT06907277
+E_periop,Levobupivacaine,rotator cuff syndrome,NCT05848375
+F_comp,L-Lysine,anxiety disorder,NCT06580145
+F_comp,Amisulpride,anxiety disorder,NCT06581302
+F_comp,Prednisolone,Hashimoto thyroiditis,NCT07571681
+F_comp,Clobetasol propionate,vitiligo,NCT07398807
+F_comp,Sufentanil,endometrial cancer,NCT07372209
+F_comp,Ergometrine,uterine corpus leiomyoma,NCT07390864
+F_comp,Pazopanib,undifferentiated pleomorphic sarcoma,NCT06263231
+F_comp,Glycerin,necrotizing enterocolitis,NCT06048614
+F_comp,Emtricitabine,obesity disorder,NCT07075146
+F_comp,Tenofovir alafenamide,obesity disorder,NCT07075146
+F_comp,Moxifloxacin,obesity disorder,NCT06200467
+F_comp,Bictegravir,obesity disorder,NCT07075146
+F_comp,Calcium,atrial fibrillation (disease),NCT06322017
+F_comp,Phenylephrine,brain neoplasm,NCT06083948
+F_comp,Ciprofloxacin,hematopoietic and lymphoid cell neoplasm,NCT07483736
+F_comp,Salicylic acid,otomycosis,NCT07535424
+F_comp,Pregabalin,head and neck cancer,NCT06766916
+F_comp,Pemetrexed,interstitial lung disease,NCT07420439
+F_comp,Vinorelbine,interstitial lung disease,NCT07420439
+F_comp,Gemcitabine,interstitial lung disease,NCT07420439
+F_comp,Sunitinib,"digestive system neuroendocrine tumor, grade 1/2",NCT05773274
+F_comp,L-Lysine,dementia (disease),NCT06580145
+F_comp,Sufentanil,autism spectrum disorder,NCT05960942
+F_comp,Prednisolone,autoimmune thyroid disease,NCT07571681
+F_comp,L-Glutamine,polyp of large intestine,NCT07442084
+F_comp,Mupirocin,cellulitis (disease),NCT06046937
+F_comp,Methotrexate,lupus erythematosus,NCT06965244
+F_comp,Methylprednisolone,hereditary optic neuropathy,NCT07594912
+F_comp,L-Lysine,major depressive disorder,NCT06580145
+F_comp,Acetazolamide,headache disorder,NCT06919744
+F_comp,Calcipotriol,oral mucosa leukoplakia,NCT07453472
+F_comp,Duloxetine,burning mouth syndrome,NCT06025474
+F_comp,Sertraline,burning mouth syndrome,NCT06025474
+F_comp,Citalopram,burning mouth syndrome,NCT06025474
+F_comp,Paroxetine,burning mouth syndrome,NCT06025474
+F_comp,Escitalopram,burning mouth syndrome,NCT06025474
+F_comp,Mesalazine,gout,NCT06525974
+F_comp,Cholesterol,acute coronary syndrome,NCT06096909
+F_comp,Dextroamphetamine,post-traumatic stress disorder,NCT05790239
+F_comp,Rifampicin,multidrug-resistant tuberculosis,NCT06905522
+F_bg,Levoleucovorin,hepatocellular carcinoma,NCT06041477
+F_bg,Prednisolone,graft versus host disease,NCT06143891
+F_bg,Levoleucovorin,esophageal squamous cell carcinoma,NCT06780111
+F_bg,Levoleucovorin,esophageal adenosquamous carcinoma,NCT06469944
+F_bg,Lactulose,diabetes mellitus (disease),NCT07065942
+F_bg,Prednisolone,diarrheal disease,NCT05947669
+F_bg,Levoleucovorin,gastric adenocarcinoma,NCT06793917;NCT06469944
+F_bg,Leucovorin,bile duct cancer,NCT07437287
+F_bg,Levothyroxine,fatty liver disease,NCT06373523
+F_bg,Dacarbazine,mucosal melanoma,NCT07400302
+F_bg,Glutathione,autism spectrum disorder,NCT07304440
+F_bg,Prednisolone,IgG4-related disease,NCT05781516
+F_bg,Fulvestrant,breast tumor luminal A or B,NCT05949541
+F_bg,Pregabalin,burning mouth syndrome,NCT06025474
+F_bg,Gemcitabine,ductal breast carcinoma in situ,NCT06115499
+F_bg,Hydrocortisone,T-lymphoblastic lymphoma,NCT07072585
+F_bg,Prednisolone,T-lymphoblastic lymphoma,NCT07072585
+F_bg,Levoleucovorin,gastroesophageal junction adenocarcinoma,NCT06793917;NCT06469944
+F_cond,Bendamustine,systemic lupus erythematosus (disease),NCT06308978
+F_cond,Bendamustine,systemic sclerosis,NCT06308978
+F_cond,Thiotepa,hemoglobinopathy,NCT06872333
+F_cond,Bendamustine,idiopathic inflammatory myopathy,NCT06308978
+F_cond,Fludarabine,idiopathic inflammatory myopathy,NCT06308978
+F_cond,Bendamustine,anti-neutrophil antibody associated vasculitis,NCT06308978
+F_cond,Fludarabine,anti-neutrophil antibody associated vasculitis,NCT06308978
+F_cond,Fludarabine,GATA2 deficiency with susceptibility to MDS/AML,NCT05907746
+F_role,Posaconazole,acute leukemia (disease),NCT07155226
+F_role,Ruxolitinib,sickle cell anemia,NCT07252050
+F_role,Levetiracetam,hematopoietic and lymphoid cell neoplasm,NCT05735717
+F_role,Tacrolimus,pure red-cell aplasia,NCT06412497
+G_drug,Tauroursodeoxycholic acid,inflammatory bowel disease,NCT07477782
+G_drug,Tyrosine,colorectal cancer,NCT07467590
+G_drug,L-Glutamine,hepatocellular carcinoma,NCT06027086
+G_drug,Activated charcoal,hepatocellular carcinoma,NCT05957640
+G_drug,Cysteamine,Leigh syndrome,NCT06990984
+G_drug,Naproxen,Hashimoto thyroiditis,NCT07571681
+G_drug,Ibuprofen,Hashimoto thyroiditis,NCT07571681
+G_drug,Naproxen,obstructive sleep apnea syndrome,NCT07435493
+G_drug,Acetylcysteine,cystinosis,NCT05994534
+G_drug,Cannabinol,obesity disorder,NCT06137365
+G_drug,Naproxen,pneumothorax (disease),NCT06467318
+G_drug,Ibuprofen,pneumothorax (disease),NCT06467318
+G_drug,Calcium,atrial fibrillation (disease),NCT06322017
+G_drug,Dienestrol,urinary bladder carcinoma,NCT06074484
+G_drug,Tyrosine,renal cell carcinoma (disease),NCT07175480
+G_drug,Dienestrol,non-small cell lung carcinoma (disease),NCT05745740
+G_drug,Tyrosine,non-Hodgkin lymphoma,NCT05871684
+G_drug,Monomethyl fumarate,non-Hodgkin lymphoma,NCT06662227
+G_drug,Dienestrol,gastric neoplasm,NCT05980481
+G_drug,Somatostatin,neuroendocrine neoplasm,NCT06855095
+G_drug,Tauroursodeoxycholic acid,breast cancer,NCT06842472
+G_drug,Activated charcoal,thyroid cancer,NCT06791005
+G_drug,Dienestrol,salivary gland carcinoma,NCT06145308
+G_drug,Naproxen,autoimmune thyroid disease,NCT07571681
+G_drug,Ibuprofen,autoimmune thyroid disease,NCT07571681
+G_drug,Silver cation,hip fracture,NCT05971173
+G_drug,Tigecycline,intervertebral disc degenerative disorder,NCT06144970
+G_drug,Cholesterol,acute coronary syndrome,NCT06096909
+G_drug,Serotonin,post-traumatic stress disorder,NCT06955845;NCT06957210
+G_drug,Serotonin,fibromyalgia,NCT06457581
+G_drug,Diclofenac,frozen shoulder,NCT07493226
+G_drug,Etodolac,frozen shoulder,NCT07493226
+G_drug,Meloxicam,frozen shoulder,NCT07493226
+G_drug,Naproxen,subacute thyroiditis,NCT07571681
+G_drug,Ibuprofen,subacute thyroiditis,NCT07571681
+H_withdrawn,Ruxolitinib,colorectal adenocarcinoma,NCT07566897
+H_withdrawn,Ruxolitinib,clear cell renal carcinoma,NCT07566897

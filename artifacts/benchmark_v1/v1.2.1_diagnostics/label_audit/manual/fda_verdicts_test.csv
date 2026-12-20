@@ -1,0 +1,65 @@
+drug,disease,j_verdict,j_status,j_orig,j_appl,note
+Pyridoxine,anxiety disorder,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+L-Lysine,anxiety disorder,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Sodium chloride,anxiety disorder,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Dapagliflozin,polycystic kidney disease,no,efficacy_suppl_after_cutoff,20140108,ANDA211466;ANDA211479;ANDA211489;ANDA211491;ANDA211559;NDA202293,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Dasatinib,acute leukemia (disease),A_fda,efficacy_suppl_after_cutoff,20060628,ANDA211094;ANDA213383;ANDA214350;ANDA216261;ANDA216547;ANDA217217;ANDA218719;ANDA219579;NDA021986;NDA216099,label: Ph+ ALL (subtype of node)
+Empagliflozin,diabetic ketoacidosis,no,efficacy_suppl_after_cutoff,20140801,NDA204629;NDA206073;NDA206111;NDA208658;NDA212614,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Osimertinib,small cell lung carcinoma,no,efficacy_suppl_after_cutoff,20151113,NDA208065,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Betamethasone,alopecia areata,A_fda,no_appl_date,,,label: intralesional for alopecia areata
+Spironolactone,substance abuse/dependence,no,orig_before_cutoff_no_later_efficacy,19790803,ANDA040424;ANDA040750;ANDA086513;ANDA089424;ANDA091426;ANDA202187;ANDA203253;ANDA203512;ANDA205936;ANDA215572;NDA209478,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Niacin,substance abuse/dependence,no,orig_before_cutoff_no_later_efficacy,20000503,ANDA040378,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Empagliflozin,pancreatitis,no,orig_before_cutoff_no_later_efficacy,20150130,NDA206073;NDA212614,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Metformin,pancreatitis,no,orig_after_cutoff,20231103,NDA216743,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Methylprednisolone,toxic epidermal necrolysis,F,orig_before_cutoff_no_later_efficacy,19571024,ANDA040183;ANDA040189;ANDA202691;ANDA203125;ANDA204072;ANDA206751;ANDA207667;ANDA210043;ANDA219662;ANDA220556;NDA011153;NDA011856,label: SJS (not TEN)
+Hydrocortisone,tuberculosis,F,orig_after_cutoff,20260225,ANDA220329,label: fulminating TB with antituberculous chemotherapy (adjunct)
+Xanomeline,psychotic disorder,no,orig_after_cutoff,20240926,NDA216158,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Ezetimibe,stroke disorder,F,efficacy_suppl_after_cutoff,20171222,ANDA208699;ANDA209222;NDA211617,label text about stroke risk reduction; which product 확인 안 됨
+Pacritinib,anemia (disease),no,orig_after_cutoff,20220228,NDA208712,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Empagliflozin,metabolic disease,A_fda,efficacy_suppl_after_cutoff,20140801,NDA204629;NDA206073;NDA206111;NDA208658;NDA212614,label: type 2 diabetes (subtype of node)
+Probenecid,infectious disease,no,orig_after_cutoff,20241025,NDA213972,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Rosuvastatin,heart disease,no,orig_before_cutoff_no_later_efficacy,20160719,ANDA079170;ANDA079172;ANDA201619;ANDA206381;ANDA206465;ANDA207062;ANDA207616;ANDA207626;ANDA207752;ANDA208898,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Doxorubicin,bone cancer,F,orig_before_cutoff_no_later_efficacy,19890317,ANDA062921;ANDA062975;ANDA063277;ANDA064097;ANDA091418;ANDA200170;ANDA203622;ANDA208888;ANDA209825;NDA221093,matched term is AML; osteosarcoma in label not shown in snippet (확인 안 됨)
+Xanomeline,psychiatric disorder,no,orig_after_cutoff,20240926,NDA216158,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Treosulfan,hematologic disease,no,orig_after_cutoff,20250121,NDA214759,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Dexamethasone,immune system disease,A_fda,orig_before_cutoff_no_later_efficacy,19711020,ANDA080399;ANDA084282;ANDA084754;ANDA084916;ANDA087702;ANDA088481;ANDA201270;ANDA215604;ANDA215654;ANDA217695;ANDA217696;ANDA217797,label: acquired autoimmune hemolytic anemia etc.
+Dapagliflozin,kidney disease,no,efficacy_suppl_after_cutoff,20140108,ANDA211466;ANDA211479;ANDA211489;ANDA211491;ANDA211559;NDA202293,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Paclitaxel,neoplasm of thorax,A_fda,efficacy_suppl_after_cutoff,20020125,ANDA075184;ANDA076131;ANDA077574;ANDA207326;ANDA209657;ANDA212700;ANDA213434;ANDA216355;ANDA216874;ANDA217877;NDA021660;NDA211875;NDA216338,label: NSCLC (subtype)
+Pemetrexed,neoplasm of thorax,A_fda,efficacy_suppl_after_cutoff,20200208,ANDA090384;ANDA202596;ANDA203774;ANDA204890;ANDA208696;ANDA209085;ANDA209851;ANDA211899;ANDA214632;ANDA215460;ANDA215479;ANDA216582;NDA208419;NDA209472;NDA210661;NDA214218;NDA214657;NDA215179,"label: NSCLC, mesothelioma (subtypes)"
+Avapritinib,hematopoietic and lymphoid cell neoplasm,A_fda,efficacy_suppl_after_cutoff,20200109,NDA212608,label: advanced systemic mastocytosis (approval date not verified)
+Thiotepa,hemoglobinopathy,F,orig_before_cutoff_no_later_efficacy,20170126,ANDA213049;ANDA214222;NDA208264,label: conditioning for HSCT in beta-thalassemia (conditioning role)
+Ceftazidime,meningitis (disease),A_fda,orig_before_cutoff_no_later_efficacy,19851120,ANDA062640;ANDA062662,"label: meningitis (H. influenzae, N. meningitidis)"
+Valproic acid,amblyopia (disease),no,orig_before_cutoff_no_later_efficacy,19911029,ANDA073229,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Potassium nitrate,dental caries,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Regorafenib,digestive system cancer,A_fda,orig_before_cutoff_no_later_efficacy,20120927,NDA203085,label: metastatic CRC (subtype)
+Lidocaine,atopic eczema,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Colchicine,arthritic joint disease,A_fda,efficacy_suppl_after_cutoff,20090729,ANDA203976;ANDA208993;ANDA209173;ANDA209876;ANDA210757;ANDA211519;ANDA217030;ANDA217620;NDA022352;NDA204820;NDA210942,label: gout flares (subtype)
+Baricitinib,arthritic joint disease,A_fda,efficacy_suppl_after_cutoff,20180531,NDA207924,label: rheumatoid arthritis (subtype)
+Olaparib,female reproductive organ cancer,A_fda,efficacy_suppl_after_cutoff,20170817,NDA208558,label: ovarian cancer (subtype)
+Pemigatinib,bile duct cancer,A_fda,efficacy_suppl_after_cutoff,20200417,NDA213736,"label: FGFR2 cholangiocarcinoma (2020, subtype)"
+Dexamethasone,thrombotic microangiopathy,no,orig_before_cutoff_no_later_efficacy,19711020,ANDA080399;ANDA084282;ANDA084754;ANDA084916;ANDA087702;ANDA088481;ANDA201270;ANDA215604;ANDA215654;ANDA217695;ANDA217696;ANDA217797,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Hydrochlorothiazide,diabetic nephropathy,no,orig_before_cutoff_no_later_efficacy,20020701,ANDA076230;ANDA077912;ANDA078245;ANDA201662;ANDA204058;ANDA204382;ANDA204801;ANDA204901;ANDA205391;NDA021532,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Fluocinolone acetonide,diabetic retinopathy,F,orig_before_cutoff_no_later_efficacy,20140926,NDA201923,label: diabetic macular edema (complication)
+Dapagliflozin,congestive heart failure,A_fda,efficacy_suppl_after_cutoff,20140108,ANDA211156;ANDA211466;ANDA211467;ANDA211470;ANDA211478;ANDA211479;ANDA211489;ANDA211491;ANDA211506;ANDA211531;ANDA211541;ANDA211559;ANDA211560;ANDA211582;NDA202293,label: heart failure
+Lenvatinib,kidney neoplasm,A_fda,efficacy_suppl_after_cutoff,20150213,NDA206947,label: RCC (subtype)
+Vinblastine,breast cancer,A_fda,orig_before_cutoff_no_later_efficacy,19870429,ANDA089515,label: carcinoma of the breast (less frequently responsive)
+Calcitriol,kidney failure,no,orig_before_cutoff_no_later_efficacy,19981120,ANDA075765;ANDA076242;ANDA076917;ANDA091174;ANDA091356;ANDA203289;ANDA204556;ANDA209798;ANDA219796;NDA021068,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Gilteritinib,myeloid neoplasm,A_fda,orig_before_cutoff_no_later_efficacy,20181128,NDA211349,label: FLT3 AML (subtype)
+Decitabine,myeloid neoplasm,A_fda,efficacy_suppl_after_cutoff,20130711,ANDA203131;ANDA203475;ANDA204607;ANDA205539;ANDA206033;ANDA212117;ANDA212265;ANDA212826;ANDA212959;ANDA213472;ANDA214569;ANDA215355;NDA205582;NDA212576,label: MDS incl. CMML (subtype)
+Selinexor,myeloid neoplasm,no,efficacy_suppl_after_cutoff,20190703,NDA212306,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Prednisone,interstitial lung disease,F,orig_before_cutoff_no_later_efficacy,19720117,ANDA040256;ANDA040392;ANDA040581;ANDA040584;ANDA080352;ANDA080356;ANDA085161;ANDA085162;ANDA088703;ANDA208412;ANDA209727;ANDA211575;ANDA212629;ANDA213385;ANDA213386;ANDA219477,label: berylliosis/sarcoidosis etc.; node fit 확인 안 됨
+Methotrexate,dermatitis,F,orig_before_cutoff_no_later_efficacy,19590810,ANDA040632;ANDA040843;ANDA081099;ANDA081235;ANDA089340;ANDA089341;ANDA089342;ANDA089343;ANDA201529;ANDA201749;ANDA207812;ANDA210454;ANDA213343;ANDA216453;ANDA217552;NDA011719,label: psoriasis (node dermatitis)
+Sunitinib,"digestive system neuroendocrine tumor, grade 1/2",A_fda,efficacy_suppl_after_cutoff,20060126,ANDA201275;ANDA213803;ANDA213914;ANDA214824;ANDA215843;ANDA218012;ANDA218615;NDA021938,label: pNET
+Ivosidenib,biliary tract cancer,no,efficacy_suppl_after_cutoff,20180720,NDA211192,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Avapritinib,lymphoid neoplasm,no,efficacy_suppl_after_cutoff,20200109,NDA212608,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Etoposide,lung neuroendocrine neoplasm,A_fda,orig_before_cutoff_no_later_efficacy,19861230,ANDA074290;ANDA074513;ANDA074529;ANDA074983;ANDA075635;NDA019557;NDA020457;NDA220200,label: small cell lung cancer (subtype)
+Axitinib,renal carcinoma,A_fda,efficacy_suppl_after_cutoff,20120127,ANDA211650;NDA202324,label: advanced RCC
+Lenvatinib,renal carcinoma,A_fda,efficacy_suppl_after_cutoff,20150213,NDA206947,label: RCC
+Nitroglycerin,chronic obstructive pulmonary disease,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Aminophylline,chronic obstructive pulmonary disease,A_fda,orig_before_cutoff_no_later_efficacy,19831026,ANDA087242,"label: emphysema, chronic bronchitis"
+Methylprednisolone,herpes zoster,A_fda,orig_before_cutoff_no_later_efficacy,19571024,ANDA040183;ANDA040189;ANDA204072;ANDA206751;NDA011153,label: herpes zoster ophthalmicus (ophthalmic diseases)
+Dexamethasone,herpes zoster,A_fda,orig_before_cutoff_no_later_efficacy,19750715,ANDA084282;ANDA084754;ANDA084916;ANDA087702;ANDA215654;ANDA217797,label: herpes zoster ophthalmicus
+Clindamycin,empyema,A_fda,orig_before_cutoff_no_later_efficacy,19721002,ANDA065061;ANDA065442;ANDA201821;ANDA202409;ANDA207402;ANDA208084;ANDA216957;NDA050441,label: empyema
+Prednisone,lupus erythematosus,A_fda,orig_before_cutoff_no_later_efficacy,19720117,ANDA040256;ANDA040392;ANDA040581;ANDA040584;ANDA080352;ANDA080356;ANDA085161;ANDA085162;ANDA088703;ANDA208412;ANDA209727;ANDA211575;ANDA212629;ANDA213385;ANDA213386;ANDA219477,label: systemic lupus erythematosus
+Pyridoxine,anxiety,no,no_appl_date,,,label text match is not an indication (negation/adverse effect/other disease/after cutoff)
+Prednisone,bronchiolitis obliterans with obstructive pulmonary disease,no,orig_after_cutoff,20251001,ANDA219477,label text match is not an indication (negation/adverse effect/other disease/after cutoff)

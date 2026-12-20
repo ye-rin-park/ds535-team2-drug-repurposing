@@ -1,0 +1,34 @@
+text,id_name,verdict,note
+glioma,paraganglioma,wrong,OT id is a different disease (glioma -> paraganglioma)
+pancreatic ductal adenocarcinoma,ductal breast carcinoma in situ,wrong,OT id is a different disease (PDAC -> breast DCIS)
+adenoid cystic carcinoma,adrenal cortex carcinoma,wrong,OT id is a different disease (ACC abbreviation confusion)
+non-squamous non-small cell lung cancer,non-small cell squamous lung carcinoma,wrong,text says NON-squamous; id is squamous NSCLC
+non-infectious non-anterior uveitis,non-infectious anterior uveitis,wrong,text says NON-anterior; id is anterior uveitis
+rhinosinusitis,common cold,wrong,rhinosinusitis is not the common cold
+gestational hypertension,preeclampsia,wrong,gestational hypertension is not preeclampsia
+analgesia,pain agnosia,wrong,"homonym: procedural analgesia mapped to congenital insensitivity to pain (MONDO synonym 'analgesia')"
+lung collapse,pneumothorax,wrong,lung collapse (atelectasis) is not pneumothorax; check trial
+oral cancer,tongue neoplasm,narrower,label (tongue) narrower than trial (oral cancer); rule 2 X
+optic neuropathy,hereditary optic neuropathy,narrower,label (hereditary) narrower than trial; rule 2 X
+idiopathic ventricular fibrillation,paroxysmal familial ventricular fibrillation,narrower,label (familial) narrower/different than idiopathic VF
+alopecia universalis,alopecia universalis congenita,narrower,label is the congenital genetic form; trial is acquired AU (alopecia areata spectrum)
+hypovitaminosis d,rickets,narrower,vitamin D deficiency is not rickets
+dyslipidemia,inherited lipid metabolism disorder,narrower,label is inherited disorder; trial is dyslipidemia in general
+hyperlipidaemia,familial hyperlipidemia,narrower,label is familial form; trial is hyperlipidaemia in general
+hematologic neoplasm,lymphoid neoplasm,narrower,label narrower than text (rule 2 X)
+overweight,obesity disorder,narrower,overweight trial -> obesity label (label narrower)
+liver fibrosis,cirrhosis of liver,narrower,fibrosis is not cirrhosis (label = end stage)
+bacterial skin infections,cellulitis,narrower,label narrower than trial
+chronic pulmonary aspergillosis,pulmonary aspergilloma,narrower,label (aspergilloma) is one form of CPA
+gastroenteropancreatic neuroendocrine tumor,"digestive system neuroendocrine tumor, grade 1/2",narrower,label restricted to grade 1/2
+gastroenteropancreatic neuroendocrine tumors,"digestive system neuroendocrine tumor, grade 1/2",narrower,label restricted to grade 1/2
+bacteremia,bacterial infectious disease with sepsis,narrower,bacteremia is not sepsis
+x-linked protoporphyria,erythropoietic protoporphyria,narrower,sibling disease (XLP vs EPP)
+acetaminophen overdose,drug-induced liver injury,weak,overdose (prevention of liver injury) vs DILI label
+depressive symptoms,major depressive disorder,weak,symptoms not the disorder
+cognitive deficits,cognitive disorder,weak,deficits not a diagnosed disorder
+mental health,psychiatric disorder,weak,not a disease
+respiratory distress syndrome,respiratory distress syndrome in premature infants,check,adult ARDS vs neonatal RDS: check trial
+spasmodic dysphonia,spasmodic dystonia,check,laryngeal dystonia vs label: check
+tuberculous meningitis,meningitis,upward,subtype text -> parent id (R10 #47)
+myeloid malignancies,cancer,upward,very broad parent id

@@ -1,0 +1,164 @@
+nct,drug,node,verdict,code,note
+NCT07116811,Prednisone,acoustic neuroma,weak,E_periop,post-surgical facial nerve protection in vestibular schwannoma
+NCT06994442,Acetaminophen,acute respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06994442,Ketorolac,acute respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07192198,Bupivacaine,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06920576,Esketamine,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06108830,Esketamine,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06451627,Esketamine,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06608030,Esketamine,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06108830,Remimazolam,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06080100,Xenon,anxiety,weak,E_periop,xenon sedation for pre-procedure stress
+NCT06907277,Fentanyl,anxiety disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07299630,Lidocaine,anxiety disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06907277,Lidocaine,anxiety disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06386783,Dexmedetomidine,appendicitis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06386783,Fentanyl,appendicitis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05864404,Remimazolam,atrial fibrillation (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05951465,Esketamine,autism spectrum disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05960942,Esketamine,autism spectrum disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07324057,Esketamine,autism spectrum disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05951465,Propofol,autism spectrum disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05960942,Propofol,autism spectrum disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05960942,Sufentanil,autism spectrum disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06014957,Levobupivacaine,benign prostatic hyperplasia (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06035692,Ropivacaine,brain aneurysm,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06083948,Norepinephrine,brain neoplasm,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06083948,Phenylephrine,brain neoplasm,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07458204,Levobupivacaine,breast cancer,weak,E_periop,peritumoral levobupivacaine before TNBC surgery
+NCT05816538,Levobupivacaine,breast cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07434453,Tranexamic acid,breast cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07540026,Tranexamic acid,carcinoma of duodenum,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06691165,Oxygen,cardiovascular disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06570096,Bupivacaine,chronic kidney disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06570096,Lidocaine,chronic kidney disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06100315,Nalbuphine,cleft lip/palate,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06923787,Lidocaine,colon carcinoma,weak,E_periop,"perioperative lidocaine, immune response in colon cancer surgery"
+NCT05742438,Dexmedetomidine,colorectal cancer,weak,E_periop,anaesthetic effect on metastasis biomarkers after colorectal surgery
+NCT07385898,Dexmedetomidine,colorectal cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05782608,Ketorolac,colorectal cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06453447,Prednisone,complex regional pain syndrome,ok,,prednisone treats CRPS
+NCT06525584,Ketamine,congenital heart disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06711432,Norepinephrine,congestive heart failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06711432,Phenylephrine,congestive heart failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07248202,Fentanyl,coronary artery disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07248202,Ketamine,coronary artery disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07248202,Lidocaine,coronary artery disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05895838,Dexamethasone,delirium,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06468436,Esketamine,delirium,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06711432,Norepinephrine,delirium,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06711432,Phenylephrine,delirium,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07192640,Tranexamic acid,diabetes mellitus (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07372209,Sufentanil,endometrial cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07540026,Tranexamic acid,esophageal cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07343128,Dexamethasone,fibromyalgia,weak,E_periop,stellate ganglion block (dexamethasone adjunct) for fibromyalgia
+NCT06838650,Dexmedetomidine,gallbladder disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07351474,Remimazolam,gastric cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07540026,Tranexamic acid,gastric cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06285396,Ephedrine,gestational diabetes,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06285396,Norepinephrine,gestational diabetes,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06285396,Phenylephrine,gestational diabetes,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07109362,Remimazolam,glioma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06711432,Phenylephrine,heart failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07349680,Bupivacaine,herpes zoster,weak,E_periop,nerve block for acute herpes zoster pain
+NCT07073209,Dexamethasone,hip fracture,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06865469,Dexmedetomidine,hip fracture,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05727969,Dexmedetomidine,hypospadias (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07363941,Dexamethasone,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07584902,Esketamine,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07019246,Etomidate,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06290583,Prilocaine,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06132685,Dexamethasone,low grade glioma,weak,E_periop,post-craniotomy dexamethasone dosing in brain tumour patients
+NCT06207344,Dexmedetomidine,lung cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06923787,Lidocaine,malignant colon neoplasm,weak,E_periop,"perioperative lidocaine, immune response in colon cancer surgery"
+NCT06132685,Dexamethasone,meningioma (disease),weak,E_periop,post-craniotomy dexamethasone dosing in brain tumour patients
+NCT06953661,Ropivacaine,neurocirculatory asthenia,ok,,stellate ganglion block as POTS treatment
+NCT06423846,Propofol,non-alcoholic steatohepatitis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06423846,Sevoflurane,non-alcoholic steatohepatitis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06377605,Bupivacaine,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07568938,Desflurane,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06377605,Midazolam,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07192640,Tranexamic acid,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07435493,Acetaminophen,obstructive sleep apnea syndrome,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07299630,Lidocaine,obstructive sleep apnea syndrome,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07459322,Remimazolam,obstructive sleep apnea syndrome,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06747390,Lidocaine,oropharynx squamous cell carcinoma,weak,E_periop,intratumoral lidocaine before cancer surgery (anticancer hypothesis)
+NCT07174167,Prilocaine,osteoarthritis,ok,,genicular block for knee OA pain
+NCT06907277,Dexmedetomidine,pain agnosia,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06702202,Bupivacaine,peripheral arterial disease,weak,E_periop,block to improve limb perfusion in PAD
+NCT06467318,Acetaminophen,pneumothorax (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06467318,Ibuprofen,pneumothorax (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05946707,Oxygen,pneumothorax (disease),wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07349680,Bupivacaine,postherpetic neuralgia,weak,E_periop,acute zoster pain block; label is PHN
+NCT06798662,Bupivacaine,postherpetic neuralgia,weak,E_periop,acute zoster pain block; label is PHN
+NCT06798662,Ropivacaine,postherpetic neuralgia,weak,E_periop,acute zoster pain block; label is PHN
+NCT07273851,Ketamine,psychiatric disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05761730,Dexamethasone,pulpitis,ok,,dexamethasone for irreversible pulpitis pain
+NCT06203405,Cisatracurium,respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06468436,Esketamine,respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07224620,Fentanyl,respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06203405,Fentanyl,respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07224620,Hydromorphone,respiratory failure,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT05848375,Levobupivacaine,rotator cuff syndrome,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06096181,Remifentanil,scoliosis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06315920,Parecoxib,sickle cell anemia,ok,,analgesia for sickle cell vaso-occlusive crisis
+NCT06181695,Sufentanil,sickle cell anemia,ok,,analgesia for sickle cell vaso-occlusive crisis
+NCT06285396,Ephedrine,type 2 diabetes mellitus,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06285396,Norepinephrine,type 2 diabetes mellitus,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06285396,Phenylephrine,type 2 diabetes mellitus,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT06009055,Remimazolam,type 2 diabetes mellitus,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation trial; drug not treating the node disease
+NCT07064278,Prednisone,Mycoplasma pneumoniae pneumonia,ok,,prednisone treatment of refractory Mycoplasma pneumonia
+NCT05815056,Sufentanil,anxiety,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05742789,Isoflurane,aortic valve insufficiency,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05742789,Propofol,aortic valve insufficiency,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05742789,Sevoflurane,aortic valve insufficiency,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05139043,Dexamethasone,brain neoplasm,weak,E_periop,dexamethasone for tumour-related brain oedema
+NCT05060068,Esketamine,breast cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT07367542,Esketamine,breast cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT06150898,Ketorolac,breast cancer,weak,E_periop,perioperative ketorolac effects on breast cancer biology
+NCT05133518,Ketamine,cataract,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05497700,Ephedrine,chronic kidney disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05497700,Norepinephrine,chronic kidney disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05402189,Ketamine,cleft lip/palate,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT07585201,Dexmedetomidine,common cold,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05124704,Remifentanil,gastric cancer,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT07207304,Lidocaine,hepatocellular carcinoma,weak,E_periop,anaesthetic effect on HCC course
+NCT05164146,Remimazolam,hypertensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT06093971,Remimazolam,hypertensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05164159,Remifentanil,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT06129188,Remimazolam,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05164159,Remimazolam,hypotensive disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05581485,Dexmedetomidine,laryngeal disease,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT06000137,Sufentanil,laryngeal neoplasm,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05638620,Bupivacaine,long COVID-19,ok,,sympathetic block as long COVID treatment
+NCT05505630,Dexmedetomidine,nicotine dependence,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT06714981,Dexamethasone,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05004519,Remifentanil,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT07337135,Remifentanil,obesity disorder,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT07435493,Dexamethasone,obstructive sleep apnea syndrome,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT06917768,Prednisolone,obstructive sleep apnea syndrome,ok,,oral corticosteroid for paediatric OSA
+NCT05321199,Tranexamic acid,osteogenesis imperfecta,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05053763,Alfentanil,pain agnosia,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05053763,Remimazolam,pain agnosia,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT04955158,Dexmedetomidine,pharyngitis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05081206,Propofol,phimosis,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05088252,Desflurane,pituitary gland adenoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05088252,Propofol,pituitary gland adenoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05427500,Bupivacaine,post-traumatic stress disorder,ok,,stellate ganglion block as PTSD treatment
+NCT05107752,Bupivacaine,post-traumatic stress disorder,ok,,stellate ganglion block as PTSD treatment
+NCT05107752,Lidocaine,post-traumatic stress disorder,ok,,stellate ganglion block as PTSD treatment
+NCT05035485,Norepinephrine,preeclampsia,weak,E_periop,vasopressor for haemodynamics in severe preeclampsia (anaesthesia)
+NCT06691165,Oxygen,spinal cord injury,weak,E_periop,low-oxygen therapy for BP in SCI
+NCT05467215,Oxygen,spinal cord injury,weak,E_periop,hyperoxia exposure for SCI function
+NCT05742789,Isoflurane,tricuspid valve insufficiency,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05742789,Propofol,tricuspid valve insufficiency,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05742789,Sevoflurane,tricuspid valve insufficiency,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05356091,Remimazolam,urinary bladder neoplasm,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05356091,Sevoflurane,urinary bladder neoplasm,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05986266,Carbetocin,uterine corpus leiomyoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05154279,Carbetocin,uterine corpus leiomyoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05170230,Carbetocin,uterine corpus leiomyoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05242783,Carbetocin,uterine corpus leiomyoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05266534,Carbetocin,uterine corpus leiomyoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT07390864,Carbetocin,uterine corpus leiomyoma,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease
+NCT05081206,Propofol,varicocele,wrong,E_periop,perioperative/procedural anaesthesia-analgesia-sedation or surgical blood-loss trial; drug not treating the node disease

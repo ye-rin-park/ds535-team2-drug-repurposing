@@ -1,0 +1,59 @@
+drug,source_text,match_on,verdict,note
+Acetylcysteine,n-acetylcysteine amide,ot_text,wrong,NACA is a different compound (R10 #3)
+Activated charcoal,carbon nanoparticles,ot_text,wrong,lymph-node tracer nanoparticles are not activated charcoal therapy
+Activated charcoal,yttrium-90 carbon microspheres,ot_text,wrong,radioembolisation device
+Aldosterone,aldosterone/neprilysin inhibitors,ot_text,wrong,drug class text mapped to the hormone
+Calcium,calcium channel blocker,ot_text,wrong,drug class text mapped to calcium
+Cannabinol,cannabis,ot_text,wrong,cannabis (mixture) mapped to single cannabinoid
+Cannabinol,NTI164,ot_text,wrong,NTI164 is a cannabis extract
+Carbon monoxide,remote carbon monoxide monitoring,ot_text,wrong,monitoring device not the gas as treatment
+Cholesterol,cholesterol absorption inhibitor,ot_text,wrong,drug class text mapped to cholesterol
+Cysteamine,cysteamine-pantetheine disulfide,ot_text,wrong,different compound
+Ibuprofen,nonsteroidal anti-inflammatory drugs,ot_text,wrong,drug class text mapped to one NSAID
+Iodine,iodine-125 seed brachytherapy,ot_text,wrong,radioactive seed implant not iodine drug
+L-Glutamine,glutamine antagonist DRP-104,ot_text,wrong,glutamine ANTAGONIST mapped to glutamine
+Serotonin,selective serotonin reuptake inhibitors,ot_text,wrong,drug class text mapped to serotonin
+Serotonin,serotonin reuptake inhibitor,ot_text,wrong,drug class text mapped to serotonin
+Silver cation,centrum silver 50+,ot_text,wrong,multivitamin brand name 'Silver'
+Sirolimus,rapamycin-resistant Th1/Tc1 cells,ot_text,wrong,cell therapy not sirolimus
+Somatostatin,somatostatin analogues,ot_text,wrong,analogue class mapped to somatostatin
+Tauroursodeoxycholic acid,ursodeoxycholic acid,ot_text,wrong,UDCA is a different compound from TUDCA
+Tigecycline,TG-C,ot_text,wrong,TG-C = TissueGene-C cell therapy
+Tyrosine,tyrosine kinase inhibitor,ot_text,wrong,drug class text mapped to tyrosine
+Tyrosine,epidermal growth factor receptor tyrosine kinase inhibitor,ot_text,wrong,drug class text mapped to tyrosine
+Icosapent,fish oil,ot_text,weak,fish oil mixture mapped to icosapent
+Leucine,leucine-enriched essential amino acid powder,ot_text,weak,amino-acid mixture
+Silibinin,silymarin,ot_text,weak,silymarin is a mixture containing silibinin
+Silver cation,nano silver,ot_text,weak,nanoparticle silver
+Selenium,selenium compounds,ot_text,weak,unspecified compounds
+Nitric Oxide,nitric oxide releasing solution,ot_text,weak,NO-releasing solution
+Oxygen,low oxygen therapy,ot_text,weak,hypoxia therapy mapped to oxygen
+Cytidine,cytidine monophosphate,ot_text,weak,CMP not cytidine
+Calcium,AUR103 calcium,ot_text,check,AUR103 identity not checked
+Diclofenac,acetic acid derivatives,iv,wrong,class name (acetic acid derivatives NSAIDs)
+Etodolac,acetic acid derivatives,iv,wrong,class name
+Meloxicam,oxicam derivatives,iv,wrong,class name
+Empagliflozin,SGLT-2 inhibitor,iv,weak,class name; individual drug not named
+Cyclosporine,Calcineurin Inhibitors (CNI),iv,weak,class name; individual drug not named
+Palbociclib,"CDK4/6 Inhibitor (Palbociclib, Ribociclib, Abemaciclib)",iv,weak,physician choice among class
+Nabiximols,Cannabis,iv,weak,generic cannabis intervention
+Dienestrol,rc48-adc,ot_text,wrong,RC48-ADC (disitamab vedotin) mapped to dienestrol
+Dienestrol,dendritic vaccine,ot_text,wrong,dendritic cell vaccine mapped to dienestrol
+Dienestrol,dv,ot_text,wrong,abbreviation DV mapped to dienestrol
+Chlorotrianisene,transarterial chemoembolization,ot_text,wrong,TACE procedure mapped to chlorotrianisene
+Monomethyl fumarate,mmf,ot_text,wrong,MMF (mycophenolate mofetil) mapped to monomethyl fumarate
+Naproxen,non-steroidal anti-inflammatory drugs,ot_text,wrong,drug class text mapped to one NSAID
+Naproxen,nonsteroidal anti-inflammatory drugs,ot_text,wrong,drug class text mapped to one NSAID
+Ibuprofen,non-steroidal anti-inflammatory drugs,ot_text,wrong,drug class text mapped to one NSAID
+Nitrogen,cryotherapy,ot_text,wrong,liquid-nitrogen cryotherapy mapped to nitrogen
+Lidocaine,local anesthetic,ot_text,weak,class text 'local anesthetic'
+Bupivacaine,local anesthetic,ot_text,weak,class text 'local anesthetic'
+Levonorgestrel,combined oral contraceptives,ot_text,weak,class text
+Ethinylestradiol,combined oral contraceptives,ot_text,weak,class text
+Nabiximols,cannabinoids,ot_text,weak,generic cannabinoid/cannabis text
+Nabiximols,cannabis,ot_text,weak,generic cannabis text
+Nabiximols,cannabis extract,ot_text,weak,generic cannabis extract text
+Racivir,emtricitabine,ot_text,weak,emtricitabine mapped to racivir (racemate)
+Thymol,listerine,ot_text,weak,mouthwash mixture
+Curcumin,curcuma longa,ot_text,weak,plant extract
+Allantoin,SD-101,ot_text,check,SD-101 may be allantoin cream or a TLR9 agonist

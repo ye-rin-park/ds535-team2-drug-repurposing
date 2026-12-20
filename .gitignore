@@ -51,3 +51,6 @@ __pycache__/
 # The fixed N0-N3 negative sets are shipped as parquet because the training
 # scripts load them with pandas.read_parquet (3 x 0.3 MB).
 !runs/negatives_v121/*/sampled_negatives_n0_n3.parquet
+
+# 12/20: top-50 lists behind the label-sensitivity and cold top-20 tables (13 x 0.3 MB)
+!artifacts/benchmark_v1/v1.2.1_diagnostics/topk_test/*.parquet

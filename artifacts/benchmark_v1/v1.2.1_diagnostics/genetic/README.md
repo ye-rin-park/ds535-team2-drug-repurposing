@@ -53,6 +53,7 @@
 - **test cold 질병 70개 중 42개(60%)는 질병 유전자가 0개다.** warm은 590개 중 171개(29%).
 - test 정답 중 질병 유전자가 없는 쌍(`no_gene_info` + `no_info_both`)은 431쌍(23.5%), cold에서는 114쌍 중 75쌍(66%).
 - test 정답 369쌍(20%)은 묶음 질병 노드에 있다.
+- item-kNN은 같은 질병 유전자 집합을 쓰므로 유전자가 없는 질병에는 점수가 없다. cold Recall@20은 유전자가 있는 28개에서 0.167, 없는 42개에서 0.039다 (`item_knn_by_gene_info.py`).
 
 ### Popularity test Recall@20 (`genetic_target`) [자동]
 | 태그 | 정답 쌍 | 질병 | Recall@20 |
